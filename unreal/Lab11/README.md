@@ -27,9 +27,9 @@ Build once with bash compile.sh. Close the previous game window before each comm
 
     python3 Tools/fetch.py "Bring me the red bottle" --shuffle --moving
     python3 Tools/fetch.py "Please get the amber cube"
-    python3 Tools/fetch.py "నాకు బంతి తీసుకురా" --shuffle
+    python3 Tools/fetch.py "Fetch the ball" --shuffle
 
-Add --dry-run to inspect the launch arguments. The grammar in Tools/fetch.py accepts a single object with selected English or Telugu expressions. Unknown requests fail before launching Unreal. Colour words are aliases. The detector uses geometry only. This is a constrained text interface without speech recognition or a trained vision-language model.
+Add --dry-run to inspect the launch arguments. The grammar in Tools/fetch.py accepts a single object with selected English expressions. Unknown requests fail before launching Unreal. Colour words are aliases. The detector uses geometry only. This is a constrained text interface without speech recognition or a trained vision-language model.
 
 The orthographic depth camera sees selected props. At 2 pixels per centimetre the program groups adjacent occupied columns and measures footprint and flatness. A flat square, narrower flat cylinder and curved sphere identify the three known props. The selected centroid sets the arm and reach target. A simulator state check rejects a mismatch. The shuffle flag cycles all three positions by one slot.
 
@@ -44,6 +44,6 @@ The planner selects a fixed route offset. The moving option slides the barrier a
 
 The automated scenario bypasses the parser to test the engine directly. It disables task keys and exits after the final return. It checks a blocked path, a moving barrier and three shuffled retrievals. The verifier rejects incomplete sequences and requires the walking clock to stay fixed during the hold. Return coordinates are simulated object positions with a scripted grasp. The 0.5 cm tolerance measures animation consistency only.
 
-The separate end-to-end run used `python3 Tools/fetch.py "నాకు బంతి తీసుకురా" --shuffle --moving`. See the [mission events](Evidence/telugu.log) and the final frame below.
+See the [recorded mission events](Evidence/moving-ball.log) and the final frame below.
 
 ![NOVA holding the requested white sphere after returning](Evidence/sphere.png)

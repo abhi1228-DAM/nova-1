@@ -14,7 +14,7 @@ from fetch import parse
 ROOT = Path(__file__).resolve().parents[1]
 NAMES = ('cube', 'bottle', 'sphere')
 ALIASES = {'cube':0,'block':0,'bottle':1,'sphere':2,'ball':2,
-           'క్యూబ్':0,'బాటిల్':1,'బంతి':2}
+           }
 MODEL = 'qwen2.5:3b'
 SYSTEM = """You plan simulated object retrieval. Return JSON only, for example
 {"items":["bottle","cube"]}. Map ball to sphere and block to cube.
@@ -48,9 +48,9 @@ def last(db):
 
 def plan(text, db, model=infer):
     text=' '.join(text.casefold().split()).rstrip('.!?')
-    if text in ('again','repeat','repeat that','do that again','మళ్ళీ'):
+    if text in ('again','repeat','repeat that','do that again'):
         return last(db), 'history'
-    if not text or len(text)>240 or re.search(r"[^a-z0-9 ,.'\u0c00-\u0c7f]",text):
+    if not text or len(text)>240 or re.search(r"[^a-z0-9 ,.']",text):
         raise ValueError('Ask for one to three named objects.')
     if re.search(r"\b(no|not|never|don|dont|avoid|skip|except|without|stop|cancel|ignore|instead|throw|drop|or|before|after|unless|if|only|twice|two|three)\b|\d",text):
         raise ValueError('Please use a positive request in execution order.')

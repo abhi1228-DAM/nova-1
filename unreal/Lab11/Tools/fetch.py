@@ -10,7 +10,6 @@ NAMES = {
     "bottle": 1, "red bottle": 1,
     "sphere": 2, "white sphere": 2, "ball": 2, "white ball": 2,
 }
-TELUGU = {"క్యూబ్": 0, "బాటిల్": 1, "ఎర్ర బాటిల్": 1, "బంతి": 2, "తెల్ల బంతి": 2}
 
 
 def parse(text):
@@ -18,9 +17,6 @@ def parse(text):
     match = re.fullmatch(r"(?:please )?(?:bring|fetch|get|retrieve|pick up) (?:me )?(?:the |a |an )?(.+?)(?: please)?", text)
     if match and match[1] in NAMES:
         return NAMES[match[1]]
-    match = re.fullmatch(r"(?:నాకు )?(.+?) (?:తీసుకురా|తీసుకురండి)", text)
-    if match and match[1] in TELUGU:
-        return TELUGU[match[1]]
     raise ValueError("Request rejected. Name one object, e.g. Bring me the red bottle.")
 
 

@@ -15,7 +15,7 @@ class TestNova(unittest.TestCase):
         self.assertEqual(ids,[1,0])
 
     def test_local_commands(self):
-        self.assertEqual(plan('నాకు బంతి తీసుకురా',self.db)[0],[2])
+        self.assertEqual(plan('Fetch the ball',self.db)[0],[2])
         self.assertEqual(plan('get the amber cube',self.db)[0],[0])
 
     def test_refuse(self):
