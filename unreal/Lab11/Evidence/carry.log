@@ -1,0 +1,17 @@
+[2026.12.29-20.46.23:263][  1]LogTemp: Display: LAB17 BEGIN 2
+[2026.12.29-20.46.24:420][ 63]LogTemp: Display: LAB16 SHAPE class=0 pixels=256 flat=256
+[2026.12.29-20.46.24:420][ 63]LogTemp: Display: LAB16 SHAPE class=1 pixels=140 flat=140
+[2026.12.29-20.46.24:420][ 63]LogTemp: Display: LAB16 SHAPE class=2 pixels=208 flat=68
+[2026.12.29-20.46.24:420][ 63]LogTemp: Display: LAB16 PLAN id=2 y=14.00 side=1
+[2026.12.29-20.46.24:420][ 63]LogTemp: Display: LAB11 depth target pixels 208 barrier pixels 1024
+[2026.12.29-20.46.24:420][ 63]LogTemp: Display: LAB11 ALLOW target 20.00 14.00 barrier -96.00 15.00 detour -24.0
+[2026.12.29-20.46.26:744][183]LogTemp: Display: LAB16 HOLD at 2.242
+[2026.12.29-20.46.28:814][295]LogTemp: Display: LAB16 RESUME at 2.242
+[2026.12.29-20.46.38:843][528]LogTemp: Display: LAB11 ARRIVED
+[2026.12.29-20.46.44:912][716]LogTemp: Display: DUAL CONTACT side=1 gap=8.000
+[2026.12.29-20.46.44:912][716]LogTemp: Display: LAB11 GRASP
+[2026.12.29-20.46.55:934][ 13]LogTemp: Display: DUAL RETURN gap=8.000
+[2026.12.29-20.46.55:937][ 13]LogTemp: Display: LAB16 DELIVER id=2 side=1 error=0.000
+[2026.12.29-20.46.55:937][ 13]LogTemp: Display: LAB11 RETURN X=-168.000 Y=0.000 Z=135.000
+[2026.12.29-20.46.56:163][ 14]LogTemp: Display: LAB17 DONE 0 2
+[2026.12.29-20.46.56:163][ 14]LogTemp: Display: LAB17 COMPLETE
