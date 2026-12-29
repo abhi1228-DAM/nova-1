@@ -1,0 +1,10 @@
+/Binaries/
+/Intermediate/
+/Saved/
+/DerivedDataCache/
+/Reports/
+/.vscode/
+/.idea/
+*.xcodeproj/
+*.xcworkspace/
+.DS_Store

@@ -1,0 +1,48 @@
+#pragma once
+#include "CoreMinimal.h"
+#include "GameFramework/GameModeBase.h"
+#include "GameFramework/HUD.h"
+#include "NovaTask.generated.h"
+UCLASS()
+class ANovaHUD : public AHUD {
+ GENERATED_BODY()
+public:
+ virtual void DrawHUD() override;
+};
+class UProceduralMeshComponent;
+class UStaticMeshComponent;
+UCLASS()
+class ANovaTask : public AGameModeBase
+{
+ GENERATED_BODY()
+public:
+ ANovaTask();
+ virtual void BeginPlay() override;
+ virtual void Tick(float DeltaSeconds) override;
+ friend class ANovaHUD;
+private:
+ UProceduralMeshComponent* Parts[16]={};
+ UStaticMeshComponent* Objects[3]={};
+ bool AtGoal[3]={},Paused=false,FaultNext=false,Fault=false;
+ int Active=-1,Item=0,Done=0,Job=0,Phase=1,Locked=0,Pending=-1;
+ double Time=0,Clock=0,Error=0,MaxError=0;
+ FVector Start,End,Frozen;
+ FVector Arm(int side,FVector goal,double grip);
+ void Walk(double dt);
+ class ACameraActor* LabCam=nullptr;
+ FVector ViewPos=FVector::ZeroVector;
+ FQuat ViewRot=FQuat::Identity;
+ UStaticMeshComponent* Pads[7]={};
+ class USceneCaptureComponent2D* Sensor=nullptr;
+ UStaticMeshComponent* Barrier=nullptr;
+ int Verify=0,Mission=1;
+ bool Scan();
+ double Route=0,ScanTime=0;
+ FVector Target=FVector::ZeroVector;
+ int Profile=0,Cursor=0;
+ double WalkTime=0;
+ bool Walking=true,Recording=false;
+ TArray<int32> Demo;
+ void ResetTask();
+ void Plan();
+};
