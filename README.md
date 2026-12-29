@@ -1,5 +1,7 @@
 # NOVA-1 · Humanoid robotics simulation
 
+**[V1.16 · Live Unreal balance](unreal/Lab11/V1.16.md)** — An eight-joint MuJoCo biped drives the Unreal robot during a push. Includes paired tests, measured recoveries and a recorded failure.
+
 **[V1.15 · Integrated Unreal benchmark](unreal/Lab11/V1.15.md)** — Teach a sphere and cube retrieval, then replay it on a rearranged table. Includes local vision, a PPO ankle forecast, moving-barrier prediction, fault recovery and measured results.
 
 **[V1.9 · Local vision in Unreal](unreal/Lab11/Vision.md)** — An optional Qwen3-VL check compares simulated depth silhouettes with the planned pickup station before approach. Includes two recorded retrievals and limitations.

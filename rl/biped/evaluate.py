@@ -1,10 +1,11 @@
+from pathlib import Path
 import json
 import numpy as np
 from biped import Biped
 
 
 def policy(seed):
-    with np.load(f'actor_{seed}.npz', allow_pickle=False) as f:
+    with np.load(Path(__file__).parent/f'actor_{seed}.npz', allow_pickle=False) as f:
         layers = [(f[f'w{i}'], f[f'b{i}']) for i in range(3)]
     def act(x):
         for i,(w,b) in enumerate(layers):

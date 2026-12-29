@@ -49,6 +49,10 @@ private:
  double WalkTime=0;
  bool Walking=true,Recording=false;
  TArray<int32> Demo;
+ FString BalanceToken;
+ int BalanceTick=0,BalanceResult=0;
+ double BalanceWait=0,BalanceClock=0,TiltDeg=0,DriftCm=0,PushN=0;
+ void BalanceStep(double dt);
  void ResetTask();
  void Plan();
 };

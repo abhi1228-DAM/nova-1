@@ -1,0 +1,9 @@
+{
+  "seed": 16000,
+  "steps": 200,
+  "status": 1,
+  "force_N": 64.891,
+  "peak_deg": 3.5944,
+  "final_deg": 0.2728,
+  "drift_cm": 0.5379
+}

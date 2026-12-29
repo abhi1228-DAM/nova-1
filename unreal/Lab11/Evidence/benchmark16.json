@@ -1,0 +1,4030 @@
+{
+  "standard": {
+    "totals": {
+      "PD": {
+        "held": 93,
+        "recovered": 93
+      },
+      "PPO": {
+        "held": 94,
+        "recovered": 93
+      }
+    },
+    "episodes": [
+      {
+        "PD": {
+          "seed": 16000,
+          "steps": 200,
+          "status": 1,
+          "force_N": 64.891,
+          "peak_deg": 3.5581,
+          "final_deg": 0.0663,
+          "drift_cm": 0.8836
+        },
+        "PPO": {
+          "seed": 16000,
+          "steps": 200,
+          "status": 1,
+          "force_N": 64.891,
+          "peak_deg": 3.5944,
+          "final_deg": 0.2728,
+          "drift_cm": 0.5379
+        }
+      },
+      {
+        "PD": {
+          "seed": 16001,
+          "steps": 200,
+          "status": 1,
+          "force_N": 44.646,
+          "peak_deg": 2.9346,
+          "final_deg": 0.0617,
+          "drift_cm": 0.0711
+        },
+        "PPO": {
+          "seed": 16001,
+          "steps": 200,
+          "status": 1,
+          "force_N": 44.646,
+          "peak_deg": 2.9848,
+          "final_deg": 0.3153,
+          "drift_cm": 0.0512
+        }
+      },
+      {
+        "PD": {
+          "seed": 16002,
+          "steps": 200,
+          "status": 1,
+          "force_N": 58.853,
+          "peak_deg": 5.1041,
+          "final_deg": 0.1034,
+          "drift_cm": 0.0594
+        },
+        "PPO": {
+          "seed": 16002,
+          "steps": 200,
+          "status": 1,
+          "force_N": 58.853,
+          "peak_deg": 5.3449,
+          "final_deg": 0.2829,
+          "drift_cm": 0.094
+        }
+      },
+      {
+        "PD": {
+          "seed": 16003,
+          "steps": 200,
+          "status": 1,
+          "force_N": 36.473,
+          "peak_deg": 0.7064,
+          "final_deg": 0.0043,
+          "drift_cm": 0.1443
+        },
+        "PPO": {
+          "seed": 16003,
+          "steps": 200,
+          "status": 1,
+          "force_N": 36.473,
+          "peak_deg": 0.909,
+          "final_deg": 0.3016,
+          "drift_cm": 0.2998
+        }
+      },
+      {
+        "PD": {
+          "seed": 16004,
+          "steps": 200,
+          "status": 1,
+          "force_N": 56.882,
+          "peak_deg": 2.5351,
+          "final_deg": 0.0383,
+          "drift_cm": 0.4913
+        },
+        "PPO": {
+          "seed": 16004,
+          "steps": 200,
+          "status": 1,
+          "force_N": 56.882,
+          "peak_deg": 2.5044,
+          "final_deg": 0.3065,
+          "drift_cm": 0.5712
+        }
+      },
+      {
+        "PD": {
+          "seed": 16005,
+          "steps": 200,
+          "status": 1,
+          "force_N": 51.237,
+          "peak_deg": 2.8347,
+          "final_deg": 0.0946,
+          "drift_cm": 0.1808
+        },
+        "PPO": {
+          "seed": 16005,
+          "steps": 200,
+          "status": 1,
+          "force_N": 51.237,
+          "peak_deg": 2.2846,
+          "final_deg": 0.2716,
+          "drift_cm": 0.1821
+        }
+      },
+      {
+        "PD": {
+          "seed": 16006,
+          "steps": 200,
+          "status": 1,
+          "force_N": 58.406,
+          "peak_deg": 8.6446,
+          "final_deg": 0.494,
+          "drift_cm": 0.2904
+        },
+        "PPO": {
+          "seed": 16006,
+          "steps": 200,
+          "status": 1,
+          "force_N": 58.406,
+          "peak_deg": 8.0403,
+          "final_deg": 0.4056,
+          "drift_cm": 0.2885
+        }
+      },
+      {
+        "PD": {
+          "seed": 16007,
+          "steps": 131,
+          "status": -1,
+          "force_N": 71.698,
+          "peak_deg": 29.1811,
+          "final_deg": 29.1811,
+          "drift_cm": 40.693
+        },
+        "PPO": {
+          "seed": 16007,
+          "steps": 139,
+          "status": -1,
+          "force_N": 71.698,
+          "peak_deg": 29.3279,
+          "final_deg": 29.3279,
+          "drift_cm": 38.6209
+        }
+      },
+      {
+        "PD": {
+          "seed": 16008,
+          "steps": 200,
+          "status": 1,
+          "force_N": 28.417,
+          "peak_deg": 0.9235,
+          "final_deg": 0.0313,
+          "drift_cm": 0.0791
+        },
+        "PPO": {
+          "seed": 16008,
+          "steps": 200,
+          "status": 1,
+          "force_N": 28.417,
+          "peak_deg": 0.7182,
+          "final_deg": 0.2896,
+          "drift_cm": 0.1265
+        }
+      },
+      {
+        "PD": {
+          "seed": 16009,
+          "steps": 200,
+          "status": 1,
+          "force_N": 39.421,
+          "peak_deg": 2.7181,
+          "final_deg": 0.0993,
+          "drift_cm": 0.1603
+        },
+        "PPO": {
+          "seed": 16009,
+          "steps": 200,
+          "status": 1,
+          "force_N": 39.421,
+          "peak_deg": 3.083,
+          "final_deg": 0.3302,
+          "drift_cm": 0.0334
+        }
+      },
+      {
+        "PD": {
+          "seed": 16010,
+          "steps": 134,
+          "status": -1,
+          "force_N": 74.789,
+          "peak_deg": 29.7074,
+          "final_deg": 29.7074,
+          "drift_cm": 41.5982
+        },
+        "PPO": {
+          "seed": 16010,
+          "steps": 136,
+          "status": -1,
+          "force_N": 74.789,
+          "peak_deg": 28.7603,
+          "final_deg": 28.7603,
+          "drift_cm": 37.653
+        }
+      },
+      {
+        "PD": {
+          "seed": 16011,
+          "steps": 200,
+          "status": 1,
+          "force_N": 30.065,
+          "peak_deg": 0.9484,
+          "final_deg": 0.0326,
+          "drift_cm": 0.0809
+        },
+        "PPO": {
+          "seed": 16011,
+          "steps": 200,
+          "status": 1,
+          "force_N": 30.065,
+          "peak_deg": 1.1207,
+          "final_deg": 0.3081,
+          "drift_cm": 0.0751
+        }
+      },
+      {
+        "PD": {
+          "seed": 16012,
+          "steps": 200,
+          "status": 1,
+          "force_N": 34.866,
+          "peak_deg": 2.1337,
+          "final_deg": 0.069,
+          "drift_cm": 0.1641
+        },
+        "PPO": {
+          "seed": 16012,
+          "steps": 200,
+          "status": 1,
+          "force_N": 34.866,
+          "peak_deg": 1.8846,
+          "final_deg": 0.2749,
+          "drift_cm": 0.1843
+        }
+      },
+      {
+        "PD": {
+          "seed": 16013,
+          "steps": 200,
+          "status": 1,
+          "force_N": 48.652,
+          "peak_deg": 1.5787,
+          "final_deg": 0.0279,
+          "drift_cm": 0.0878
+        },
+        "PPO": {
+          "seed": 16013,
+          "steps": 200,
+          "status": 1,
+          "force_N": 48.652,
+          "peak_deg": 1.4422,
+          "final_deg": 0.2868,
+          "drift_cm": 0.0633
+        }
+      },
+      {
+        "PD": {
+          "seed": 16014,
+          "steps": 200,
+          "status": 1,
+          "force_N": 47.149,
+          "peak_deg": 1.8445,
+          "final_deg": 0.0396,
+          "drift_cm": 0.2937
+        },
+        "PPO": {
+          "seed": 16014,
+          "steps": 200,
+          "status": 1,
+          "force_N": 47.149,
+          "peak_deg": 1.8162,
+          "final_deg": 0.3064,
+          "drift_cm": 0.1171
+        }
+      },
+      {
+        "PD": {
+          "seed": 16015,
+          "steps": 200,
+          "status": 1,
+          "force_N": 57.947,
+          "peak_deg": 2.9859,
+          "final_deg": 0.1022,
+          "drift_cm": 0.9133
+        },
+        "PPO": {
+          "seed": 16015,
+          "steps": 200,
+          "status": 1,
+          "force_N": 57.947,
+          "peak_deg": 3.7295,
+          "final_deg": 0.3256,
+          "drift_cm": 1.3035
+        }
+      },
+      {
+        "PD": {
+          "seed": 16016,
+          "steps": 200,
+          "status": 1,
+          "force_N": 50.372,
+          "peak_deg": 1.3465,
+          "final_deg": 0.0254,
+          "drift_cm": 0.1435
+        },
+        "PPO": {
+          "seed": 16016,
+          "steps": 200,
+          "status": 1,
+          "force_N": 50.372,
+          "peak_deg": 1.5865,
+          "final_deg": 0.2903,
+          "drift_cm": 0.4009
+        }
+      },
+      {
+        "PD": {
+          "seed": 16017,
+          "steps": 200,
+          "status": 1,
+          "force_N": 60.5,
+          "peak_deg": 5.2822,
+          "final_deg": 0.0402,
+          "drift_cm": 0.134
+        },
+        "PPO": {
+          "seed": 16017,
+          "steps": 200,
+          "status": 1,
+          "force_N": 60.5,
+          "peak_deg": 4.8895,
+          "final_deg": 0.2722,
+          "drift_cm": 0.1437
+        }
+      },
+      {
+        "PD": {
+          "seed": 16018,
+          "steps": 200,
+          "status": 1,
+          "force_N": 42.172,
+          "peak_deg": 1.1892,
+          "final_deg": 0.0332,
+          "drift_cm": 0.2763
+        },
+        "PPO": {
+          "seed": 16018,
+          "steps": 200,
+          "status": 1,
+          "force_N": 42.172,
+          "peak_deg": 1.0891,
+          "final_deg": 0.2942,
+          "drift_cm": 0.41
+        }
+      },
+      {
+        "PD": {
+          "seed": 16019,
+          "steps": 200,
+          "status": 1,
+          "force_N": 39.971,
+          "peak_deg": 2.9353,
+          "final_deg": 0.0988,
+          "drift_cm": 0.1443
+        },
+        "PPO": {
+          "seed": 16019,
+          "steps": 200,
+          "status": 1,
+          "force_N": 39.971,
+          "peak_deg": 2.5687,
+          "final_deg": 0.2659,
+          "drift_cm": 0.1418
+        }
+      },
+      {
+        "PD": {
+          "seed": 16020,
+          "steps": 200,
+          "status": 1,
+          "force_N": 62.815,
+          "peak_deg": 8.5828,
+          "final_deg": 1.0663,
+          "drift_cm": 0.8635
+        },
+        "PPO": {
+          "seed": 16020,
+          "steps": 200,
+          "status": 1,
+          "force_N": 62.815,
+          "peak_deg": 8.1362,
+          "final_deg": 0.667,
+          "drift_cm": 0.3669
+        }
+      },
+      {
+        "PD": {
+          "seed": 16021,
+          "steps": 200,
+          "status": 1,
+          "force_N": 66.899,
+          "peak_deg": 7.2981,
+          "final_deg": 0.7989,
+          "drift_cm": 0.8866
+        },
+        "PPO": {
+          "seed": 16021,
+          "steps": 200,
+          "status": 1,
+          "force_N": 66.899,
+          "peak_deg": 6.3588,
+          "final_deg": 0.196,
+          "drift_cm": 0.4318
+        }
+      },
+      {
+        "PD": {
+          "seed": 16022,
+          "steps": 200,
+          "status": 1,
+          "force_N": 35.21,
+          "peak_deg": 1.4876,
+          "final_deg": 0.0505,
+          "drift_cm": 0.0569
+        },
+        "PPO": {
+          "seed": 16022,
+          "steps": 200,
+          "status": 1,
+          "force_N": 35.21,
+          "peak_deg": 1.252,
+          "final_deg": 0.2854,
+          "drift_cm": 0.0657
+        }
+      },
+      {
+        "PD": {
+          "seed": 16023,
+          "steps": 200,
+          "status": 1,
+          "force_N": 48.991,
+          "peak_deg": 2.6789,
+          "final_deg": 0.019,
+          "drift_cm": 0.0606
+        },
+        "PPO": {
+          "seed": 16023,
+          "steps": 200,
+          "status": 1,
+          "force_N": 48.991,
+          "peak_deg": 2.1049,
+          "final_deg": 0.3096,
+          "drift_cm": 0.0884
+        }
+      },
+      {
+        "PD": {
+          "seed": 16024,
+          "steps": 200,
+          "status": 1,
+          "force_N": 35.706,
+          "peak_deg": 2.5101,
+          "final_deg": 0.0643,
+          "drift_cm": 0.173
+        },
+        "PPO": {
+          "seed": 16024,
+          "steps": 200,
+          "status": 1,
+          "force_N": 35.706,
+          "peak_deg": 2.2924,
+          "final_deg": 0.2744,
+          "drift_cm": 0.2013
+        }
+      },
+      {
+        "PD": {
+          "seed": 16025,
+          "steps": 200,
+          "status": 1,
+          "force_N": 57.129,
+          "peak_deg": 5.6954,
+          "final_deg": 0.2983,
+          "drift_cm": 0.197
+        },
+        "PPO": {
+          "seed": 16025,
+          "steps": 200,
+          "status": 1,
+          "force_N": 57.129,
+          "peak_deg": 5.0381,
+          "final_deg": 0.338,
+          "drift_cm": 0.1317
+        }
+      },
+      {
+        "PD": {
+          "seed": 16026,
+          "steps": 200,
+          "status": 1,
+          "force_N": 47.077,
+          "peak_deg": 2.1951,
+          "final_deg": 0.059,
+          "drift_cm": 0.0613
+        },
+        "PPO": {
+          "seed": 16026,
+          "steps": 200,
+          "status": 1,
+          "force_N": 47.077,
+          "peak_deg": 2.1434,
+          "final_deg": 0.3093,
+          "drift_cm": 0.0884
+        }
+      },
+      {
+        "PD": {
+          "seed": 16027,
+          "steps": 200,
+          "status": 1,
+          "force_N": 59.749,
+          "peak_deg": 4.9824,
+          "final_deg": 0.3312,
+          "drift_cm": 0.284
+        },
+        "PPO": {
+          "seed": 16027,
+          "steps": 200,
+          "status": 1,
+          "force_N": 59.749,
+          "peak_deg": 4.2819,
+          "final_deg": 0.3938,
+          "drift_cm": 0.0963
+        }
+      },
+      {
+        "PD": {
+          "seed": 16028,
+          "steps": 200,
+          "status": 1,
+          "force_N": 71.193,
+          "peak_deg": 3.9463,
+          "final_deg": 0.0057,
+          "drift_cm": 0.6484
+        },
+        "PPO": {
+          "seed": 16028,
+          "steps": 200,
+          "status": 1,
+          "force_N": 71.193,
+          "peak_deg": 4.5064,
+          "final_deg": 0.2743,
+          "drift_cm": 0.2877
+        }
+      },
+      {
+        "PD": {
+          "seed": 16029,
+          "steps": 200,
+          "status": 1,
+          "force_N": 56.901,
+          "peak_deg": 2.9766,
+          "final_deg": 0.1002,
+          "drift_cm": 0.884
+        },
+        "PPO": {
+          "seed": 16029,
+          "steps": 200,
+          "status": 1,
+          "force_N": 56.901,
+          "peak_deg": 3.7177,
+          "final_deg": 0.326,
+          "drift_cm": 1.3713
+        }
+      },
+      {
+        "PD": {
+          "seed": 16030,
+          "steps": 200,
+          "status": 1,
+          "force_N": 38.28,
+          "peak_deg": 2.6216,
+          "final_deg": 0.0154,
+          "drift_cm": 0.083
+        },
+        "PPO": {
+          "seed": 16030,
+          "steps": 200,
+          "status": 1,
+          "force_N": 38.28,
+          "peak_deg": 3.0793,
+          "final_deg": 0.3086,
+          "drift_cm": 0.0329
+        }
+      },
+      {
+        "PD": {
+          "seed": 16031,
+          "steps": 200,
+          "status": 1,
+          "force_N": 58.112,
+          "peak_deg": 4.7121,
+          "final_deg": 0.2593,
+          "drift_cm": 0.1098
+        },
+        "PPO": {
+          "seed": 16031,
+          "steps": 200,
+          "status": 1,
+          "force_N": 58.112,
+          "peak_deg": 4.253,
+          "final_deg": 0.375,
+          "drift_cm": 0.1339
+        }
+      },
+      {
+        "PD": {
+          "seed": 16032,
+          "steps": 113,
+          "status": -1,
+          "force_N": 72.131,
+          "peak_deg": 29.2182,
+          "final_deg": 29.2182,
+          "drift_cm": 40.6854
+        },
+        "PPO": {
+          "seed": 16032,
+          "steps": 120,
+          "status": -1,
+          "force_N": 72.131,
+          "peak_deg": 29.1009,
+          "final_deg": 29.1009,
+          "drift_cm": 39.0101
+        }
+      },
+      {
+        "PD": {
+          "seed": 16033,
+          "steps": 200,
+          "status": 1,
+          "force_N": 61.293,
+          "peak_deg": 3.7895,
+          "final_deg": 0.1046,
+          "drift_cm": 0.3167
+        },
+        "PPO": {
+          "seed": 16033,
+          "steps": 200,
+          "status": 1,
+          "force_N": 61.293,
+          "peak_deg": 4.6771,
+          "final_deg": 0.324,
+          "drift_cm": 1.2381
+        }
+      },
+      {
+        "PD": {
+          "seed": 16034,
+          "steps": 200,
+          "status": 1,
+          "force_N": 49.968,
+          "peak_deg": 2.801,
+          "final_deg": 0.0972,
+          "drift_cm": 0.1052
+        },
+        "PPO": {
+          "seed": 16034,
+          "steps": 200,
+          "status": 1,
+          "force_N": 49.968,
+          "peak_deg": 3.4977,
+          "final_deg": 0.3267,
+          "drift_cm": 0.3933
+        }
+      },
+      {
+        "PD": {
+          "seed": 16035,
+          "steps": 126,
+          "status": -1,
+          "force_N": 74.074,
+          "peak_deg": 28.8985,
+          "final_deg": 28.8985,
+          "drift_cm": 40.5666
+        },
+        "PPO": {
+          "seed": 16035,
+          "steps": 174,
+          "status": -1,
+          "force_N": 74.074,
+          "peak_deg": 28.8376,
+          "final_deg": 28.8376,
+          "drift_cm": 38.8753
+        }
+      },
+      {
+        "PD": {
+          "seed": 16036,
+          "steps": 200,
+          "status": 1,
+          "force_N": 55.155,
+          "peak_deg": 4.0422,
+          "final_deg": 0.1304,
+          "drift_cm": 0.2147
+        },
+        "PPO": {
+          "seed": 16036,
+          "steps": 200,
+          "status": 1,
+          "force_N": 55.155,
+          "peak_deg": 4.4956,
+          "final_deg": 0.331,
+          "drift_cm": 0.0623
+        }
+      },
+      {
+        "PD": {
+          "seed": 16037,
+          "steps": 200,
+          "status": 1,
+          "force_N": 72.823,
+          "peak_deg": 6.5092,
+          "final_deg": 0.2953,
+          "drift_cm": 0.6931
+        },
+        "PPO": {
+          "seed": 16037,
+          "steps": 200,
+          "status": 1,
+          "force_N": 72.823,
+          "peak_deg": 5.9447,
+          "final_deg": 0.2303,
+          "drift_cm": 1.199
+        }
+      },
+      {
+        "PD": {
+          "seed": 16038,
+          "steps": 200,
+          "status": 1,
+          "force_N": 54.514,
+          "peak_deg": 4.3813,
+          "final_deg": 0.1141,
+          "drift_cm": 0.1559
+        },
+        "PPO": {
+          "seed": 16038,
+          "steps": 200,
+          "status": 1,
+          "force_N": 54.514,
+          "peak_deg": 3.5726,
+          "final_deg": 0.2546,
+          "drift_cm": 0.2545
+        }
+      },
+      {
+        "PD": {
+          "seed": 16039,
+          "steps": 200,
+          "status": 1,
+          "force_N": 52.568,
+          "peak_deg": 4.671,
+          "final_deg": 0.1341,
+          "drift_cm": 0.1253
+        },
+        "PPO": {
+          "seed": 16039,
+          "steps": 200,
+          "status": 1,
+          "force_N": 52.568,
+          "peak_deg": 4.2834,
+          "final_deg": 0.2587,
+          "drift_cm": 0.1392
+        }
+      },
+      {
+        "PD": {
+          "seed": 16040,
+          "steps": 200,
+          "status": 1,
+          "force_N": 72.008,
+          "peak_deg": 5.0637,
+          "final_deg": 0.0128,
+          "drift_cm": 0.4395
+        },
+        "PPO": {
+          "seed": 16040,
+          "steps": 200,
+          "status": 1,
+          "force_N": 72.008,
+          "peak_deg": 4.979,
+          "final_deg": 0.3,
+          "drift_cm": 0.3114
+        }
+      },
+      {
+        "PD": {
+          "seed": 16041,
+          "steps": 200,
+          "status": 1,
+          "force_N": 59.995,
+          "peak_deg": 3.9147,
+          "final_deg": 0.0853,
+          "drift_cm": 1.0916
+        },
+        "PPO": {
+          "seed": 16041,
+          "steps": 200,
+          "status": 1,
+          "force_N": 59.995,
+          "peak_deg": 4.0319,
+          "final_deg": 0.2553,
+          "drift_cm": 1.1947
+        }
+      },
+      {
+        "PD": {
+          "seed": 16042,
+          "steps": 200,
+          "status": 1,
+          "force_N": 39.95,
+          "peak_deg": 0.8319,
+          "final_deg": 0.0001,
+          "drift_cm": 0.3137
+        },
+        "PPO": {
+          "seed": 16042,
+          "steps": 200,
+          "status": 1,
+          "force_N": 39.95,
+          "peak_deg": 0.8246,
+          "final_deg": 0.3024,
+          "drift_cm": 0.1296
+        }
+      },
+      {
+        "PD": {
+          "seed": 16043,
+          "steps": 200,
+          "status": 1,
+          "force_N": 61.632,
+          "peak_deg": 3.9416,
+          "final_deg": 0.0724,
+          "drift_cm": 0.1208
+        },
+        "PPO": {
+          "seed": 16043,
+          "steps": 200,
+          "status": 1,
+          "force_N": 61.632,
+          "peak_deg": 4.6431,
+          "final_deg": 0.3089,
+          "drift_cm": 0.4377
+        }
+      },
+      {
+        "PD": {
+          "seed": 16044,
+          "steps": 200,
+          "status": 1,
+          "force_N": 50.986,
+          "peak_deg": 4.7361,
+          "final_deg": 0.1277,
+          "drift_cm": 0.2165
+        },
+        "PPO": {
+          "seed": 16044,
+          "steps": 200,
+          "status": 1,
+          "force_N": 50.986,
+          "peak_deg": 4.7493,
+          "final_deg": 0.3299,
+          "drift_cm": 0.1347
+        }
+      },
+      {
+        "PD": {
+          "seed": 16045,
+          "steps": 200,
+          "status": 1,
+          "force_N": 35.958,
+          "peak_deg": 1.7226,
+          "final_deg": 0.0018,
+          "drift_cm": 0.057
+        },
+        "PPO": {
+          "seed": 16045,
+          "steps": 200,
+          "status": 1,
+          "force_N": 35.958,
+          "peak_deg": 1.3863,
+          "final_deg": 0.2883,
+          "drift_cm": 0.0847
+        }
+      },
+      {
+        "PD": {
+          "seed": 16046,
+          "steps": 200,
+          "status": 1,
+          "force_N": 49.926,
+          "peak_deg": 2.3611,
+          "final_deg": 0.0457,
+          "drift_cm": 0.7667
+        },
+        "PPO": {
+          "seed": 16046,
+          "steps": 200,
+          "status": 1,
+          "force_N": 49.926,
+          "peak_deg": 2.9942,
+          "final_deg": 0.3146,
+          "drift_cm": 0.8888
+        }
+      },
+      {
+        "PD": {
+          "seed": 16047,
+          "steps": 200,
+          "status": 1,
+          "force_N": 25.255,
+          "peak_deg": 1.5383,
+          "final_deg": 0.0316,
+          "drift_cm": 0.065
+        },
+        "PPO": {
+          "seed": 16047,
+          "steps": 200,
+          "status": 1,
+          "force_N": 25.255,
+          "peak_deg": 1.2344,
+          "final_deg": 0.3001,
+          "drift_cm": 0.0948
+        }
+      },
+      {
+        "PD": {
+          "seed": 16048,
+          "steps": 200,
+          "status": 1,
+          "force_N": 35.301,
+          "peak_deg": 2.2638,
+          "final_deg": 0.0595,
+          "drift_cm": 0.0975
+        },
+        "PPO": {
+          "seed": 16048,
+          "steps": 200,
+          "status": 1,
+          "force_N": 35.301,
+          "peak_deg": 2.6097,
+          "final_deg": 0.308,
+          "drift_cm": 0.0515
+        }
+      },
+      {
+        "PD": {
+          "seed": 16049,
+          "steps": 200,
+          "status": 1,
+          "force_N": 42.094,
+          "peak_deg": 3.1305,
+          "final_deg": 0.0396,
+          "drift_cm": 0.0646
+        },
+        "PPO": {
+          "seed": 16049,
+          "steps": 200,
+          "status": 1,
+          "force_N": 42.094,
+          "peak_deg": 3.4393,
+          "final_deg": 0.3136,
+          "drift_cm": 0.0668
+        }
+      },
+      {
+        "PD": {
+          "seed": 16050,
+          "steps": 200,
+          "status": 1,
+          "force_N": 63.062,
+          "peak_deg": 3.2952,
+          "final_deg": 0.0658,
+          "drift_cm": 1.0532
+        },
+        "PPO": {
+          "seed": 16050,
+          "steps": 200,
+          "status": 1,
+          "force_N": 63.062,
+          "peak_deg": 3.1983,
+          "final_deg": 0.3114,
+          "drift_cm": 0.7647
+        }
+      },
+      {
+        "PD": {
+          "seed": 16051,
+          "steps": 200,
+          "status": 1,
+          "force_N": 43.995,
+          "peak_deg": 3.4446,
+          "final_deg": 0.0599,
+          "drift_cm": 0.1319
+        },
+        "PPO": {
+          "seed": 16051,
+          "steps": 200,
+          "status": 1,
+          "force_N": 43.995,
+          "peak_deg": 2.8171,
+          "final_deg": 0.275,
+          "drift_cm": 0.1779
+        }
+      },
+      {
+        "PD": {
+          "seed": 16052,
+          "steps": 200,
+          "status": 1,
+          "force_N": 49.988,
+          "peak_deg": 2.5814,
+          "final_deg": 0.0907,
+          "drift_cm": 0.1197
+        },
+        "PPO": {
+          "seed": 16052,
+          "steps": 200,
+          "status": 1,
+          "force_N": 49.988,
+          "peak_deg": 2.5333,
+          "final_deg": 0.2716,
+          "drift_cm": 0.0861
+        }
+      },
+      {
+        "PD": {
+          "seed": 16053,
+          "steps": 123,
+          "status": -1,
+          "force_N": 69.301,
+          "peak_deg": 29.6941,
+          "final_deg": 29.6941,
+          "drift_cm": 41.1861
+        },
+        "PPO": {
+          "seed": 16053,
+          "steps": 131,
+          "status": -1,
+          "force_N": 69.301,
+          "peak_deg": 29.4889,
+          "final_deg": 29.4889,
+          "drift_cm": 39.0994
+        }
+      },
+      {
+        "PD": {
+          "seed": 16054,
+          "steps": 200,
+          "status": 1,
+          "force_N": 37.828,
+          "peak_deg": 1.7283,
+          "final_deg": 0.0604,
+          "drift_cm": 0.0903
+        },
+        "PPO": {
+          "seed": 16054,
+          "steps": 200,
+          "status": 1,
+          "force_N": 37.828,
+          "peak_deg": 1.8084,
+          "final_deg": 0.3155,
+          "drift_cm": 0.0297
+        }
+      },
+      {
+        "PD": {
+          "seed": 16055,
+          "steps": 200,
+          "status": 1,
+          "force_N": 48.929,
+          "peak_deg": 2.7802,
+          "final_deg": 0.0387,
+          "drift_cm": 0.0764
+        },
+        "PPO": {
+          "seed": 16055,
+          "steps": 200,
+          "status": 1,
+          "force_N": 48.929,
+          "peak_deg": 2.2217,
+          "final_deg": 0.2997,
+          "drift_cm": 0.0807
+        }
+      },
+      {
+        "PD": {
+          "seed": 16056,
+          "steps": 200,
+          "status": 1,
+          "force_N": 48.295,
+          "peak_deg": 3.8449,
+          "final_deg": 0.1013,
+          "drift_cm": 0.1263
+        },
+        "PPO": {
+          "seed": 16056,
+          "steps": 200,
+          "status": 1,
+          "force_N": 48.295,
+          "peak_deg": 4.2329,
+          "final_deg": 0.3252,
+          "drift_cm": 0.0089
+        }
+      },
+      {
+        "PD": {
+          "seed": 16057,
+          "steps": 200,
+          "status": 1,
+          "force_N": 35.063,
+          "peak_deg": 1.8284,
+          "final_deg": 0.0599,
+          "drift_cm": 0.1135
+        },
+        "PPO": {
+          "seed": 16057,
+          "steps": 200,
+          "status": 1,
+          "force_N": 35.063,
+          "peak_deg": 1.947,
+          "final_deg": 0.3155,
+          "drift_cm": 0.0174
+        }
+      },
+      {
+        "PD": {
+          "seed": 16058,
+          "steps": 200,
+          "status": 1,
+          "force_N": 51.645,
+          "peak_deg": 3.0463,
+          "final_deg": 0.0072,
+          "drift_cm": 0.3854
+        },
+        "PPO": {
+          "seed": 16058,
+          "steps": 200,
+          "status": 1,
+          "force_N": 51.645,
+          "peak_deg": 3.1649,
+          "final_deg": 0.2779,
+          "drift_cm": 0.6184
+        }
+      },
+      {
+        "PD": {
+          "seed": 16059,
+          "steps": 200,
+          "status": 1,
+          "force_N": 59.405,
+          "peak_deg": 3.0989,
+          "final_deg": 0.0793,
+          "drift_cm": 0.6776
+        },
+        "PPO": {
+          "seed": 16059,
+          "steps": 200,
+          "status": 1,
+          "force_N": 59.405,
+          "peak_deg": 3.1957,
+          "final_deg": 0.2857,
+          "drift_cm": 0.9973
+        }
+      },
+      {
+        "PD": {
+          "seed": 16060,
+          "steps": 200,
+          "status": 1,
+          "force_N": 62.555,
+          "peak_deg": 4.418,
+          "final_deg": 0.0079,
+          "drift_cm": 0.1079
+        },
+        "PPO": {
+          "seed": 16060,
+          "steps": 200,
+          "status": 1,
+          "force_N": 62.555,
+          "peak_deg": 4.9736,
+          "final_deg": 0.2921,
+          "drift_cm": 0.1517
+        }
+      },
+      {
+        "PD": {
+          "seed": 16061,
+          "steps": 200,
+          "status": 1,
+          "force_N": 43.397,
+          "peak_deg": 2.4601,
+          "final_deg": 0.0352,
+          "drift_cm": 0.0867
+        },
+        "PPO": {
+          "seed": 16061,
+          "steps": 200,
+          "status": 1,
+          "force_N": 43.397,
+          "peak_deg": 2.4999,
+          "final_deg": 0.311,
+          "drift_cm": 0.0841
+        }
+      },
+      {
+        "PD": {
+          "seed": 16062,
+          "steps": 200,
+          "status": 1,
+          "force_N": 45.802,
+          "peak_deg": 1.872,
+          "final_deg": 0.0508,
+          "drift_cm": 0.6263
+        },
+        "PPO": {
+          "seed": 16062,
+          "steps": 200,
+          "status": 1,
+          "force_N": 45.802,
+          "peak_deg": 1.679,
+          "final_deg": 0.2787,
+          "drift_cm": 0.3357
+        }
+      },
+      {
+        "PD": {
+          "seed": 16063,
+          "steps": 200,
+          "status": 1,
+          "force_N": 66.58,
+          "peak_deg": 3.9934,
+          "final_deg": 0.047,
+          "drift_cm": 0.2222
+        },
+        "PPO": {
+          "seed": 16063,
+          "steps": 200,
+          "status": 1,
+          "force_N": 66.58,
+          "peak_deg": 4.2091,
+          "final_deg": 0.308,
+          "drift_cm": 0.5904
+        }
+      },
+      {
+        "PD": {
+          "seed": 16064,
+          "steps": 200,
+          "status": 1,
+          "force_N": 30.607,
+          "peak_deg": 2.248,
+          "final_deg": 0.0215,
+          "drift_cm": 0.0615
+        },
+        "PPO": {
+          "seed": 16064,
+          "steps": 200,
+          "status": 1,
+          "force_N": 30.607,
+          "peak_deg": 2.6108,
+          "final_deg": 0.295,
+          "drift_cm": 0.0172
+        }
+      },
+      {
+        "PD": {
+          "seed": 16065,
+          "steps": 200,
+          "status": 1,
+          "force_N": 44.382,
+          "peak_deg": 2.0179,
+          "final_deg": 0.0196,
+          "drift_cm": 0.6261
+        },
+        "PPO": {
+          "seed": 16065,
+          "steps": 200,
+          "status": 1,
+          "force_N": 44.382,
+          "peak_deg": 2.0066,
+          "final_deg": 0.2859,
+          "drift_cm": 0.5362
+        }
+      },
+      {
+        "PD": {
+          "seed": 16066,
+          "steps": 200,
+          "status": 1,
+          "force_N": 55.464,
+          "peak_deg": 4.9158,
+          "final_deg": 0.0113,
+          "drift_cm": 0.1013
+        },
+        "PPO": {
+          "seed": 16066,
+          "steps": 200,
+          "status": 1,
+          "force_N": 55.464,
+          "peak_deg": 4.1879,
+          "final_deg": 0.2652,
+          "drift_cm": 0.2844
+        }
+      },
+      {
+        "PD": {
+          "seed": 16067,
+          "steps": 200,
+          "status": 1,
+          "force_N": 52.462,
+          "peak_deg": 3.0876,
+          "final_deg": 0.0896,
+          "drift_cm": 0.0431
+        },
+        "PPO": {
+          "seed": 16067,
+          "steps": 200,
+          "status": 1,
+          "force_N": 52.462,
+          "peak_deg": 3.1285,
+          "final_deg": 0.2623,
+          "drift_cm": 0.1066
+        }
+      },
+      {
+        "PD": {
+          "seed": 16068,
+          "steps": 200,
+          "status": 1,
+          "force_N": 40.034,
+          "peak_deg": 2.2677,
+          "final_deg": 0.0365,
+          "drift_cm": 0.1119
+        },
+        "PPO": {
+          "seed": 16068,
+          "steps": 200,
+          "status": 1,
+          "force_N": 40.034,
+          "peak_deg": 2.3315,
+          "final_deg": 0.3102,
+          "drift_cm": 0.0489
+        }
+      },
+      {
+        "PD": {
+          "seed": 16069,
+          "steps": 200,
+          "status": 1,
+          "force_N": 37.148,
+          "peak_deg": 2.0265,
+          "final_deg": 0.036,
+          "drift_cm": 0.126
+        },
+        "PPO": {
+          "seed": 16069,
+          "steps": 200,
+          "status": 1,
+          "force_N": 37.148,
+          "peak_deg": 2.1376,
+          "final_deg": 0.303,
+          "drift_cm": 0.0592
+        }
+      },
+      {
+        "PD": {
+          "seed": 16070,
+          "steps": 200,
+          "status": 1,
+          "force_N": 37.272,
+          "peak_deg": 1.0105,
+          "final_deg": 0.0333,
+          "drift_cm": 0.1466
+        },
+        "PPO": {
+          "seed": 16070,
+          "steps": 200,
+          "status": 1,
+          "force_N": 37.272,
+          "peak_deg": 0.8612,
+          "final_deg": 0.2877,
+          "drift_cm": 0.1577
+        }
+      },
+      {
+        "PD": {
+          "seed": 16071,
+          "steps": 200,
+          "status": 1,
+          "force_N": 49.608,
+          "peak_deg": 3.439,
+          "final_deg": 0.0898,
+          "drift_cm": 0.0454
+        },
+        "PPO": {
+          "seed": 16071,
+          "steps": 200,
+          "status": 1,
+          "force_N": 49.608,
+          "peak_deg": 2.9124,
+          "final_deg": 0.346,
+          "drift_cm": 0.0942
+        }
+      },
+      {
+        "PD": {
+          "seed": 16072,
+          "steps": 200,
+          "status": 1,
+          "force_N": 35.65,
+          "peak_deg": 2.3265,
+          "final_deg": 0.06,
+          "drift_cm": 0.1786
+        },
+        "PPO": {
+          "seed": 16072,
+          "steps": 200,
+          "status": 1,
+          "force_N": 35.65,
+          "peak_deg": 2.0959,
+          "final_deg": 0.2747,
+          "drift_cm": 0.2108
+        }
+      },
+      {
+        "PD": {
+          "seed": 16073,
+          "steps": 200,
+          "status": 1,
+          "force_N": 48.323,
+          "peak_deg": 4.376,
+          "final_deg": 0.1319,
+          "drift_cm": 0.1933
+        },
+        "PPO": {
+          "seed": 16073,
+          "steps": 200,
+          "status": 1,
+          "force_N": 48.323,
+          "peak_deg": 4.5464,
+          "final_deg": 0.3274,
+          "drift_cm": 0.076
+        }
+      },
+      {
+        "PD": {
+          "seed": 16074,
+          "steps": 200,
+          "status": 1,
+          "force_N": 73.987,
+          "peak_deg": 4.049,
+          "final_deg": 0.0172,
+          "drift_cm": 0.1762
+        },
+        "PPO": {
+          "seed": 16074,
+          "steps": 200,
+          "status": 1,
+          "force_N": 73.987,
+          "peak_deg": 3.8618,
+          "final_deg": 0.3047,
+          "drift_cm": 0.1868
+        }
+      },
+      {
+        "PD": {
+          "seed": 16075,
+          "steps": 200,
+          "status": 1,
+          "force_N": 40.633,
+          "peak_deg": 1.2361,
+          "final_deg": 0.0085,
+          "drift_cm": 0.1274
+        },
+        "PPO": {
+          "seed": 16075,
+          "steps": 200,
+          "status": 1,
+          "force_N": 40.633,
+          "peak_deg": 1.1633,
+          "final_deg": 0.3079,
+          "drift_cm": 0.1391
+        }
+      },
+      {
+        "PD": {
+          "seed": 16076,
+          "steps": 200,
+          "status": 1,
+          "force_N": 34.002,
+          "peak_deg": 1.2251,
+          "final_deg": 0.0216,
+          "drift_cm": 0.0907
+        },
+        "PPO": {
+          "seed": 16076,
+          "steps": 200,
+          "status": 1,
+          "force_N": 34.002,
+          "peak_deg": 0.983,
+          "final_deg": 0.302,
+          "drift_cm": 0.0802
+        }
+      },
+      {
+        "PD": {
+          "seed": 16077,
+          "steps": 200,
+          "status": 1,
+          "force_N": 74.868,
+          "peak_deg": 4.7463,
+          "final_deg": 0.0825,
+          "drift_cm": 0.1753
+        },
+        "PPO": {
+          "seed": 16077,
+          "steps": 200,
+          "status": 1,
+          "force_N": 74.868,
+          "peak_deg": 4.8079,
+          "final_deg": 0.294,
+          "drift_cm": 0.5306
+        }
+      },
+      {
+        "PD": {
+          "seed": 16078,
+          "steps": 200,
+          "status": 1,
+          "force_N": 56.7,
+          "peak_deg": 3.7499,
+          "final_deg": 0.0812,
+          "drift_cm": 0.2308
+        },
+        "PPO": {
+          "seed": 16078,
+          "steps": 200,
+          "status": 1,
+          "force_N": 56.7,
+          "peak_deg": 3.9394,
+          "final_deg": 0.2575,
+          "drift_cm": 0.6346
+        }
+      },
+      {
+        "PD": {
+          "seed": 16079,
+          "steps": 200,
+          "status": 1,
+          "force_N": 42.541,
+          "peak_deg": 1.756,
+          "final_deg": 0.0496,
+          "drift_cm": 0.2985
+        },
+        "PPO": {
+          "seed": 16079,
+          "steps": 200,
+          "status": 1,
+          "force_N": 42.541,
+          "peak_deg": 1.7498,
+          "final_deg": 0.3104,
+          "drift_cm": 0.0998
+        }
+      },
+      {
+        "PD": {
+          "seed": 16080,
+          "steps": 110,
+          "status": -1,
+          "force_N": 70.981,
+          "peak_deg": 29.4276,
+          "final_deg": 29.4276,
+          "drift_cm": 40.8937
+        },
+        "PPO": {
+          "seed": 16080,
+          "steps": 114,
+          "status": -1,
+          "force_N": 70.981,
+          "peak_deg": 29.2229,
+          "final_deg": 29.2229,
+          "drift_cm": 38.9158
+        }
+      },
+      {
+        "PD": {
+          "seed": 16081,
+          "steps": 200,
+          "status": 1,
+          "force_N": 69.522,
+          "peak_deg": 6.2108,
+          "final_deg": 0.3303,
+          "drift_cm": 0.3872
+        },
+        "PPO": {
+          "seed": 16081,
+          "steps": 200,
+          "status": 1,
+          "force_N": 69.522,
+          "peak_deg": 6.0292,
+          "final_deg": 0.211,
+          "drift_cm": 0.106
+        }
+      },
+      {
+        "PD": {
+          "seed": 16082,
+          "steps": 200,
+          "status": 1,
+          "force_N": 50.644,
+          "peak_deg": 3.3529,
+          "final_deg": 0.1134,
+          "drift_cm": 0.0299
+        },
+        "PPO": {
+          "seed": 16082,
+          "steps": 200,
+          "status": 1,
+          "force_N": 50.644,
+          "peak_deg": 3.0121,
+          "final_deg": 0.3615,
+          "drift_cm": 0.0583
+        }
+      },
+      {
+        "PD": {
+          "seed": 16083,
+          "steps": 200,
+          "status": 1,
+          "force_N": 70.264,
+          "peak_deg": 7.8686,
+          "final_deg": 0.2491,
+          "drift_cm": 0.1097
+        },
+        "PPO": {
+          "seed": 16083,
+          "steps": 200,
+          "status": 1,
+          "force_N": 70.264,
+          "peak_deg": 6.8234,
+          "final_deg": 0.0811,
+          "drift_cm": 0.5877
+        }
+      },
+      {
+        "PD": {
+          "seed": 16084,
+          "steps": 200,
+          "status": 1,
+          "force_N": 57.504,
+          "peak_deg": 3.0892,
+          "final_deg": 0.0714,
+          "drift_cm": 0.9146
+        },
+        "PPO": {
+          "seed": 16084,
+          "steps": 200,
+          "status": 1,
+          "force_N": 57.504,
+          "peak_deg": 3.1314,
+          "final_deg": 0.2686,
+          "drift_cm": 0.7025
+        }
+      },
+      {
+        "PD": {
+          "seed": 16085,
+          "steps": 200,
+          "status": 1,
+          "force_N": 33.989,
+          "peak_deg": 1.2003,
+          "final_deg": 0.0385,
+          "drift_cm": 0.0478
+        },
+        "PPO": {
+          "seed": 16085,
+          "steps": 200,
+          "status": 1,
+          "force_N": 33.989,
+          "peak_deg": 0.9068,
+          "final_deg": 0.2861,
+          "drift_cm": 0.1314
+        }
+      },
+      {
+        "PD": {
+          "seed": 16086,
+          "steps": 200,
+          "status": 1,
+          "force_N": 61.155,
+          "peak_deg": 3.2504,
+          "final_deg": 0.0279,
+          "drift_cm": 0.9672
+        },
+        "PPO": {
+          "seed": 16086,
+          "steps": 200,
+          "status": 1,
+          "force_N": 61.155,
+          "peak_deg": 3.9956,
+          "final_deg": 0.2506,
+          "drift_cm": 1.6046
+        }
+      },
+      {
+        "PD": {
+          "seed": 16087,
+          "steps": 200,
+          "status": 1,
+          "force_N": 51.403,
+          "peak_deg": 1.6773,
+          "final_deg": 0.0273,
+          "drift_cm": 0.3955
+        },
+        "PPO": {
+          "seed": 16087,
+          "steps": 200,
+          "status": 1,
+          "force_N": 51.403,
+          "peak_deg": 1.4864,
+          "final_deg": 0.3155,
+          "drift_cm": 0.2194
+        }
+      },
+      {
+        "PD": {
+          "seed": 16088,
+          "steps": 200,
+          "status": 1,
+          "force_N": 49.614,
+          "peak_deg": 3.8878,
+          "final_deg": 0.1266,
+          "drift_cm": 0.1703
+        },
+        "PPO": {
+          "seed": 16088,
+          "steps": 200,
+          "status": 1,
+          "force_N": 49.614,
+          "peak_deg": 4.1752,
+          "final_deg": 0.3315,
+          "drift_cm": 0.061
+        }
+      },
+      {
+        "PD": {
+          "seed": 16089,
+          "steps": 200,
+          "status": 1,
+          "force_N": 60.314,
+          "peak_deg": 3.8548,
+          "final_deg": 0.0782,
+          "drift_cm": 0.1817
+        },
+        "PPO": {
+          "seed": 16089,
+          "steps": 200,
+          "status": 1,
+          "force_N": 60.314,
+          "peak_deg": 4.5036,
+          "final_deg": 0.3111,
+          "drift_cm": 0.2431
+        }
+      },
+      {
+        "PD": {
+          "seed": 16090,
+          "steps": 200,
+          "status": 1,
+          "force_N": 38.191,
+          "peak_deg": 1.7162,
+          "final_deg": 0.0261,
+          "drift_cm": 0.0621
+        },
+        "PPO": {
+          "seed": 16090,
+          "steps": 200,
+          "status": 1,
+          "force_N": 38.191,
+          "peak_deg": 1.5674,
+          "final_deg": 0.2822,
+          "drift_cm": 0.0612
+        }
+      },
+      {
+        "PD": {
+          "seed": 16091,
+          "steps": 200,
+          "status": 1,
+          "force_N": 35.997,
+          "peak_deg": 2.2651,
+          "final_deg": 0.0308,
+          "drift_cm": 0.1012
+        },
+        "PPO": {
+          "seed": 16091,
+          "steps": 200,
+          "status": 1,
+          "force_N": 35.997,
+          "peak_deg": 2.1531,
+          "final_deg": 0.2958,
+          "drift_cm": 0.2217
+        }
+      },
+      {
+        "PD": {
+          "seed": 16092,
+          "steps": 200,
+          "status": 1,
+          "force_N": 48.362,
+          "peak_deg": 2.153,
+          "final_deg": 0.0765,
+          "drift_cm": 0.3587
+        },
+        "PPO": {
+          "seed": 16092,
+          "steps": 200,
+          "status": 1,
+          "force_N": 48.362,
+          "peak_deg": 2.8871,
+          "final_deg": 0.3171,
+          "drift_cm": 1.0499
+        }
+      },
+      {
+        "PD": {
+          "seed": 16093,
+          "steps": 200,
+          "status": 1,
+          "force_N": 66.657,
+          "peak_deg": 4.0005,
+          "final_deg": 0.0447,
+          "drift_cm": 1.229
+        },
+        "PPO": {
+          "seed": 16093,
+          "steps": 200,
+          "status": 1,
+          "force_N": 66.657,
+          "peak_deg": 3.6032,
+          "final_deg": 0.2831,
+          "drift_cm": 0.4531
+        }
+      },
+      {
+        "PD": {
+          "seed": 16094,
+          "steps": 200,
+          "status": 1,
+          "force_N": 39.405,
+          "peak_deg": 1.372,
+          "final_deg": 0.0132,
+          "drift_cm": 0.0744
+        },
+        "PPO": {
+          "seed": 16094,
+          "steps": 200,
+          "status": 1,
+          "force_N": 39.405,
+          "peak_deg": 1.022,
+          "final_deg": 0.3165,
+          "drift_cm": 0.0899
+        }
+      },
+      {
+        "PD": {
+          "seed": 16095,
+          "steps": 200,
+          "status": 1,
+          "force_N": 73.183,
+          "peak_deg": 4.9365,
+          "final_deg": 0.2252,
+          "drift_cm": 0.2669
+        },
+        "PPO": {
+          "seed": 16095,
+          "steps": 200,
+          "status": 1,
+          "force_N": 73.183,
+          "peak_deg": 5.2711,
+          "final_deg": 0.2368,
+          "drift_cm": 0.4419
+        }
+      },
+      {
+        "PD": {
+          "seed": 16096,
+          "steps": 200,
+          "status": 1,
+          "force_N": 55.792,
+          "peak_deg": 4.102,
+          "final_deg": 0.2018,
+          "drift_cm": 0.1516
+        },
+        "PPO": {
+          "seed": 16096,
+          "steps": 200,
+          "status": 1,
+          "force_N": 55.792,
+          "peak_deg": 4.3612,
+          "final_deg": 0.2166,
+          "drift_cm": 0.1351
+        }
+      },
+      {
+        "PD": {
+          "seed": 16097,
+          "steps": 200,
+          "status": 1,
+          "force_N": 35.869,
+          "peak_deg": 2.5146,
+          "final_deg": 0.0201,
+          "drift_cm": 0.1225
+        },
+        "PPO": {
+          "seed": 16097,
+          "steps": 200,
+          "status": 1,
+          "force_N": 35.869,
+          "peak_deg": 2.7974,
+          "final_deg": 0.3073,
+          "drift_cm": 0.0629
+        }
+      },
+      {
+        "PD": {
+          "seed": 16098,
+          "steps": 200,
+          "status": 1,
+          "force_N": 39.712,
+          "peak_deg": 2.6915,
+          "final_deg": 0.0854,
+          "drift_cm": 0.1353
+        },
+        "PPO": {
+          "seed": 16098,
+          "steps": 200,
+          "status": 1,
+          "force_N": 39.712,
+          "peak_deg": 2.3861,
+          "final_deg": 0.2788,
+          "drift_cm": 0.1275
+        }
+      },
+      {
+        "PD": {
+          "seed": 16099,
+          "steps": 133,
+          "status": -1,
+          "force_N": 66.391,
+          "peak_deg": 29.7695,
+          "final_deg": 29.7695,
+          "drift_cm": 41.2294
+        },
+        "PPO": {
+          "seed": 16099,
+          "steps": 200,
+          "status": 2,
+          "force_N": 66.391,
+          "peak_deg": 9.6814,
+          "final_deg": 1.226,
+          "drift_cm": 0.3983
+        }
+      }
+    ]
+  },
+  "double": {
+    "totals": {
+      "PD": {
+        "held": 36,
+        "recovered": 36
+      },
+      "PPO": {
+        "held": 40,
+        "recovered": 39
+      }
+    },
+    "episodes": [
+      {
+        "PD": {
+          "seed": 16000,
+          "steps": 91,
+          "status": -1,
+          "force_N": 129.782,
+          "peak_deg": 29.482,
+          "final_deg": 29.482,
+          "drift_cm": 43.5964
+        },
+        "PPO": {
+          "seed": 16000,
+          "steps": 91,
+          "status": -1,
+          "force_N": 129.782,
+          "peak_deg": 29.136,
+          "final_deg": 29.136,
+          "drift_cm": 43.189
+        }
+      },
+      {
+        "PD": {
+          "seed": 16001,
+          "steps": 107,
+          "status": -1,
+          "force_N": 89.291,
+          "peak_deg": 28.7775,
+          "final_deg": 28.7775,
+          "drift_cm": 40.4622
+        },
+        "PPO": {
+          "seed": 16001,
+          "steps": 112,
+          "status": -1,
+          "force_N": 89.291,
+          "peak_deg": 29.6128,
+          "final_deg": 29.6128,
+          "drift_cm": 38.8583
+        }
+      },
+      {
+        "PD": {
+          "seed": 16002,
+          "steps": 84,
+          "status": -1,
+          "force_N": 117.706,
+          "peak_deg": 29.9021,
+          "final_deg": 29.9021,
+          "drift_cm": 42.0302
+        },
+        "PPO": {
+          "seed": 16002,
+          "steps": 83,
+          "status": -1,
+          "force_N": 117.706,
+          "peak_deg": 29.434,
+          "final_deg": 29.434,
+          "drift_cm": 38.8916
+        }
+      },
+      {
+        "PD": {
+          "seed": 16003,
+          "steps": 200,
+          "status": 1,
+          "force_N": 72.945,
+          "peak_deg": 3.494,
+          "final_deg": 0.0514,
+          "drift_cm": 0.1824
+        },
+        "PPO": {
+          "seed": 16003,
+          "steps": 200,
+          "status": 1,
+          "force_N": 72.945,
+          "peak_deg": 3.7053,
+          "final_deg": 0.269,
+          "drift_cm": 0.5034
+        }
+      },
+      {
+        "PD": {
+          "seed": 16004,
+          "steps": 98,
+          "status": -1,
+          "force_N": 113.765,
+          "peak_deg": 28.8844,
+          "final_deg": 28.8844,
+          "drift_cm": 41.2209
+        },
+        "PPO": {
+          "seed": 16004,
+          "steps": 100,
+          "status": -1,
+          "force_N": 113.765,
+          "peak_deg": 29.628,
+          "final_deg": 29.628,
+          "drift_cm": 42.318
+        }
+      },
+      {
+        "PD": {
+          "seed": 16005,
+          "steps": 126,
+          "status": -1,
+          "force_N": 102.474,
+          "peak_deg": 28.8272,
+          "final_deg": 28.8272,
+          "drift_cm": 39.9183
+        },
+        "PPO": {
+          "seed": 16005,
+          "steps": 200,
+          "status": 2,
+          "force_N": 102.474,
+          "peak_deg": 27.5461,
+          "final_deg": 27.5461,
+          "drift_cm": 35.6988
+        }
+      },
+      {
+        "PD": {
+          "seed": 16006,
+          "steps": 77,
+          "status": -1,
+          "force_N": 116.813,
+          "peak_deg": 29.8154,
+          "final_deg": 29.8154,
+          "drift_cm": 41.5323
+        },
+        "PPO": {
+          "seed": 16006,
+          "steps": 76,
+          "status": -1,
+          "force_N": 116.813,
+          "peak_deg": 29.1358,
+          "final_deg": 29.1358,
+          "drift_cm": 38.3896
+        }
+      },
+      {
+        "PD": {
+          "seed": 16007,
+          "steps": 76,
+          "status": -1,
+          "force_N": 143.396,
+          "peak_deg": 28.7963,
+          "final_deg": 28.7963,
+          "drift_cm": 42.4435
+        },
+        "PPO": {
+          "seed": 16007,
+          "steps": 75,
+          "status": -1,
+          "force_N": 143.396,
+          "peak_deg": 29.834,
+          "final_deg": 29.834,
+          "drift_cm": 39.057
+        }
+      },
+      {
+        "PD": {
+          "seed": 16008,
+          "steps": 200,
+          "status": 1,
+          "force_N": 56.833,
+          "peak_deg": 2.8867,
+          "final_deg": 0.0733,
+          "drift_cm": 0.879
+        },
+        "PPO": {
+          "seed": 16008,
+          "steps": 200,
+          "status": 1,
+          "force_N": 56.833,
+          "peak_deg": 2.9607,
+          "final_deg": 0.2842,
+          "drift_cm": 1.0352
+        }
+      },
+      {
+        "PD": {
+          "seed": 16009,
+          "steps": 108,
+          "status": -1,
+          "force_N": 78.842,
+          "peak_deg": 29.6778,
+          "final_deg": 29.6778,
+          "drift_cm": 41.0632
+        },
+        "PPO": {
+          "seed": 16009,
+          "steps": 109,
+          "status": -1,
+          "force_N": 78.842,
+          "peak_deg": 28.7967,
+          "final_deg": 28.7967,
+          "drift_cm": 38.0082
+        }
+      },
+      {
+        "PD": {
+          "seed": 16010,
+          "steps": 76,
+          "status": -1,
+          "force_N": 149.578,
+          "peak_deg": 29.4137,
+          "final_deg": 29.4137,
+          "drift_cm": 42.7593
+        },
+        "PPO": {
+          "seed": 16010,
+          "steps": 74,
+          "status": -1,
+          "force_N": 149.578,
+          "peak_deg": 28.7251,
+          "final_deg": 28.7251,
+          "drift_cm": 37.5869
+        }
+      },
+      {
+        "PD": {
+          "seed": 16011,
+          "steps": 200,
+          "status": 1,
+          "force_N": 60.13,
+          "peak_deg": 2.9753,
+          "final_deg": 0.04,
+          "drift_cm": 1.0636
+        },
+        "PPO": {
+          "seed": 16011,
+          "steps": 200,
+          "status": 1,
+          "force_N": 60.13,
+          "peak_deg": 2.9636,
+          "final_deg": 0.3072,
+          "drift_cm": 0.8813
+        }
+      },
+      {
+        "PD": {
+          "seed": 16012,
+          "steps": 200,
+          "status": 1,
+          "force_N": 69.732,
+          "peak_deg": 6.5386,
+          "final_deg": 0.2037,
+          "drift_cm": 0.335
+        },
+        "PPO": {
+          "seed": 16012,
+          "steps": 200,
+          "status": 1,
+          "force_N": 69.732,
+          "peak_deg": 5.7411,
+          "final_deg": 0.4321,
+          "drift_cm": 0.1394
+        }
+      },
+      {
+        "PD": {
+          "seed": 16013,
+          "steps": 200,
+          "status": 1,
+          "force_N": 97.303,
+          "peak_deg": 9.7784,
+          "final_deg": 2.9705,
+          "drift_cm": 3.6307
+        },
+        "PPO": {
+          "seed": 16013,
+          "steps": 200,
+          "status": 1,
+          "force_N": 97.303,
+          "peak_deg": 9.3247,
+          "final_deg": 0.6916,
+          "drift_cm": 0.4902
+        }
+      },
+      {
+        "PD": {
+          "seed": 16014,
+          "steps": 200,
+          "status": 1,
+          "force_N": 94.298,
+          "peak_deg": 6.8154,
+          "final_deg": 0.3066,
+          "drift_cm": 0.3168
+        },
+        "PPO": {
+          "seed": 16014,
+          "steps": 200,
+          "status": 1,
+          "force_N": 94.298,
+          "peak_deg": 6.3667,
+          "final_deg": 0.2613,
+          "drift_cm": 0.2272
+        }
+      },
+      {
+        "PD": {
+          "seed": 16015,
+          "steps": 115,
+          "status": -1,
+          "force_N": 115.895,
+          "peak_deg": 29.0495,
+          "final_deg": 29.0495,
+          "drift_cm": 43.2448
+        },
+        "PPO": {
+          "seed": 16015,
+          "steps": 111,
+          "status": -1,
+          "force_N": 115.895,
+          "peak_deg": 28.7814,
+          "final_deg": 28.7814,
+          "drift_cm": 43.0015
+        }
+      },
+      {
+        "PD": {
+          "seed": 16016,
+          "steps": 200,
+          "status": 1,
+          "force_N": 100.744,
+          "peak_deg": 7.6786,
+          "final_deg": 1.694,
+          "drift_cm": 2.4905
+        },
+        "PPO": {
+          "seed": 16016,
+          "steps": 200,
+          "status": 1,
+          "force_N": 100.744,
+          "peak_deg": 7.9352,
+          "final_deg": 0.6745,
+          "drift_cm": 0.2769
+        }
+      },
+      {
+        "PD": {
+          "seed": 16017,
+          "steps": 84,
+          "status": -1,
+          "force_N": 121.0,
+          "peak_deg": 29.6951,
+          "final_deg": 29.6951,
+          "drift_cm": 43.4179
+        },
+        "PPO": {
+          "seed": 16017,
+          "steps": 83,
+          "status": -1,
+          "force_N": 121.0,
+          "peak_deg": 29.7179,
+          "final_deg": 29.7179,
+          "drift_cm": 39.6706
+        }
+      },
+      {
+        "PD": {
+          "seed": 16018,
+          "steps": 200,
+          "status": 1,
+          "force_N": 84.343,
+          "peak_deg": 5.0119,
+          "final_deg": 0.1945,
+          "drift_cm": 0.2533
+        },
+        "PPO": {
+          "seed": 16018,
+          "steps": 200,
+          "status": 1,
+          "force_N": 84.343,
+          "peak_deg": 4.9192,
+          "final_deg": 0.4291,
+          "drift_cm": 0.5978
+        }
+      },
+      {
+        "PD": {
+          "seed": 16019,
+          "steps": 100,
+          "status": -1,
+          "force_N": 79.942,
+          "peak_deg": 29.168,
+          "final_deg": 29.168,
+          "drift_cm": 40.39
+        },
+        "PPO": {
+          "seed": 16019,
+          "steps": 101,
+          "status": -1,
+          "force_N": 79.942,
+          "peak_deg": 28.9364,
+          "final_deg": 28.9364,
+          "drift_cm": 38.309
+        }
+      },
+      {
+        "PD": {
+          "seed": 16020,
+          "steps": 77,
+          "status": -1,
+          "force_N": 125.631,
+          "peak_deg": 28.9186,
+          "final_deg": 28.9186,
+          "drift_cm": 40.1914
+        },
+        "PPO": {
+          "seed": 16020,
+          "steps": 77,
+          "status": -1,
+          "force_N": 125.631,
+          "peak_deg": 29.9073,
+          "final_deg": 29.9073,
+          "drift_cm": 39.2859
+        }
+      },
+      {
+        "PD": {
+          "seed": 16021,
+          "steps": 79,
+          "status": -1,
+          "force_N": 133.799,
+          "peak_deg": 29.1533,
+          "final_deg": 29.1533,
+          "drift_cm": 40.4639
+        },
+        "PPO": {
+          "seed": 16021,
+          "steps": 79,
+          "status": -1,
+          "force_N": 133.799,
+          "peak_deg": 29.7533,
+          "final_deg": 29.7533,
+          "drift_cm": 39.2636
+        }
+      },
+      {
+        "PD": {
+          "seed": 16022,
+          "steps": 200,
+          "status": 1,
+          "force_N": 70.419,
+          "peak_deg": 4.3349,
+          "final_deg": 0.0135,
+          "drift_cm": 1.3853
+        },
+        "PPO": {
+          "seed": 16022,
+          "steps": 200,
+          "status": 1,
+          "force_N": 70.419,
+          "peak_deg": 4.5129,
+          "final_deg": 0.321,
+          "drift_cm": 1.6792
+        }
+      },
+      {
+        "PD": {
+          "seed": 16023,
+          "steps": 200,
+          "status": 1,
+          "force_N": 97.982,
+          "peak_deg": 8.672,
+          "final_deg": 0.8032,
+          "drift_cm": 0.8433
+        },
+        "PPO": {
+          "seed": 16023,
+          "steps": 200,
+          "status": 1,
+          "force_N": 97.982,
+          "peak_deg": 6.6298,
+          "final_deg": 0.0937,
+          "drift_cm": 1.5664
+        }
+      },
+      {
+        "PD": {
+          "seed": 16024,
+          "steps": 115,
+          "status": -1,
+          "force_N": 71.413,
+          "peak_deg": 29.2928,
+          "final_deg": 29.2928,
+          "drift_cm": 40.6197
+        },
+        "PPO": {
+          "seed": 16024,
+          "steps": 120,
+          "status": -1,
+          "force_N": 71.413,
+          "peak_deg": 29.0714,
+          "final_deg": 29.0714,
+          "drift_cm": 38.6245
+        }
+      },
+      {
+        "PD": {
+          "seed": 16025,
+          "steps": 81,
+          "status": -1,
+          "force_N": 114.258,
+          "peak_deg": 29.2479,
+          "final_deg": 29.2479,
+          "drift_cm": 40.5812
+        },
+        "PPO": {
+          "seed": 16025,
+          "steps": 81,
+          "status": -1,
+          "force_N": 114.258,
+          "peak_deg": 29.7718,
+          "final_deg": 29.7718,
+          "drift_cm": 39.26
+        }
+      },
+      {
+        "PD": {
+          "seed": 16026,
+          "steps": 200,
+          "status": 1,
+          "force_N": 94.153,
+          "peak_deg": 6.5145,
+          "final_deg": 0.3393,
+          "drift_cm": 1.7045
+        },
+        "PPO": {
+          "seed": 16026,
+          "steps": 200,
+          "status": 1,
+          "force_N": 94.153,
+          "peak_deg": 6.3694,
+          "final_deg": 0.153,
+          "drift_cm": 2.1927
+        }
+      },
+      {
+        "PD": {
+          "seed": 16027,
+          "steps": 84,
+          "status": -1,
+          "force_N": 119.499,
+          "peak_deg": 28.7423,
+          "final_deg": 28.7423,
+          "drift_cm": 39.8001
+        },
+        "PPO": {
+          "seed": 16027,
+          "steps": 84,
+          "status": -1,
+          "force_N": 119.499,
+          "peak_deg": 28.9695,
+          "final_deg": 28.9695,
+          "drift_cm": 37.772
+        }
+      },
+      {
+        "PD": {
+          "seed": 16028,
+          "steps": 85,
+          "status": -1,
+          "force_N": 142.386,
+          "peak_deg": 28.999,
+          "final_deg": 28.999,
+          "drift_cm": 42.4367
+        },
+        "PPO": {
+          "seed": 16028,
+          "steps": 85,
+          "status": -1,
+          "force_N": 142.386,
+          "peak_deg": 29.4354,
+          "final_deg": 29.4354,
+          "drift_cm": 43.0839
+        }
+      },
+      {
+        "PD": {
+          "seed": 16029,
+          "steps": 121,
+          "status": -1,
+          "force_N": 113.803,
+          "peak_deg": 29.0863,
+          "final_deg": 29.0863,
+          "drift_cm": 43.2164
+        },
+        "PPO": {
+          "seed": 16029,
+          "steps": 116,
+          "status": -1,
+          "force_N": 113.803,
+          "peak_deg": 29.5441,
+          "final_deg": 29.5441,
+          "drift_cm": 43.9714
+        }
+      },
+      {
+        "PD": {
+          "seed": 16030,
+          "steps": 109,
+          "status": -1,
+          "force_N": 76.561,
+          "peak_deg": 28.6879,
+          "final_deg": 28.6879,
+          "drift_cm": 39.8243
+        },
+        "PPO": {
+          "seed": 16030,
+          "steps": 111,
+          "status": -1,
+          "force_N": 76.561,
+          "peak_deg": 29.3467,
+          "final_deg": 29.3467,
+          "drift_cm": 38.6294
+        }
+      },
+      {
+        "PD": {
+          "seed": 16031,
+          "steps": 85,
+          "status": -1,
+          "force_N": 116.224,
+          "peak_deg": 29.1825,
+          "final_deg": 29.1825,
+          "drift_cm": 40.4679
+        },
+        "PPO": {
+          "seed": 16031,
+          "steps": 85,
+          "status": -1,
+          "force_N": 116.224,
+          "peak_deg": 29.592,
+          "final_deg": 29.592,
+          "drift_cm": 38.7484
+        }
+      },
+      {
+        "PD": {
+          "seed": 16032,
+          "steps": 75,
+          "status": -1,
+          "force_N": 144.262,
+          "peak_deg": 29.2999,
+          "final_deg": 29.2999,
+          "drift_cm": 43.5143
+        },
+        "PPO": {
+          "seed": 16032,
+          "steps": 75,
+          "status": -1,
+          "force_N": 144.262,
+          "peak_deg": 29.9019,
+          "final_deg": 29.9019,
+          "drift_cm": 42.3318
+        }
+      },
+      {
+        "PD": {
+          "seed": 16033,
+          "steps": 105,
+          "status": -1,
+          "force_N": 122.587,
+          "peak_deg": 29.1414,
+          "final_deg": 29.1414,
+          "drift_cm": 40.8953
+        },
+        "PPO": {
+          "seed": 16033,
+          "steps": 104,
+          "status": -1,
+          "force_N": 122.587,
+          "peak_deg": 29.3778,
+          "final_deg": 29.3778,
+          "drift_cm": 40.9866
+        }
+      },
+      {
+        "PD": {
+          "seed": 16034,
+          "steps": 200,
+          "status": 1,
+          "force_N": 99.936,
+          "peak_deg": 9.1645,
+          "final_deg": 1.5524,
+          "drift_cm": 2.4263
+        },
+        "PPO": {
+          "seed": 16034,
+          "steps": 200,
+          "status": 1,
+          "force_N": 99.936,
+          "peak_deg": 9.9603,
+          "final_deg": 0.5589,
+          "drift_cm": 3.864
+        }
+      },
+      {
+        "PD": {
+          "seed": 16035,
+          "steps": 75,
+          "status": -1,
+          "force_N": 148.147,
+          "peak_deg": 29.3959,
+          "final_deg": 29.3959,
+          "drift_cm": 42.349
+        },
+        "PPO": {
+          "seed": 16035,
+          "steps": 75,
+          "status": -1,
+          "force_N": 148.147,
+          "peak_deg": 29.611,
+          "final_deg": 29.611,
+          "drift_cm": 41.3877
+        }
+      },
+      {
+        "PD": {
+          "seed": 16036,
+          "steps": 90,
+          "status": -1,
+          "force_N": 110.31,
+          "peak_deg": 28.7565,
+          "final_deg": 28.7565,
+          "drift_cm": 42.2283
+        },
+        "PPO": {
+          "seed": 16036,
+          "steps": 89,
+          "status": -1,
+          "force_N": 110.31,
+          "peak_deg": 29.433,
+          "final_deg": 29.433,
+          "drift_cm": 39.244
+        }
+      },
+      {
+        "PD": {
+          "seed": 16037,
+          "steps": 78,
+          "status": -1,
+          "force_N": 145.647,
+          "peak_deg": 29.3493,
+          "final_deg": 29.3493,
+          "drift_cm": 41.5631
+        },
+        "PPO": {
+          "seed": 16037,
+          "steps": 78,
+          "status": -1,
+          "force_N": 145.647,
+          "peak_deg": 29.1338,
+          "final_deg": 29.1338,
+          "drift_cm": 40.5681
+        }
+      },
+      {
+        "PD": {
+          "seed": 16038,
+          "steps": 87,
+          "status": -1,
+          "force_N": 109.029,
+          "peak_deg": 29.5235,
+          "final_deg": 29.5235,
+          "drift_cm": 41.892
+        },
+        "PPO": {
+          "seed": 16038,
+          "steps": 86,
+          "status": -1,
+          "force_N": 109.029,
+          "peak_deg": 28.9348,
+          "final_deg": 28.9348,
+          "drift_cm": 37.6578
+        }
+      },
+      {
+        "PD": {
+          "seed": 16039,
+          "steps": 84,
+          "status": -1,
+          "force_N": 105.135,
+          "peak_deg": 29.0093,
+          "final_deg": 29.0093,
+          "drift_cm": 40.8284
+        },
+        "PPO": {
+          "seed": 16039,
+          "steps": 84,
+          "status": -1,
+          "force_N": 105.135,
+          "peak_deg": 29.4043,
+          "final_deg": 29.4043,
+          "drift_cm": 39.1882
+        }
+      },
+      {
+        "PD": {
+          "seed": 16040,
+          "steps": 79,
+          "status": -1,
+          "force_N": 144.017,
+          "peak_deg": 29.0333,
+          "final_deg": 29.0333,
+          "drift_cm": 43.4093
+        },
+        "PPO": {
+          "seed": 16040,
+          "steps": 79,
+          "status": -1,
+          "force_N": 144.017,
+          "peak_deg": 28.8083,
+          "final_deg": 28.8083,
+          "drift_cm": 43.1753
+        }
+      },
+      {
+        "PD": {
+          "seed": 16041,
+          "steps": 95,
+          "status": -1,
+          "force_N": 119.991,
+          "peak_deg": 29.4162,
+          "final_deg": 29.4162,
+          "drift_cm": 45.9725
+        },
+        "PPO": {
+          "seed": 16041,
+          "steps": 95,
+          "status": -1,
+          "force_N": 119.991,
+          "peak_deg": 29.0163,
+          "final_deg": 29.0163,
+          "drift_cm": 45.6187
+        }
+      },
+      {
+        "PD": {
+          "seed": 16042,
+          "steps": 200,
+          "status": 1,
+          "force_N": 79.901,
+          "peak_deg": 3.9974,
+          "final_deg": 0.0509,
+          "drift_cm": 0.4372
+        },
+        "PPO": {
+          "seed": 16042,
+          "steps": 200,
+          "status": 1,
+          "force_N": 79.901,
+          "peak_deg": 3.947,
+          "final_deg": 0.3039,
+          "drift_cm": 0.4636
+        }
+      },
+      {
+        "PD": {
+          "seed": 16043,
+          "steps": 94,
+          "status": -1,
+          "force_N": 123.264,
+          "peak_deg": 29.6287,
+          "final_deg": 29.6287,
+          "drift_cm": 43.2011
+        },
+        "PPO": {
+          "seed": 16043,
+          "steps": 93,
+          "status": -1,
+          "force_N": 123.264,
+          "peak_deg": 29.0104,
+          "final_deg": 29.0104,
+          "drift_cm": 39.613
+        }
+      },
+      {
+        "PD": {
+          "seed": 16044,
+          "steps": 83,
+          "status": -1,
+          "force_N": 101.972,
+          "peak_deg": 28.763,
+          "final_deg": 28.763,
+          "drift_cm": 39.8632
+        },
+        "PPO": {
+          "seed": 16044,
+          "steps": 83,
+          "status": -1,
+          "force_N": 101.972,
+          "peak_deg": 29.0256,
+          "final_deg": 29.0256,
+          "drift_cm": 38.1604
+        }
+      },
+      {
+        "PD": {
+          "seed": 16045,
+          "steps": 200,
+          "status": 1,
+          "force_N": 71.917,
+          "peak_deg": 5.144,
+          "final_deg": 0.1174,
+          "drift_cm": 1.5715
+        },
+        "PPO": {
+          "seed": 16045,
+          "steps": 200,
+          "status": 1,
+          "force_N": 71.917,
+          "peak_deg": 4.6856,
+          "final_deg": 0.2512,
+          "drift_cm": 1.0823
+        }
+      },
+      {
+        "PD": {
+          "seed": 16046,
+          "steps": 118,
+          "status": -1,
+          "force_N": 99.852,
+          "peak_deg": 29.0358,
+          "final_deg": 29.0358,
+          "drift_cm": 41.4445
+        },
+        "PPO": {
+          "seed": 16046,
+          "steps": 114,
+          "status": -1,
+          "force_N": 99.852,
+          "peak_deg": 29.1104,
+          "final_deg": 29.1104,
+          "drift_cm": 41.5984
+        }
+      },
+      {
+        "PD": {
+          "seed": 16047,
+          "steps": 200,
+          "status": 1,
+          "force_N": 50.51,
+          "peak_deg": 3.3658,
+          "final_deg": 0.0509,
+          "drift_cm": 0.0526
+        },
+        "PPO": {
+          "seed": 16047,
+          "steps": 200,
+          "status": 1,
+          "force_N": 50.51,
+          "peak_deg": 2.7974,
+          "final_deg": 0.3228,
+          "drift_cm": 0.1145
+        }
+      },
+      {
+        "PD": {
+          "seed": 16048,
+          "steps": 200,
+          "status": 1,
+          "force_N": 70.602,
+          "peak_deg": 6.7119,
+          "final_deg": 0.6685,
+          "drift_cm": 0.6897
+        },
+        "PPO": {
+          "seed": 16048,
+          "steps": 200,
+          "status": 1,
+          "force_N": 70.602,
+          "peak_deg": 6.6821,
+          "final_deg": 0.4068,
+          "drift_cm": 0.2291
+        }
+      },
+      {
+        "PD": {
+          "seed": 16049,
+          "steps": 95,
+          "status": -1,
+          "force_N": 84.187,
+          "peak_deg": 28.8167,
+          "final_deg": 28.8167,
+          "drift_cm": 39.9355
+        },
+        "PPO": {
+          "seed": 16049,
+          "steps": 95,
+          "status": -1,
+          "force_N": 84.187,
+          "peak_deg": 28.8199,
+          "final_deg": 28.8199,
+          "drift_cm": 37.9034
+        }
+      },
+      {
+        "PD": {
+          "seed": 16050,
+          "steps": 107,
+          "status": -1,
+          "force_N": 126.125,
+          "peak_deg": 29.136,
+          "final_deg": 29.136,
+          "drift_cm": 43.78
+        },
+        "PPO": {
+          "seed": 16050,
+          "steps": 111,
+          "status": -1,
+          "force_N": 126.125,
+          "peak_deg": 29.1914,
+          "final_deg": 29.1914,
+          "drift_cm": 44.1649
+        }
+      },
+      {
+        "PD": {
+          "seed": 16051,
+          "steps": 92,
+          "status": -1,
+          "force_N": 87.99,
+          "peak_deg": 28.9495,
+          "final_deg": 28.9495,
+          "drift_cm": 40.2981
+        },
+        "PPO": {
+          "seed": 16051,
+          "steps": 93,
+          "status": -1,
+          "force_N": 87.99,
+          "peak_deg": 29.4359,
+          "final_deg": 29.4359,
+          "drift_cm": 38.5984
+        }
+      },
+      {
+        "PD": {
+          "seed": 16052,
+          "steps": 200,
+          "status": 1,
+          "force_N": 99.975,
+          "peak_deg": 8.1793,
+          "final_deg": 0.496,
+          "drift_cm": 2.6274
+        },
+        "PPO": {
+          "seed": 16052,
+          "steps": 200,
+          "status": 1,
+          "force_N": 99.975,
+          "peak_deg": 8.1896,
+          "final_deg": 0.3511,
+          "drift_cm": 1.9426
+        }
+      },
+      {
+        "PD": {
+          "seed": 16053,
+          "steps": 76,
+          "status": -1,
+          "force_N": 138.603,
+          "peak_deg": 29.8973,
+          "final_deg": 29.8973,
+          "drift_cm": 41.7303
+        },
+        "PPO": {
+          "seed": 16053,
+          "steps": 75,
+          "status": -1,
+          "force_N": 138.603,
+          "peak_deg": 29.1403,
+          "final_deg": 29.1403,
+          "drift_cm": 38.6897
+        }
+      },
+      {
+        "PD": {
+          "seed": 16054,
+          "steps": 200,
+          "status": 1,
+          "force_N": 75.655,
+          "peak_deg": 5.163,
+          "final_deg": 0.1832,
+          "drift_cm": 1.8177
+        },
+        "PPO": {
+          "seed": 16054,
+          "steps": 200,
+          "status": 1,
+          "force_N": 75.655,
+          "peak_deg": 4.9234,
+          "final_deg": 0.276,
+          "drift_cm": 0.6759
+        }
+      },
+      {
+        "PD": {
+          "seed": 16055,
+          "steps": 130,
+          "status": -1,
+          "force_N": 97.858,
+          "peak_deg": 29.0147,
+          "final_deg": 29.0147,
+          "drift_cm": 40.1717
+        },
+        "PPO": {
+          "seed": 16055,
+          "steps": 200,
+          "status": 1,
+          "force_N": 97.858,
+          "peak_deg": 8.5852,
+          "final_deg": 1.2091,
+          "drift_cm": 0.3531
+        }
+      },
+      {
+        "PD": {
+          "seed": 16056,
+          "steps": 90,
+          "status": -1,
+          "force_N": 96.591,
+          "peak_deg": 29.8762,
+          "final_deg": 29.8762,
+          "drift_cm": 41.9549
+        },
+        "PPO": {
+          "seed": 16056,
+          "steps": 89,
+          "status": -1,
+          "force_N": 96.591,
+          "peak_deg": 28.8712,
+          "final_deg": 28.8712,
+          "drift_cm": 38.6908
+        }
+      },
+      {
+        "PD": {
+          "seed": 16057,
+          "steps": 200,
+          "status": 1,
+          "force_N": 70.126,
+          "peak_deg": 4.4358,
+          "final_deg": 0.0862,
+          "drift_cm": 0.5843
+        },
+        "PPO": {
+          "seed": 16057,
+          "steps": 200,
+          "status": 1,
+          "force_N": 70.126,
+          "peak_deg": 4.2221,
+          "final_deg": 0.2913,
+          "drift_cm": 0.9723
+        }
+      },
+      {
+        "PD": {
+          "seed": 16058,
+          "steps": 200,
+          "status": 1,
+          "force_N": 103.29,
+          "peak_deg": 11.8695,
+          "final_deg": 1.8097,
+          "drift_cm": 2.2384
+        },
+        "PPO": {
+          "seed": 16058,
+          "steps": 200,
+          "status": 1,
+          "force_N": 103.29,
+          "peak_deg": 11.6768,
+          "final_deg": 0.1698,
+          "drift_cm": 2.3221
+        }
+      },
+      {
+        "PD": {
+          "seed": 16059,
+          "steps": 200,
+          "status": 1,
+          "force_N": 118.811,
+          "peak_deg": 11.9413,
+          "final_deg": 0.7038,
+          "drift_cm": 2.8895
+        },
+        "PPO": {
+          "seed": 16059,
+          "steps": 200,
+          "status": 1,
+          "force_N": 118.811,
+          "peak_deg": 11.622,
+          "final_deg": 0.4826,
+          "drift_cm": 3.7415
+        }
+      },
+      {
+        "PD": {
+          "seed": 16060,
+          "steps": 89,
+          "status": -1,
+          "force_N": 125.11,
+          "peak_deg": 29.3834,
+          "final_deg": 29.3834,
+          "drift_cm": 43.4188
+        },
+        "PPO": {
+          "seed": 16060,
+          "steps": 88,
+          "status": -1,
+          "force_N": 125.11,
+          "peak_deg": 29.7287,
+          "final_deg": 29.7287,
+          "drift_cm": 40.1172
+        }
+      },
+      {
+        "PD": {
+          "seed": 16061,
+          "steps": 200,
+          "status": 1,
+          "force_N": 86.793,
+          "peak_deg": 7.735,
+          "final_deg": 0.5886,
+          "drift_cm": 1.1793
+        },
+        "PPO": {
+          "seed": 16061,
+          "steps": 200,
+          "status": 1,
+          "force_N": 86.793,
+          "peak_deg": 7.3762,
+          "final_deg": 0.1103,
+          "drift_cm": 1.3463
+        }
+      },
+      {
+        "PD": {
+          "seed": 16062,
+          "steps": 200,
+          "status": 1,
+          "force_N": 91.604,
+          "peak_deg": 7.9526,
+          "final_deg": 0.463,
+          "drift_cm": 0.7746
+        },
+        "PPO": {
+          "seed": 16062,
+          "steps": 200,
+          "status": 1,
+          "force_N": 91.604,
+          "peak_deg": 7.6948,
+          "final_deg": 0.413,
+          "drift_cm": 0.4389
+        }
+      },
+      {
+        "PD": {
+          "seed": 16063,
+          "steps": 80,
+          "status": -1,
+          "force_N": 133.16,
+          "peak_deg": 29.5181,
+          "final_deg": 29.5181,
+          "drift_cm": 42.0617
+        },
+        "PPO": {
+          "seed": 16063,
+          "steps": 80,
+          "status": -1,
+          "force_N": 133.16,
+          "peak_deg": 29.5938,
+          "final_deg": 29.5938,
+          "drift_cm": 42.2769
+        }
+      },
+      {
+        "PD": {
+          "seed": 16064,
+          "steps": 151,
+          "status": -1,
+          "force_N": 61.214,
+          "peak_deg": 29.2573,
+          "final_deg": 29.2573,
+          "drift_cm": 40.6263
+        },
+        "PPO": {
+          "seed": 16064,
+          "steps": 200,
+          "status": 1,
+          "force_N": 61.214,
+          "peak_deg": 9.2359,
+          "final_deg": 0.1097,
+          "drift_cm": 0.4283
+        }
+      },
+      {
+        "PD": {
+          "seed": 16065,
+          "steps": 200,
+          "status": 1,
+          "force_N": 88.763,
+          "peak_deg": 9.2122,
+          "final_deg": 1.3385,
+          "drift_cm": 1.9474
+        },
+        "PPO": {
+          "seed": 16065,
+          "steps": 200,
+          "status": 1,
+          "force_N": 88.763,
+          "peak_deg": 8.9967,
+          "final_deg": 0.497,
+          "drift_cm": 1.0461
+        }
+      },
+      {
+        "PD": {
+          "seed": 16066,
+          "steps": 84,
+          "status": -1,
+          "force_N": 110.928,
+          "peak_deg": 29.5633,
+          "final_deg": 29.5633,
+          "drift_cm": 41.513
+        },
+        "PPO": {
+          "seed": 16066,
+          "steps": 83,
+          "status": -1,
+          "force_N": 110.928,
+          "peak_deg": 28.8579,
+          "final_deg": 28.8579,
+          "drift_cm": 37.6929
+        }
+      },
+      {
+        "PD": {
+          "seed": 16067,
+          "steps": 125,
+          "status": -1,
+          "force_N": 104.924,
+          "peak_deg": 29.0011,
+          "final_deg": 29.0011,
+          "drift_cm": 42.7412
+        },
+        "PPO": {
+          "seed": 16067,
+          "steps": 136,
+          "status": -1,
+          "force_N": 104.924,
+          "peak_deg": 28.7462,
+          "final_deg": 28.7462,
+          "drift_cm": 39.095
+        }
+      },
+      {
+        "PD": {
+          "seed": 16068,
+          "steps": 200,
+          "status": 1,
+          "force_N": 80.069,
+          "peak_deg": 6.4866,
+          "final_deg": 0.1006,
+          "drift_cm": 0.8134
+        },
+        "PPO": {
+          "seed": 16068,
+          "steps": 200,
+          "status": 1,
+          "force_N": 80.069,
+          "peak_deg": 5.9563,
+          "final_deg": 0.1532,
+          "drift_cm": 1.0579
+        }
+      },
+      {
+        "PD": {
+          "seed": 16069,
+          "steps": 200,
+          "status": 1,
+          "force_N": 74.296,
+          "peak_deg": 5.0502,
+          "final_deg": 0.3435,
+          "drift_cm": 0.1656
+        },
+        "PPO": {
+          "seed": 16069,
+          "steps": 200,
+          "status": 1,
+          "force_N": 74.296,
+          "peak_deg": 4.6045,
+          "final_deg": 0.1754,
+          "drift_cm": 0.7392
+        }
+      },
+      {
+        "PD": {
+          "seed": 16070,
+          "steps": 200,
+          "status": 1,
+          "force_N": 74.544,
+          "peak_deg": 3.9592,
+          "final_deg": 0.1112,
+          "drift_cm": 0.3254
+        },
+        "PPO": {
+          "seed": 16070,
+          "steps": 200,
+          "status": 1,
+          "force_N": 74.544,
+          "peak_deg": 3.679,
+          "final_deg": 0.3703,
+          "drift_cm": 0.6574
+        }
+      },
+      {
+        "PD": {
+          "seed": 16071,
+          "steps": 95,
+          "status": -1,
+          "force_N": 99.215,
+          "peak_deg": 29.781,
+          "final_deg": 29.781,
+          "drift_cm": 41.1175
+        },
+        "PPO": {
+          "seed": 16071,
+          "steps": 95,
+          "status": -1,
+          "force_N": 99.215,
+          "peak_deg": 29.1645,
+          "final_deg": 29.1645,
+          "drift_cm": 38.4687
+        }
+      },
+      {
+        "PD": {
+          "seed": 16072,
+          "steps": 146,
+          "status": -1,
+          "force_N": 71.299,
+          "peak_deg": 29.6446,
+          "final_deg": 29.6446,
+          "drift_cm": 40.862
+        },
+        "PPO": {
+          "seed": 16072,
+          "steps": 200,
+          "status": 1,
+          "force_N": 71.299,
+          "peak_deg": 8.2227,
+          "final_deg": 0.5809,
+          "drift_cm": 0.3129
+        }
+      },
+      {
+        "PD": {
+          "seed": 16073,
+          "steps": 85,
+          "status": -1,
+          "force_N": 96.647,
+          "peak_deg": 29.4485,
+          "final_deg": 29.4485,
+          "drift_cm": 40.7625
+        },
+        "PPO": {
+          "seed": 16073,
+          "steps": 85,
+          "status": -1,
+          "force_N": 96.647,
+          "peak_deg": 29.8779,
+          "final_deg": 29.8779,
+          "drift_cm": 39.4341
+        }
+      },
+      {
+        "PD": {
+          "seed": 16074,
+          "steps": 80,
+          "status": -1,
+          "force_N": 147.974,
+          "peak_deg": 28.9288,
+          "final_deg": 28.9288,
+          "drift_cm": 41.2471
+        },
+        "PPO": {
+          "seed": 16074,
+          "steps": 81,
+          "status": -1,
+          "force_N": 147.974,
+          "peak_deg": 29.891,
+          "final_deg": 29.891,
+          "drift_cm": 42.6725
+        }
+      },
+      {
+        "PD": {
+          "seed": 16075,
+          "steps": 200,
+          "status": 1,
+          "force_N": 81.265,
+          "peak_deg": 4.5808,
+          "final_deg": 0.254,
+          "drift_cm": 0.7723
+        },
+        "PPO": {
+          "seed": 16075,
+          "steps": 200,
+          "status": 1,
+          "force_N": 81.265,
+          "peak_deg": 4.5746,
+          "final_deg": 0.4435,
+          "drift_cm": 0.1746
+        }
+      },
+      {
+        "PD": {
+          "seed": 16076,
+          "steps": 200,
+          "status": 1,
+          "force_N": 68.005,
+          "peak_deg": 3.7069,
+          "final_deg": 0.152,
+          "drift_cm": 1.4487
+        },
+        "PPO": {
+          "seed": 16076,
+          "steps": 200,
+          "status": 1,
+          "force_N": 68.005,
+          "peak_deg": 3.8147,
+          "final_deg": 0.3821,
+          "drift_cm": 1.4624
+        }
+      },
+      {
+        "PD": {
+          "seed": 16077,
+          "steps": 78,
+          "status": -1,
+          "force_N": 149.737,
+          "peak_deg": 29.8497,
+          "final_deg": 29.8497,
+          "drift_cm": 42.4352
+        },
+        "PPO": {
+          "seed": 16077,
+          "steps": 78,
+          "status": -1,
+          "force_N": 149.737,
+          "peak_deg": 29.8492,
+          "final_deg": 29.8492,
+          "drift_cm": 42.5334
+        }
+      },
+      {
+        "PD": {
+          "seed": 16078,
+          "steps": 101,
+          "status": -1,
+          "force_N": 113.401,
+          "peak_deg": 28.8927,
+          "final_deg": 28.8927,
+          "drift_cm": 40.8049
+        },
+        "PPO": {
+          "seed": 16078,
+          "steps": 102,
+          "status": -1,
+          "force_N": 113.401,
+          "peak_deg": 28.7792,
+          "final_deg": 28.7792,
+          "drift_cm": 39.224
+        }
+      },
+      {
+        "PD": {
+          "seed": 16079,
+          "steps": 200,
+          "status": 1,
+          "force_N": 85.082,
+          "peak_deg": 6.5872,
+          "final_deg": 0.216,
+          "drift_cm": 0.1745
+        },
+        "PPO": {
+          "seed": 16079,
+          "steps": 200,
+          "status": 1,
+          "force_N": 85.082,
+          "peak_deg": 6.1497,
+          "final_deg": 0.2068,
+          "drift_cm": 0.1761
+        }
+      },
+      {
+        "PD": {
+          "seed": 16080,
+          "steps": 75,
+          "status": -1,
+          "force_N": 141.962,
+          "peak_deg": 30.3343,
+          "final_deg": 30.3343,
+          "drift_cm": 43.7406
+        },
+        "PPO": {
+          "seed": 16080,
+          "steps": 74,
+          "status": -1,
+          "force_N": 141.962,
+          "peak_deg": 29.9887,
+          "final_deg": 29.9887,
+          "drift_cm": 40.3565
+        }
+      },
+      {
+        "PD": {
+          "seed": 16081,
+          "steps": 81,
+          "status": -1,
+          "force_N": 139.045,
+          "peak_deg": 28.9404,
+          "final_deg": 28.9404,
+          "drift_cm": 39.9506
+        },
+        "PPO": {
+          "seed": 16081,
+          "steps": 81,
+          "status": -1,
+          "force_N": 139.045,
+          "peak_deg": 29.387,
+          "final_deg": 29.387,
+          "drift_cm": 38.4782
+        }
+      },
+      {
+        "PD": {
+          "seed": 16082,
+          "steps": 98,
+          "status": -1,
+          "force_N": 101.287,
+          "peak_deg": 29.8196,
+          "final_deg": 29.8196,
+          "drift_cm": 41.1733
+        },
+        "PPO": {
+          "seed": 16082,
+          "steps": 99,
+          "status": -1,
+          "force_N": 101.287,
+          "peak_deg": 29.7225,
+          "final_deg": 29.7225,
+          "drift_cm": 39.2575
+        }
+      },
+      {
+        "PD": {
+          "seed": 16083,
+          "steps": 79,
+          "status": -1,
+          "force_N": 140.528,
+          "peak_deg": 29.7627,
+          "final_deg": 29.7627,
+          "drift_cm": 41.2186
+        },
+        "PPO": {
+          "seed": 16083,
+          "steps": 78,
+          "status": -1,
+          "force_N": 140.528,
+          "peak_deg": 29.0477,
+          "final_deg": 29.0477,
+          "drift_cm": 38.0349
+        }
+      },
+      {
+        "PD": {
+          "seed": 16084,
+          "steps": 97,
+          "status": -1,
+          "force_N": 115.007,
+          "peak_deg": 29.0425,
+          "final_deg": 29.0425,
+          "drift_cm": 42.7522
+        },
+        "PPO": {
+          "seed": 16084,
+          "steps": 98,
+          "status": -1,
+          "force_N": 115.007,
+          "peak_deg": 29.5778,
+          "final_deg": 29.5778,
+          "drift_cm": 43.6054
+        }
+      },
+      {
+        "PD": {
+          "seed": 16085,
+          "steps": 200,
+          "status": 1,
+          "force_N": 67.978,
+          "peak_deg": 3.9628,
+          "final_deg": 0.0333,
+          "drift_cm": 1.0351
+        },
+        "PPO": {
+          "seed": 16085,
+          "steps": 200,
+          "status": 1,
+          "force_N": 67.978,
+          "peak_deg": 3.584,
+          "final_deg": 0.3003,
+          "drift_cm": 0.5251
+        }
+      },
+      {
+        "PD": {
+          "seed": 16086,
+          "steps": 119,
+          "status": -1,
+          "force_N": 122.31,
+          "peak_deg": 28.7072,
+          "final_deg": 28.7072,
+          "drift_cm": 42.8308
+        },
+        "PPO": {
+          "seed": 16086,
+          "steps": 115,
+          "status": -1,
+          "force_N": 122.31,
+          "peak_deg": 29.6509,
+          "final_deg": 29.6509,
+          "drift_cm": 44.2387
+        }
+      },
+      {
+        "PD": {
+          "seed": 16087,
+          "steps": 200,
+          "status": 1,
+          "force_N": 102.805,
+          "peak_deg": 6.9511,
+          "final_deg": 0.7424,
+          "drift_cm": 1.5938
+        },
+        "PPO": {
+          "seed": 16087,
+          "steps": 200,
+          "status": 1,
+          "force_N": 102.805,
+          "peak_deg": 6.5299,
+          "final_deg": 0.0604,
+          "drift_cm": 0.841
+        }
+      },
+      {
+        "PD": {
+          "seed": 16088,
+          "steps": 88,
+          "status": -1,
+          "force_N": 99.228,
+          "peak_deg": 28.7559,
+          "final_deg": 28.7559,
+          "drift_cm": 39.7749
+        },
+        "PPO": {
+          "seed": 16088,
+          "steps": 88,
+          "status": -1,
+          "force_N": 99.228,
+          "peak_deg": 29.2838,
+          "final_deg": 29.2838,
+          "drift_cm": 38.2339
+        }
+      },
+      {
+        "PD": {
+          "seed": 16089,
+          "steps": 94,
+          "status": -1,
+          "force_N": 120.627,
+          "peak_deg": 28.741,
+          "final_deg": 28.741,
+          "drift_cm": 42.5563
+        },
+        "PPO": {
+          "seed": 16089,
+          "steps": 93,
+          "status": -1,
+          "force_N": 120.627,
+          "peak_deg": 28.7901,
+          "final_deg": 28.7901,
+          "drift_cm": 38.9191
+        }
+      },
+      {
+        "PD": {
+          "seed": 16090,
+          "steps": 200,
+          "status": 1,
+          "force_N": 76.382,
+          "peak_deg": 5.1896,
+          "final_deg": 0.0911,
+          "drift_cm": 1.3494
+        },
+        "PPO": {
+          "seed": 16090,
+          "steps": 200,
+          "status": 1,
+          "force_N": 76.382,
+          "peak_deg": 5.2743,
+          "final_deg": 0.2787,
+          "drift_cm": 1.1251
+        }
+      },
+      {
+        "PD": {
+          "seed": 16091,
+          "steps": 200,
+          "status": 1,
+          "force_N": 71.994,
+          "peak_deg": 7.9231,
+          "final_deg": 0.7039,
+          "drift_cm": 1.5638
+        },
+        "PPO": {
+          "seed": 16091,
+          "steps": 200,
+          "status": 1,
+          "force_N": 71.994,
+          "peak_deg": 7.737,
+          "final_deg": 0.0449,
+          "drift_cm": 0.7952
+        }
+      },
+      {
+        "PD": {
+          "seed": 16092,
+          "steps": 200,
+          "status": 1,
+          "force_N": 96.724,
+          "peak_deg": 7.2277,
+          "final_deg": 0.0488,
+          "drift_cm": 0.6475
+        },
+        "PPO": {
+          "seed": 16092,
+          "steps": 200,
+          "status": 1,
+          "force_N": 96.724,
+          "peak_deg": 7.7348,
+          "final_deg": 0.3182,
+          "drift_cm": 0.5486
+        }
+      },
+      {
+        "PD": {
+          "seed": 16093,
+          "steps": 92,
+          "status": -1,
+          "force_N": 133.314,
+          "peak_deg": 29.4991,
+          "final_deg": 29.4991,
+          "drift_cm": 44.9937
+        },
+        "PPO": {
+          "seed": 16093,
+          "steps": 92,
+          "status": -1,
+          "force_N": 133.314,
+          "peak_deg": 28.8097,
+          "final_deg": 28.8097,
+          "drift_cm": 44.3197
+        }
+      },
+      {
+        "PD": {
+          "seed": 16094,
+          "steps": 200,
+          "status": 1,
+          "force_N": 78.811,
+          "peak_deg": 4.4291,
+          "final_deg": 0.2927,
+          "drift_cm": 1.6097
+        },
+        "PPO": {
+          "seed": 16094,
+          "steps": 200,
+          "status": 1,
+          "force_N": 78.811,
+          "peak_deg": 3.9842,
+          "final_deg": 0.4296,
+          "drift_cm": 0.867
+        }
+      },
+      {
+        "PD": {
+          "seed": 16095,
+          "steps": 77,
+          "status": -1,
+          "force_N": 146.366,
+          "peak_deg": 29.0524,
+          "final_deg": 29.0524,
+          "drift_cm": 41.4031
+        },
+        "PPO": {
+          "seed": 16095,
+          "steps": 77,
+          "status": -1,
+          "force_N": 146.366,
+          "peak_deg": 29.1483,
+          "final_deg": 29.1483,
+          "drift_cm": 41.6439
+        }
+      },
+      {
+        "PD": {
+          "seed": 16096,
+          "steps": 89,
+          "status": -1,
+          "force_N": 111.583,
+          "peak_deg": 28.9835,
+          "final_deg": 28.9835,
+          "drift_cm": 40.0376
+        },
+        "PPO": {
+          "seed": 16096,
+          "steps": 89,
+          "status": -1,
+          "force_N": 111.583,
+          "peak_deg": 29.3993,
+          "final_deg": 29.3993,
+          "drift_cm": 38.3844
+        }
+      },
+      {
+        "PD": {
+          "seed": 16097,
+          "steps": 113,
+          "status": -1,
+          "force_N": 71.738,
+          "peak_deg": 29.709,
+          "final_deg": 29.709,
+          "drift_cm": 40.9928
+        },
+        "PPO": {
+          "seed": 16097,
+          "steps": 116,
+          "status": -1,
+          "force_N": 71.738,
+          "peak_deg": 28.9414,
+          "final_deg": 28.9414,
+          "drift_cm": 38.271
+        }
+      },
+      {
+        "PD": {
+          "seed": 16098,
+          "steps": 112,
+          "status": -1,
+          "force_N": 79.424,
+          "peak_deg": 29.3152,
+          "final_deg": 29.3152,
+          "drift_cm": 40.5073
+        },
+        "PPO": {
+          "seed": 16098,
+          "steps": 117,
+          "status": -1,
+          "force_N": 79.424,
+          "peak_deg": 29.4752,
+          "final_deg": 29.4752,
+          "drift_cm": 38.9818
+        }
+      },
+      {
+        "PD": {
+          "seed": 16099,
+          "steps": 76,
+          "status": -1,
+          "force_N": 132.782,
+          "peak_deg": 29.2146,
+          "final_deg": 29.2146,
+          "drift_cm": 40.6548
+        },
+        "PPO": {
+          "seed": 16099,
+          "steps": 76,
+          "status": -1,
+          "force_N": 132.782,
+          "peak_deg": 29.6199,
+          "final_deg": 29.6199,
+          "drift_cm": 39.5969
+        }
+      }
+    ]
+  }
+}

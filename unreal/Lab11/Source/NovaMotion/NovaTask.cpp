@@ -49,6 +49,7 @@ int Segment(FVector p){ if(p.Z<106 && FMath::Abs(p.Y)<22.8)return (p.Y<0?10:13)+
 }
 void ANovaTask::BeginPlay(){
  Super::BeginPlay();
+ FParse::Value(FCommandLine::Get(),TEXT("BalanceSession="),BalanceToken);
  UStaticMeshComponent* Src=nullptr;
  for(TActorIterator<AStaticMeshActor> it(GetWorld());it;++it){
  auto* c=it->GetStaticMeshComponent();
@@ -212,7 +213,9 @@ FVector ANovaTask::Arm(int side,FVector goal,double grip){
  return wrist-FVector(0,0,15);
 }
 void ANovaTask::Tick(float dt){
- Super::Tick(dt);if(!Objects[2])return;
+ Super::Tick(dt);
+ if(!BalanceToken.IsEmpty()){BalanceStep(dt);return;}
+ if(!Objects[2])return;
  auto* pc=GetWorld()->GetFirstPlayerController();
  const bool batch=FParse::Param(FCommandLine::Get(),TEXT("NovaQueue"));
  if(pc && !batch && !FParse::Param(FCommandLine::Get(),TEXT("NovaVerify"))){
@@ -483,6 +486,17 @@ void ANovaTask::Tick(float dt){
 void ANovaHUD::DrawHUD(){
  Super::DrawHUD();
  auto* m=GetWorld()->GetAuthGameMode<ANovaTask>();if(!m||!Canvas)return;
+ if(!m->BalanceToken.IsEmpty()){
+    const FLinearColor accent=m->BalanceResult<0?FLinearColor(1,.3,.1):FLinearColor(.1,.95,.78);
+    DrawRect(FLinearColor(.01,.02,.04,.93),24,24,365,134);
+    DrawRect(accent,24,24,4,134);
+    DrawText(TEXT("NOVA 1.16   /   PPO + PD   /   LIVE"),accent,42,37,nullptr,1.2);
+    const TCHAR* state=m->BalanceResult<0?TEXT("FAILED"):m->BalanceResult==1?TEXT("RECOVERED"):m->BalanceResult==2?TEXT("HELD ONLY"):m->BalanceTick==0?TEXT("CONNECTING"):m->PushN>0?TEXT("PUSH"):m->BalanceTick<=50?TEXT("STANDING"):TEXT("STABILISING");
+    DrawText(FString::Printf(TEXT("%s    %.2f s"),state,m->BalanceTick*.02),FLinearColor::White,42,66,nullptr,1.4);
+    DrawText(FString::Printf(TEXT("Tilt %.2f deg    Drift %.2f cm"),m->TiltDeg,m->DriftCm),FLinearColor::White,42,98);
+    DrawText(FString::Printf(TEXT("External push %.1f N"),m->PushN),accent,42,120);
+    return;
+ }
  if(m->Mission||m->Walking){
  const TCHAR* states[]={TEXT("GAIT TEST"),TEXT("DEPTH SCAN"),TEXT("APPROACH"),TEXT("GRASP"),TEXT("RETURN"),TEXT("ITEM READY"),TEXT("PATH BLOCKED"),TEXT("SESSION END"),TEXT("VISION CHECK")};
  FLinearColor ink=m->Mission==6?FLinearColor(1,.27,.08):FLinearColor(.09,.9,.76);
@@ -648,4 +662,55 @@ bool ANovaTask::Scan(bool monitor){
  return true;
  }
  return false;
+}
+// One atomic packet per physics step. Deletion acknowledges the applied pose.
+void ANovaTask::BalanceStep(double dt){
+ BalanceWait+=dt;
+ if(BalanceResult){
+    if(BalanceWait>2.)FPlatformMisc::RequestExit(false);
+    return;
+ }
+ auto stop=[&](){
+    UE_LOG(LogTemp,Error,TEXT("BALANCE STOP frame=%d"),BalanceTick);
+    BalanceResult=-1;BalanceWait=0;
+ };
+ if(BalanceWait>12 || !Objects[2] || BalanceToken.Len()!=24){stop();return;}
+ for(int i=0;i<24;++i)if(!FChar::IsHexDigit(BalanceToken[i])){stop();return;}
+ if(!BalanceTick && LabCam){
+    if(Barrier)Barrier->SetVisibility(false);
+    FVector eye(225,-296,177);
+    LabCam->SetActorLocationAndRotation(eye,(FVector(-161,0,104)-eye).Rotation());
+ }
+ BalanceClock=FMath::Min(.04,BalanceClock+dt);
+ if(BalanceClock<.02)return;
+ const FString path=FPaths::ProjectDir()/TEXT("Reports")/(BalanceToken+TEXT(".pose"));
+ if(!FPaths::FileExists(path))return;
+ TArray<uint8> raw;
+ double data[54];
+ if(!FFileHelper::LoadFileToArray(raw,*path)||raw.Num()!=sizeof(data)){stop();return;}
+ FMemory::Memcpy(data,raw.GetData(),sizeof(data));
+ for(double x:data)if(!FMath::IsFinite(x)){stop();return;}
+ if(data[0]!=BalanceTick+1 || data[0]>200 || data[1]<0 || data[2]<0 ||
+    !(data[4]==-1 || data[4]==(data[0]==200?1:0) || (data[0]==200 && data[4]==2))){stop();return;}
+ for(int j=0;j<7;++j){
+    const double* b=data+5+7*j;
+    if(FVector(b[0],b[1],b[2]).Size()>3 || !FQuat(b[4],b[5],b[6],b[3]).IsNormalized()){stop();return;}
+ }
+ for(auto* piece:Parts)if(!piece){stop();return;}
+ for(int i=0;i<16;++i){
+    int j=i<10?0:i-9;
+    const double* b=data+5+7*j;
+    // Reflect the lateral axis between MuJoCo and Unreal, metres to cm.
+    const FVector dest(-161+100*b[0],-100*b[1],30+100*b[2]);
+    const FQuat rotation(-b[4],b[5],-b[6],b[3]);
+    const FVector pivot(0,j==0?0.:(j<=3?-11.7:11.7),j==0?111.:(j%3==1?111.:j%3==2?78.:38.));
+    Parts[i]->SetWorldLocationAndRotation(dest-rotation.RotateVector(pivot),rotation);
+ }
+ BalanceClock-=.02;BalanceWait=0;BalanceTick++;
+ TiltDeg=data[1];DriftCm=data[2];PushN=data[3];BalanceResult=int(data[4]);
+ if(!IFileManager::Get().Delete(*path,true)){stop();return;}
+ if(BalanceTick==55 || BalanceResult){
+    UE_LOG(LogTemp,Display,TEXT("BALANCE frame=%d tilt=%.4f drift=%.4f force=%.2f status=%d"),BalanceTick,TiltDeg,DriftCm,PushN,BalanceResult);
+    FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports")/(BalanceResult?TEXT("settled16.png"):TEXT("push16.png")),true,false);
+ }
 }
