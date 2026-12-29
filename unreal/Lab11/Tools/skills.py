@@ -33,7 +33,7 @@ def extract(log):
         if not match or not 0<=float(match[1])<.5:
             raise ValueError('Unverified delivery.')
         xyz=list(map(float,re.findall(r'=([-\d.]+)',phases['RETURN'])))
-        if len(xyz)!=3 or max(abs(a-b) for a,b in zip(xyz,[-168,side*19,135]))>=.5:
+        if len(xyz)!=3 or max(abs(a-b) for a,b in zip(xyz,[-168,0 if item==2 else side*19,135]))>=.5:
             raise ValueError('Unexpected return position.')
         actions.append(dict(item=item,y=y,side=side))
     return actions

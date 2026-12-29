@@ -11,16 +11,16 @@ Only this launcher opts into the visual check. Existing replay and queue tools r
 
 ## Follow a frame
 
-1. NovaTask.cpp renders calibrated overhead depth. It checks the route, then enters VISION CHECK before approach. The masked 96 by 40 frame is written to Reports/vlm.raw.
+1. NovaTask.cpp renders calibrated overhead depth. It checks the route, then enters VISION CHECK before approach. The masked 96 by 40 frame is written to Reports/vlm0.raw for the first pickup and a new numbered file for each later pickup.
 2. Tools/vision_gate.py crops three known stations and converts each to a grayscale PNG. Qwen classifies outline only. Among round shapes a depth intensity spread above 40 distinguishes curved from flat tops. A bottle here has a flat circular top.
-3. Exactly one of each object is required. The reply contains a run identifier, item and slot. Unreal compares it with the measured target, rescans and continues monitoring the barrier. A missing reply times out after 120 simulation seconds. The run identifier prevents accidental stale matches, not malicious input.
+3. Exactly one of each object is required. The reply contains a run identifier, queue index, item and slot. Unreal compares it with the measured target, rescans and continues monitoring the barrier. A missing reply times out after 120 simulation seconds. The run identifier prevents accidental stale matches, not malicious input.
 4. Check the console and LAB20 AGREEMENT or LAB20 BLOCK in Reports/play.log. The old LAB11 ALLOW event means the route passed its first check only. A successful run must include delivery and completion.
 
 ## Limits
 
 An initial full-frame prompt swapped the two round objects. The resulting wrong slot was rejected in Unreal. The revised system shares one sensor between both checks. Calibrated geometry, fixed stations, simulated coordinates, animated gripping and a known object set limit generalization. No RGB recognition, physical safety guarantee or SDK inference is implied.
 
-For Raspberry Pi preparation copy Tools/edge_probe.py to the board and run python3 edge_probe.py. This inventories visible devices only. Missing names are inconclusive. Actual DX-M1 inference, model conversion, timing, webcam and hardware trials remain open. No hardware control commands are emitted.
+For Raspberry Pi preparation copy Tools/edge_probe.py to the board and run python3 edge_probe.py. This inventories visible devices only. Missing names are inconclusive. Accelerator inference, model conversion, timing, webcam and hardware trials remain open. No hardware control commands are emitted.
 
 ## Recorded runs
 

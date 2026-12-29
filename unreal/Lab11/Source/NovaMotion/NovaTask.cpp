@@ -4,6 +4,7 @@
 #include "Components/SceneCaptureComponent2D.h"
 #include "UnrealClient.h"
 #include "Gait.h"
+#include "Ankle.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 #include "Engine/StaticMeshActor.h"
@@ -241,6 +242,16 @@ void ANovaTask::Tick(float dt){
         UE_LOG(LogTemp,Display,TEXT("LAB17 BEGIN %s"),*Items);
     }
     Requested=request;
+    if(batch){
+        NovaAnkle::State forecast;
+        if(FParse::Param(FCommandLine::Get(),TEXT("BalanceFault")))forecast.q=.5;
+        while(forecast.tick<200 && forecast.advance()){}
+        if(forecast.tick!=200 || !forecast.settled()){
+            UE_LOG(LogTemp,Warning,TEXT("ROBOFIX unstable ankle forecast"));
+            Mission=6;return;
+        }
+        UE_LOG(LogTemp,Display,TEXT("PPO STABLE ticks=%d pitch=%.6f speed=%.6f"),forecast.tick,forecast.q,forecast.v);
+    }
     MovingGate=FParse::Param(FCommandLine::Get(),TEXT("MovingGate"));
     Shuffle=FParse::Param(FCommandLine::Get(),TEXT("Shuffle"));
     if(batch && FParse::Param(FCommandLine::Get(),TEXT("ReverseSlots")))RotationSlots=2;
@@ -308,6 +319,7 @@ void ANovaTask::Tick(float dt){
  bool dropped=batch && Drops>0;
  if(dropped){Drops--;UE_LOG(LogTemp,Display,TEXT("LAB17 DROPPED"));}
  if(dropped||!Scan()){
+    UE_LOG(LogTemp,Warning,TEXT("ROBOFIX %s"),dropped?TEXT("frame lost"):TEXT("depth or route rejected"));
     if(batch && Retries<2){
         ++Retries;
         UE_LOG(LogTemp,Display,TEXT("LAB17 RETRY %d"),Retries);
@@ -326,13 +338,13 @@ void ANovaTask::Tick(float dt){
  if(Mission==8){
     ScanTime+=dt;
     FString reply;
-    if(!FFileHelper::LoadFileToString(reply,*(FPaths::ProjectDir()/TEXT("Reports/vlm.reply")))){
+    if(!FFileHelper::LoadFileToString(reply,*(FPaths::ProjectDir()/FString::Printf(TEXT("Reports/vlm%d.reply"),BatchIndex)))){
         if(ScanTime<120)return;
     }
     FString nonce;
     FParse::Value(FCommandLine::Get(),TEXT("VisionKey="),nonce);
     const int32 slot=FMath::RoundToInt(Target.Y/14.)+1;
-    if(nonce.IsEmpty() || reply!=FString::Printf(TEXT("%s-%d-%d"),*nonce,Requested,slot) || !Scan(true)){
+    if(nonce.IsEmpty() || reply!=FString::Printf(TEXT("%s-%d-%d-%d"),*nonce,BatchIndex,Requested,slot) || !Scan(true)){
         Mission=6;
         UE_LOG(LogTemp,Warning,TEXT("LAB20 BLOCK"));
         return;
@@ -351,6 +363,17 @@ void ANovaTask::Tick(float dt){
     if(Checking<=0){
         Checking=.20;
         bool clear=Scan(true);
+        // Known gate trajectory. Sample the next 400 ms in simulation time.
+        if(clear && MovingGate && Mission==2 && WalkTime>=2.){
+            for(int j=1;j<=20;++j){
+                double t=GateTime+.02*j-FMath::Max(0.,2.-WalkTime);
+                double predicted=GateSide*(1.-Ease(t/.45)+Ease((t-2.)/.45));
+                if(FMath::Abs(Route-predicted)<34){
+                    if(!Waiting)UE_LOG(LogTemp,Display,TEXT("AEGIS HOLD horizon=%.2f"),.02*j);
+                    clear=false;break;
+                }
+            }
+        }
         if((Waiting && clear)||(!Waiting && !clear)){
             UE_LOG(LogTemp,Display,TEXT("LAB16 %s at %.3f"),clear?TEXT("RESUME"):TEXT("HOLD"),WalkTime);
         }
@@ -466,7 +489,7 @@ void ANovaHUD::DrawHUD(){
  DrawRect(FLinearColor(.006,.013,.022,.92),24,24,283,108);
  DrawRect(ink,24,24,3,108);
  const TCHAR* shape[]={TEXT("CUBE"),TEXT("BOTTLE"),TEXT("SPHERE")};
- DrawText(FString::Printf(TEXT("NOVA  1.9    /    %s"),shape[m->Requested]),ink,43,38,nullptr,1.15);
+ DrawText(FString::Printf(TEXT("NOVA  1.15    /    %s"),shape[m->Requested]),ink,43,38,nullptr,1.15);
  DrawText(m->Waiting && m->Mission!=0?TEXT("SAFETY HOLD"):(m->Requested==2 && m->Mission==4?TEXT("TWO-HAND RETURN"):states[m->Mission]),FLinearColor::White,43,65,nullptr,1.42);
  DrawText(FString::Printf(TEXT("Route offset   %+.0f cm"),m->Route),FLinearColor::White,43,101);
  DrawRect(FLinearColor(.006,.013,.022,.92),24,Canvas->SizeY-59,650,37);
@@ -611,7 +634,7 @@ bool ANovaTask::Scan(bool monitor){
             pixels.Add(depth>=138 && depth<=144 ? uint8(255-(depth-138)*32) : 0);
         }
     }
-    if(!FFileHelper::SaveArrayToFile(pixels,*(FPaths::ProjectDir()/TEXT("Reports/vlm.raw"))))return false;
+    if(!FFileHelper::SaveArrayToFile(pixels,*(FPaths::ProjectDir()/FString::Printf(TEXT("Reports/vlm%d.raw"),BatchIndex))))return false;
  }
  Target=point;
  Gripper=Target.Y>0?1:-1;

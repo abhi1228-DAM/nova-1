@@ -49,54 +49,80 @@ def decide(raw,item):
         raise ValueError("Ambiguous scene")
     return ids.index(item)
 
-def run(item,reverse):
-    raw=REPORT/"vlm.raw"
-    reply=REPORT/"vlm.reply"
+def run(items,reverse=False,drop=False):
+    import skills
+    ids=[items] if type(items)==int else items
+    seq=nova.digits(ids)
     log=REPORT/"play.log"
-    for path in (raw,reply):
-        path.unlink(missing_ok=True)
+    for i in range(3):
+        for ext in ("raw","reply"):
+            (REPORT/f"vlm{i}.{ext}").unlink(missing_ok=True)
     if log.exists():
         log.replace(REPORT/"previous.log")
     key=secrets.token_hex(12)
-    cmd=["bash","Preview.command","-NovaQueue","-NovaItems="+str(item),"-Shuffle",
+    cmd=["bash","Preview.command","-NovaQueue","-NovaItems="+seq,"-Shuffle",
          "-MovingGate","-NovaVision","-VisionKey="+key]
     if reverse:
         cmd.append("-ReverseSlots")
+    if drop:
+        cmd.append("-DropFrame")
+    start=time.monotonic()
+    slots=[]
     with subprocess.Popen(cmd,cwd=ROOT) as proc:
-        deadline=time.monotonic()+100
-        while proc.poll() is None and time.monotonic()<deadline:
-            if raw.exists() and raw.stat().st_size==3840:
+        for i,item in enumerate(ids):
+            raw=REPORT/f"vlm{i}.raw"
+            reply=REPORT/f"vlm{i}.reply"
+            deadline=time.monotonic()+150
+            while proc.poll() is None and time.monotonic()<deadline:
+                if raw.exists() and raw.stat().st_size==3840:
+                    break
+                time.sleep(.1)
+            if proc.poll() is not None:
                 break
-            time.sleep(.1)
-        start=time.monotonic()
-        result="deny"
-        try:
-            frame=raw.read_bytes()
-            slot=decide(frame,item)
-            result=f"{key}-{item}-{slot}"
-            print(MODEL,SLOTS[slot],round(time.monotonic()-start,3),"s for three crops",flush=True)
-        except Exception as exc:
-            print("Blocked",exc,flush=True)
-        tmp=reply.with_suffix(".tmp")
-        tmp.write_text(result)
-        tmp.replace(reply)
+            t=time.monotonic()
+            result="deny"
+            try:
+                slot=decide(raw.read_bytes(),item)
+                slots.append(slot)
+                result=f"{key}-{i}-{item}-{slot}"
+                print(MODEL,SLOTS[slot],round(time.monotonic()-t,3),"s for three crops",flush=True)
+            except Exception as exc:
+                print("Blocked",exc,flush=True)
+            tmp=reply.with_suffix(".tmp")
+            tmp.write_text(result)
+            tmp.replace(reply)
+            if result=="deny":
+                break
         code=proc.wait()
     events=log.read_text(errors="replace")
-    done,status=nova.verify(events,[item],code)
-    print(status)
-    return (result!="deny" and status=="complete" and f"LAB20 AGREEMENT slot={slot}" in events
-            and f"LAB16 DELIVER id={item} " in events)
+    done,status=nova.verify(events,ids,code)
+    print(status,done,round(time.monotonic()-start,2),"seconds")
+    if status!="complete" or len(slots)!=len(ids):
+        return False
+    accepted=re.findall(r"LAB20 AGREEMENT slot=([012])",events)
+    return list(map(int,accepted))==slots and [a["item"] for a in skills.extract(events)]==ids
 
 if __name__=="__main__":
+    import skills
     parser=argparse.ArgumentParser()
-    parser.add_argument("request")
+    parser.add_argument("request",nargs="+",help="One quoted English command per pickup, or a saved skill name with --skill")
+    parser.add_argument("--skill",action="store_true")
     parser.add_argument("--reverse",action="store_true")
+    parser.add_argument("--drop",action="store_true")
     args=parser.parse_args()
-    try:
-        item=fetch.parse(args.request)
-    except ValueError as exc:
-        parser.error(str(exc))
     REPORT.mkdir(exist_ok=True)
     with (REPORT/"queue.lock").open("a") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        raise SystemExit(0 if run(item,args.reverse) else 1)
+        try:
+            if args.skill:
+                if len(args.request)!=1:
+                    parser.error("Use one skill name")
+                db=nova.connect(ROOT/"Saved/nova17.sqlite")
+                skills.initialise(db)
+                ids=[a["item"] for a in skills.load(db,args.request[0])]
+            else:
+                ids=[fetch.parse(text) for text in args.request]
+            nova.digits(ids)
+        except ValueError as exc:
+            parser.error(str(exc))
+        raise SystemExit(0 if run(ids,args.reverse,args.drop) else 1)

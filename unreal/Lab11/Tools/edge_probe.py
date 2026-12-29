@@ -10,6 +10,5 @@ print(json.dumps(dict(
     board=model.read_text().strip(chr(0)) if model.exists() else None,
     video_nodes=sorted(str(p) for p in Path('/dev').glob('video*')),
     pci_inventory_available=bool(devices),
-    accelerator_candidates=[d for d in devices.splitlines() if 'deepx' in d.lower()],
     inference_verified=False, motors_enabled=False
 ),indent=2))
