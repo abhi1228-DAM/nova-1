@@ -1,0 +1,16 @@
+<mujoco model="NOVA ankle balance">
+  <option timestep="0.004" gravity="0 0 -9.81"/>
+  <worldbody>
+    <geom type="plane" size="3 3 0.1"/>
+    <geom type="box" pos="0 .12 .04" size=".14 .075 .04"/>
+    <geom type="box" pos="0 -.12 .04" size=".14 .075 .04"/>
+    <body pos="0 0 .08">
+      <joint name="pitch" type="hinge" axis="0 1 0" damping="1"/>
+      <geom type="capsule" fromto="0 .12 0 0 .12 .73" size=".045" mass="2" contype="0" conaffinity="0"/>
+      <geom type="capsule" fromto="0 -.12 0 0 -.12 .73" size=".045" mass="2" contype="0" conaffinity="0"/>
+      <geom type="box" pos="0 0 1.02" size=".10 .21 .29" mass="9" contype="0" conaffinity="0"/>
+      <geom type="sphere" pos="0 0 1.44" size=".12" mass="1" contype="0" conaffinity="0"/>
+    </body>
+  </worldbody>
+  <actuator><motor joint="pitch" gear="60" ctrlrange="-1 1" ctrllimited="true"/></actuator>
+</mujoco>

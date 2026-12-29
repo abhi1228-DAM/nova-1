@@ -1,0 +1,16 @@
+{
+  "pd": {
+    "held": 71,
+    "settled": 71,
+    "mean_seconds": 4.117,
+    "survivor_last_second_mae_deg": 0.011,
+    "rms_torque_nm": 21.012
+  },
+  "ppo": {
+    "held": 71,
+    "settled": 71,
+    "mean_seconds": 4.119,
+    "survivor_last_second_mae_deg": 0.114,
+    "rms_torque_nm": 21.389
+  }
+}

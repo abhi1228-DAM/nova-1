@@ -1,0 +1,23 @@
+{
+  "passive": {
+    "held": 0,
+    "settled": 0,
+    "mean_seconds": 0.97,
+    "survivor_last_second_mae_deg": null,
+    "rms_torque_nm": 0.0
+  },
+  "pd": {
+    "held": 100,
+    "settled": 100,
+    "mean_seconds": 5.0,
+    "survivor_last_second_mae_deg": 0.0,
+    "rms_torque_nm": 6.174
+  },
+  "ppo": {
+    "held": 100,
+    "settled": 100,
+    "mean_seconds": 5.0,
+    "survivor_last_second_mae_deg": 0.102,
+    "rms_torque_nm": 7.433
+  }
+}

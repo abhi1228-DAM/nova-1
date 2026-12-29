@@ -1,5 +1,7 @@
 # NOVA-1 · Humanoid robotics simulation
 
+**[V1.2 · Reinforcement learning](rl/standing/)** — A separate MuJoCo ankle-balance experiment compares PPO with conventional feedback. Both held 100/100 standard trials and 71/100 stronger disturbances. The Unreal demo still uses scripted gait control.
+
 **Lab 11 · Unreal Engine 5.9** — A simulated humanoid scans a workcell, chooses a path around a barrier, picks up a bottle and walks backwards to its starting position.
 
 ![NOVA-1 approaching the workcell along the raised walkway](unreal/Lab11/Evidence/walk32.png)
@@ -27,7 +29,7 @@ python3 Tools/verify_fetch.py Evidence/fetch.log
 
 The overhead depth camera sees selected props. The detector uses known heights and a calibrated pickup area. The planner picks from preset offsets after one scan. Walking and grasping are kinematic. These three cases do not establish dynamic balance, collision safety or real-world performance.
 
-## Next experiment · V1.2
+## Future Unreal experiment · Dynamic obstacles
 
 Move the barrier **after** the first step. Compare the existing single scan with repeated depth checks. Record stopping distance, minimum clearance, missed stops and unnecessary stops. Start with stop-and-wait before adding replanning.
 
