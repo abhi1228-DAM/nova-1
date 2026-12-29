@@ -8,3 +8,5 @@
 *.xcodeproj/
 *.xcworkspace/
 .DS_Store
+
+__pycache__/

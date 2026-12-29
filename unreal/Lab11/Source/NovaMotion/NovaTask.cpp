@@ -213,7 +213,7 @@ FVector ANovaTask::Arm(int side,FVector goal,double grip){
 void ANovaTask::Tick(float dt){
  Super::Tick(dt);if(!Objects[2])return;
  auto* pc=GetWorld()->GetFirstPlayerController();
- if(pc){
+ if(pc && !FParse::Param(FCommandLine::Get(),TEXT("NovaVerify"))){
   if(pc->WasInputKeyJustPressed(EKeys::SpaceBar))Paused=!Paused;
   if(!Mission && pc->WasInputKeyJustPressed(EKeys::R))ResetTask();
   if(pc->WasInputKeyJustPressed(EKeys::One))Pending=0;
@@ -223,6 +223,17 @@ void ANovaTask::Tick(float dt){
  }
 
  if(!pc)return;
+ const bool suite=FParse::Param(FCommandLine::Get(),TEXT("NovaVerify"));
+ if(!Started){
+    Started=true;
+    int32 request=1;
+    FParse::Value(FCommandLine::Get(),TEXT("NovaFetch="),request);
+    if(request<0||request>2){Mission=6;return;}
+    Requested=request;
+    MovingGate=FParse::Param(FCommandLine::Get(),TEXT("MovingGate"));
+    Shuffle=FParse::Param(FCommandLine::Get(),TEXT("Shuffle"));
+    if(Shuffle)for(int j=0;j<3;j++)Objects[j]->SetWorldLocation(Station((j+1)%3,false));
+ }
  bool mirror=pc->WasInputKeyJustPressed(EKeys::M);
  bool blocked=pc->WasInputKeyJustPressed(EKeys::B);
  bool fetch=pc->WasInputKeyJustPressed(EKeys::G)||(Mission && pc->WasInputKeyJustPressed(EKeys::R));
@@ -231,15 +242,27 @@ void ANovaTask::Tick(float dt){
  else if(Verify==1 && Mission==6){mirror=true;Verify=2;}
  else if(Verify==2 && Mission==5){fetch=true;Verify=3;}
  }
+ if(suite){
+    mirror=false;fetch=false;blocked=false;
+    if(SuiteStep==4 && Mission==5){FPlatformMisc::RequestExit(false);return;}
+    if(SuiteStep==0){blocked=true;SuiteStep=1;}
+    else if(SuiteStep==1 && Mission==6){fetch=true;Requested=0;MovingGate=true;Shuffle=true;SuiteStep=2;}
+    else if(SuiteStep==2 && Mission==5){mirror=true;Requested=2;MovingGate=false;SuiteStep=3;}
+    else if(SuiteStep==3 && Mission==5){fetch=true;Requested=1;SuiteStep=4;}
+ }
  if(mirror||blocked||fetch){
  for(int r=0;r<7;r++)Pads[r]->SetWorldLocation(FVector((r-6)*32+6,0,10.5));
  for(auto* part:Parts)part->SetWorldLocationAndRotation(FVector::ZeroVector,FQuat::Identity);
  if(LabCam && !ViewPos.IsNearlyZero())LabCam->SetActorLocationAndRotation(ViewPos,ViewRot);
  Barrier->SetWorldLocation(FVector(-96,blocked?0:mirror?-15:15,43));
- ResetTask(); Mission=1;WalkTime=0;Walking=true;ScanTime=0;Profile=0;Route=0;Recording=false;Cursor=0;
+ ResetTask();
+ if(Shuffle)for(int j=0;j<3;j++)Objects[j]->SetWorldLocation(Station((j+1)%3,false));
+ GateTime=0;Checking=0;Waiting=false; GateSide=mirror?-15.:15.;
+ Mission=1;WalkTime=0;Walking=true;ScanTime=0;Profile=0;Route=0;Recording=false;Cursor=0;
  }
  int chosen=pc->WasInputKeyJustPressed(EKeys::Four)?0:pc->WasInputKeyJustPressed(EKeys::Five)?1:pc->WasInputKeyJustPressed(EKeys::Six)?2:-1;
- if(chosen>=0){Mission=0;Route=0;Barrier->SetWorldLocation(FVector(-96,80,43));
+ if(suite)chosen=-1;
+ if(chosen>=0){Waiting=false;Mission=0;Route=0;Barrier->SetWorldLocation(FVector(-96,80,43));
  ResetTask();Walking=true;WalkTime=0;Profile=chosen;Cursor=0;Recording=false;Paused=false;
  for(int r=0;r<7;r++)Pads[r]->SetWorldLocation(FVector((r-6)*32+6,0,10.5+NovaGait::pad(r,Profile)));
  }
@@ -251,17 +274,38 @@ void ANovaTask::Tick(float dt){
  Mission=2;
  }
  if(Mission==6||Mission==5)return;
+ if(Mission==2||Mission==4){
+    if(MovingGate && Mission==2 && WalkTime>=2.){
+        GateTime+=FMath::Min(dt,.06f);
+        double y=GateSide*(1.-Ease(GateTime/.45)+Ease((GateTime-2.)/.45));
+        Barrier->SetWorldLocation(FVector(-96,y,43));
+    }
+    Checking-=dt;
+    if(Checking<=0){
+        Checking=.20;
+        bool clear=Scan(true);
+        if((Waiting && clear)||(!Waiting && !clear)){
+            UE_LOG(LogTemp,Display,TEXT("LAB16 %s at %.3f"),clear?TEXT("RESUME"):TEXT("HOLD"),WalkTime);
+        }
+        Waiting=!clear;
+    }
+    if(Waiting)return;
+ }
  if(Mission==3){
  Time+=FMath::Min(dt,.06f);
- FVector carry(24,-19,135),high=Target+FVector(0,0,15);
- FVector goal=FMath::Lerp(FVector(0,-30,89),high,Ease(Time/1.6));
+ if(Time<2.9){
+    Checking-=dt;
+    if(Checking<=0){Checking=.20;if(!Scan(true)){Mission=6;UE_LOG(LogTemp,Warning,TEXT("LAB16 GRASP ABORT"));return;}}
+ }
+ FVector carry(24,Gripper*19,135),high=Target+FVector(0,0,15);
+ FVector goal=FMath::Lerp(FVector(0,Gripper*30,89),high,Ease(Time/1.6));
  if(Time>=1.6)goal=FMath::Lerp(high,Target,Ease((Time-1.6)/.9));
  if(Time>=2.9)goal=FMath::Lerp(Target,high,Ease((Time-2.9)/1.));
  if(Time>=3.9)goal=FMath::Lerp(high,carry,Ease((Time-3.9)/1.2));
- FVector hand=Arm(-1,goal,Ease((Time-2.5)/.4));
+ FVector hand=Arm(Gripper,goal,Ease((Time-2.5)/.4));
  if(Time>=2.9){
  if(FVector::Dist(hand,goal)>.4){Mission=6;UE_LOG(LogTemp,Warning,TEXT("LAB11 BLOCK grip"));return;}
- Objects[1]->SetWorldLocation(hand);}
+ Objects[Requested]->SetWorldLocation(hand);}
  if(Time>=5.2){FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports/grasp.png"),true,false);Mission=4;Walking=true;WalkTime=8.6;UE_LOG(LogTemp,Display,TEXT("LAB11 GRASP"));}
  return;
  }
@@ -334,15 +378,16 @@ void ANovaHUD::DrawHUD(){
  Super::DrawHUD();
  auto* m=GetWorld()->GetAuthGameMode<ANovaTask>();if(!m||!Canvas)return;
  if(m->Mission||m->Walking){
- const TCHAR* states[]={TEXT("GAIT TEST"),TEXT("DEPTH SCAN"),TEXT("APPROACH"),TEXT("GRASP"),TEXT("RETURN"),TEXT("BOTTLE READY"),TEXT("PATH BLOCKED")};
+ const TCHAR* states[]={TEXT("GAIT TEST"),TEXT("DEPTH SCAN"),TEXT("APPROACH"),TEXT("GRASP"),TEXT("RETURN"),TEXT("ITEM READY"),TEXT("PATH BLOCKED")};
  FLinearColor ink=m->Mission==6?FLinearColor(1,.27,.08):FLinearColor(.09,.9,.76);
  DrawRect(FLinearColor(.006,.013,.022,.92),24,24,283,108);
  DrawRect(ink,24,24,3,108);
- DrawText(TEXT("NOVA-1    /    LAB  11"),ink,43,38,nullptr,1.15);
- DrawText(states[m->Mission],FLinearColor::White,43,65,nullptr,1.42);
+ const TCHAR* shape[]={TEXT("CUBE"),TEXT("BOTTLE"),TEXT("SPHERE")};
+ DrawText(FString::Printf(TEXT("NOVA  1.6    /    %s"),shape[m->Requested]),ink,43,38,nullptr,1.15);
+ DrawText(m->Waiting && m->Mission!=0?TEXT("SAFETY HOLD"):states[m->Mission],FLinearColor::White,43,65,nullptr,1.42);
  DrawText(FString::Printf(TEXT("Route offset   %+.0f cm"),m->Route),FLinearColor::White,43,101);
  DrawRect(FLinearColor(.006,.013,.022,.92),24,Canvas->SizeY-59,650,37);
- DrawText(TEXT("G   Fetch      M   Mirror obstacle      B   Block route      4-6   Gait tests      Space   Pause"),FLinearColor::White,40,Canvas->SizeY-49);
+ DrawText(FParse::Param(FCommandLine::Get(),TEXT("NovaVerify"))?TEXT("Automated test   /   Keyboard controls disabled   /   Esc to close"):TEXT("G   Fetch      M   Mirror obstacle      B   Block route      4-6   Gait tests      Space   Pause"),FLinearColor::White,40,Canvas->SizeY-49);
  return;}
  const TCHAR* names[]={TEXT("Amber cube"),TEXT("Red bottle"),TEXT("White sphere")};
  const TCHAR* phases[]={TEXT("FAULT DETECTED"),TEXT("APPROACH"),TEXT("ALIGN"),TEXT("GRIP"),TEXT("LIFT"),TEXT("TRANSFER"),TEXT("PLACE"),TEXT("RETURN"),TEXT("TARGET MISSED")};
@@ -404,10 +449,12 @@ void ANovaTask::Walk(double dt){
  for(int l=j?7:2;l<(j?10:7);l++)pose(l,shoulder,shoulder+off,arm);
  }
  if(Mission==4){
- FVector tip=Arm(-1,FVector(24,-19,135),1);
- for(int i=2;i<=6;i++)Parts[i]->AddWorldOffset(off);
- Objects[1]->SetWorldLocation(tip+off);
- if(WalkTime<=0){FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports/returned.png"),true,false);Mission=5;Walking=false;UE_LOG(LogTemp,Display,TEXT("LAB11 RETURN %s"),*Objects[1]->GetComponentLocation().ToString());}
+ FVector tip=Arm(Gripper,FVector(24,Gripper*19,135),1);
+ for(int i=Gripper<0?2:7;i<(Gripper<0?7:10);i++)Parts[i]->AddWorldOffset(off);
+ Objects[Requested]->SetWorldLocation(tip+off);
+ if(WalkTime<=0){FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports/returned.png"),true,false);Mission=5;Walking=false;
+ UE_LOG(LogTemp,Display,TEXT("LAB16 DELIVER id=%d side=%d error=%.3f"),Requested,Gripper,FVector::Dist(Objects[Requested]->GetComponentLocation(),FVector(-168,Gripper*19,135)));
+ UE_LOG(LogTemp,Display,TEXT("LAB11 RETURN %s"),*Objects[Requested]->GetComponentLocation().ToString());}
  }
  if(LabCam){
  double blend=NovaGait::ease((WalkTime-6.8)/1.8);
@@ -417,33 +464,61 @@ void ANovaTask::Walk(double dt){
  if(WalkTime>=8.6){
  Walking=false;
  for(auto* p:Parts)if(p)p->SetWorldLocationAndRotation(FVector::ZeroVector,FQuat::Identity);
- if(Mission==2){Mission=3;Time=0;UE_LOG(LogTemp,Display,TEXT("LAB11 ARRIVED"));return;}
+ if(Mission==2){Mission=3;Time=0;Checking=0;UE_LOG(LogTemp,Display,TEXT("LAB11 ARRIVED"));return;}
  Plan();
  }
 }
 
-bool ANovaTask::Scan(){
+bool ANovaTask::Scan(bool monitor){
  Sensor->CaptureScene();
  TArray<FFloat16Color> img;
  if(!Sensor->TextureTarget->GameThread_GetRenderTargetResource()->ReadFloat16Pixels(img)||img.Num()!=512*512)return false;
- int nb=0,no=0; double bx=0,by=0,ox=0,oy=0;float nearest=1e6f;
+ // Orthographic projection at 2 pixels/cm. Group adjacent occupied image columns.
+ struct FShape {int Count=0,Flat=0; double X=0,Y=0;};
+ FShape columns[112],found;
+ int barriers=0,matches=0;
+ double ox=0,oy=0;
  for(int i=0;i<img.Num();i++){
- double x=-48+(255.5-i/512)*.5,y=(i%512-255.5)*.5;
- float z=img[i].R.GetFloat();
- if(z>0 && z<nearest)nearest=z;
- if(FMath::Abs(z-139)<.65 && FMath::Abs(y)<8 && x>8 && x<36){nb++;bx+=x;by+=y;}
- if(FMath::Abs(z-195)<1 && x<0){no++;ox+=x;oy+=y;}
+    double x=-48+(255.5-i/512)*.5,y=(i%512-255.5)*.5;
+    float z=img[i].R.GetFloat();
+    if(FMath::Abs(z-195)<1 && x<0){barriers++;ox+=x;oy+=y;}
+    int col=i%512-200;
+    if(col<0||col>=112||x<10||x>30||z<138||z>144||!FMath::IsFinite(z))continue;
+    auto& c=columns[col]; c.Count++; c.X+=x; c.Y+=y;
+    if(FMath::Abs(z-139)<.65)c.Flat++;
  }
- UE_LOG(LogTemp,Display,TEXT("LAB11 depth min %.2f bottle pixels %d barrier pixels %d"),nearest,nb,no);
- if(nb<90||nb>175||no<950||no>1100)return false;
- bx/=nb;by/=nb;ox/=no;oy/=no;
- if(FMath::Abs(bx-20)>.6||FMath::Abs(by)>.6||FMath::Abs(ox+96)>1)return false;
- Target=FVector(bx,by,117);
+ if(barriers<950||barriers>1100)return false;
+ ox/=barriers;oy/=barriers;
+ if(FMath::Abs(ox+96)>1)return false;
+ if(monitor && FMath::Abs(Route-oy)<34)return false;
+ if(monitor && Mission==4)return true;
+ for(int j=0;j<112;){
+    if(!columns[j].Count){j++;continue;}
+    FShape obj;
+    while(j<112 && columns[j].Count){
+        auto& c=columns[j++];obj.Count+=c.Count;obj.Flat+=c.Flat;obj.X+=c.X;obj.Y+=c.Y;
+    }
+    int id=-1;
+    if(obj.Flat==obj.Count){
+        if(obj.Count>=230 && obj.Count<=280)id=0;
+        if(obj.Count>=110 && obj.Count<=165)id=1;
+    }else if(obj.Count>=175 && obj.Count<=220 && obj.Flat<120)id=2;
+    if(!monitor)UE_LOG(LogTemp,Display,TEXT("LAB16 SHAPE class=%d pixels=%d flat=%d"),id,obj.Count,obj.Flat);
+    if(id==Requested){found=obj;matches++;}
+ }
+ if(matches!=1)return false;
+ FVector point(found.X/found.Count,found.Y/found.Count,117);
+ if(monitor)return FVector::Dist(point,Target)<.6;
+ if(FVector::Dist(point,Objects[Requested]->GetComponentLocation())>.6)return false;
+ Target=point;
+ Gripper=Target.Y>0?1:-1;
+ UE_LOG(LogTemp,Display,TEXT("LAB16 PLAN id=%d y=%.2f side=%d"),Requested,Target.Y,Gripper);
+ UE_LOG(LogTemp,Display,TEXT("LAB11 depth target pixels %d barrier pixels %d"),found.Count,barriers);
  Route=0;
  for(double trial:{0.,-12.,12.,-18.,18.,-24.,24.}){
  if(FMath::Abs(trial-oy)<34)continue;
  Route=trial;
- UE_LOG(LogTemp,Display,TEXT("LAB11 ALLOW target %.2f %.2f barrier %.2f %.2f detour %.1f"),bx,by,ox,oy,Route);
+ UE_LOG(LogTemp,Display,TEXT("LAB11 ALLOW target %.2f %.2f barrier %.2f %.2f detour %.1f"),Target.X,Target.Y,ox,oy,Route);
  return true;
  }
  return false;

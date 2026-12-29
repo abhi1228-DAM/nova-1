@@ -7,7 +7,7 @@ def check(ok,why):
 expected='depth BLOCK depth ALLOW ARRIVED GRASP RETURN depth ALLOW ARRIVED GRASP RETURN'.split()
 check([x.split()[0] for x in lines[:12]]==expected,'expected block then two fetches')
 for i in (0,2,7):
- m=re.search(r'bottle pixels (\d+) barrier pixels (\d+)',lines[i])
+ m=re.search(r'(?:bottle|target) pixels (\d+) barrier pixels (\d+)',lines[i])
  check(m and 90<=int(m[1])<=175 and 950<=int(m[2])<=1100,'depth mask')
 for i,d in [(3,24),(8,-24)]:
  check(float(lines[i].split()[-1])==d,'wrong side')

@@ -36,7 +36,10 @@ private:
  class USceneCaptureComponent2D* Sensor=nullptr;
  UStaticMeshComponent* Barrier=nullptr;
  int Verify=0,Mission=1;
- bool Scan();
+ bool Scan(bool monitor=false);
+ int Requested=1,Gripper=-1,SuiteStep=0;
+ bool Started=false,Waiting=false,MovingGate=false,Shuffle=false;
+ double GateTime=0,Checking=0,GateSide=15;
  double Route=0,ScanTime=0;
  FVector Target=FVector::ZeroVector;
  int Profile=0,Cursor=0;
