@@ -1,0 +1,31 @@
+[2026.12.29-14.03.24:703][  1]LogTemp: Display: LAB17 BEGIN 10
+[2026.12.29-14.03.25:260][ 30]LogTemp: Display: LAB17 DROPPED
+[2026.12.29-14.03.25:260][ 30]LogTemp: Display: LAB17 RETRY 1
+[2026.12.29-14.03.25:841][ 60]LogTemp: Display: LAB16 SHAPE class=2 pixels=208 flat=68
+[2026.12.29-14.03.25:841][ 60]LogTemp: Display: LAB16 SHAPE class=0 pixels=256 flat=256
+[2026.12.29-14.03.25:841][ 60]LogTemp: Display: LAB16 SHAPE class=1 pixels=140 flat=140
+[2026.12.29-14.03.25:841][ 60]LogTemp: Display: LAB16 PLAN id=1 y=14.00 side=1
+[2026.12.29-14.03.25:841][ 60]LogTemp: Display: LAB11 depth target pixels 140 barrier pixels 1024
+[2026.12.29-14.03.25:841][ 60]LogTemp: Display: LAB11 ALLOW target 20.00 14.00 barrier -96.00 15.00 detour -24.0
+[2026.12.29-14.03.25:841][ 60]LogTemp: Display: LAB17 RECOVERED
+[2026.12.29-14.03.26:679][104]LogTemp: Display: LAB16 HOLD at 2.200
+[2026.12.29-14.03.27:621][148]LogTemp: Display: LAB16 RESUME at 2.200
+[2026.12.29-14.03.31:131][275]LogTemp: Display: LAB11 ARRIVED
+[2026.12.29-14.03.33:239][379]LogTemp: Display: LAB11 GRASP
+[2026.12.29-14.03.37:038][551]LogTemp: Display: LAB16 DELIVER id=1 side=1 error=0.000
+[2026.12.29-14.03.37:038][551]LogTemp: Display: LAB11 RETURN X=-168.000 Y=19.000 Z=135.000
+[2026.12.29-14.03.37:130][552]LogTemp: Display: LAB17 DONE 0 1
+[2026.12.29-14.03.37:690][581]LogTemp: Display: LAB16 SHAPE class=2 pixels=208 flat=68
+[2026.12.29-14.03.37:690][581]LogTemp: Display: LAB16 SHAPE class=0 pixels=256 flat=256
+[2026.12.29-14.03.37:690][581]LogTemp: Display: LAB16 SHAPE class=1 pixels=140 flat=140
+[2026.12.29-14.03.37:690][581]LogTemp: Display: LAB16 PLAN id=0 y=0.00 side=-1
+[2026.12.29-14.03.37:690][581]LogTemp: Display: LAB11 depth target pixels 256 barrier pixels 1024
+[2026.12.29-14.03.37:690][581]LogTemp: Display: LAB11 ALLOW target 20.00 0.00 barrier -96.00 15.00 detour -24.0
+[2026.12.29-14.03.38:574][625]LogTemp: Display: LAB16 HOLD at 2.200
+[2026.12.29-14.03.39:456][669]LogTemp: Display: LAB16 RESUME at 2.200
+[2026.12.29-14.03.42:111][796]LogTemp: Display: LAB11 ARRIVED
+[2026.12.29-14.03.44:222][900]LogTemp: Display: LAB11 GRASP
+[2026.12.29-14.03.47:993][ 72]LogTemp: Display: LAB16 DELIVER id=0 side=-1 error=0.000
+[2026.12.29-14.03.47:993][ 72]LogTemp: Display: LAB11 RETURN X=-168.000 Y=-19.000 Z=135.000
+[2026.12.29-14.03.48:085][ 73]LogTemp: Display: LAB17 DONE 1 0
+[2026.12.29-14.03.48:085][ 73]LogTemp: Display: LAB17 COMPLETE

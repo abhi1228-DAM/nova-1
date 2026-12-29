@@ -36,6 +36,9 @@ private:
  class USceneCaptureComponent2D* Sensor=nullptr;
  UStaticMeshComponent* Barrier=nullptr;
  int Verify=0,Mission=1;
+ FString Items;
+ int RotationSlots=1,BatchIndex=0,Retries=0,Drops=0;
+ double HoldSeconds=0;
  bool Scan(bool monitor=false);
  int Requested=1,Gripper=-1,SuiteStep=0;
  bool Started=false,Waiting=false,MovingGate=false,Shuffle=false;

@@ -213,7 +213,8 @@ FVector ANovaTask::Arm(int side,FVector goal,double grip){
 void ANovaTask::Tick(float dt){
  Super::Tick(dt);if(!Objects[2])return;
  auto* pc=GetWorld()->GetFirstPlayerController();
- if(pc && !FParse::Param(FCommandLine::Get(),TEXT("NovaVerify"))){
+ const bool batch=FParse::Param(FCommandLine::Get(),TEXT("NovaQueue"));
+ if(pc && !batch && !FParse::Param(FCommandLine::Get(),TEXT("NovaVerify"))){
   if(pc->WasInputKeyJustPressed(EKeys::SpaceBar))Paused=!Paused;
   if(!Mission && pc->WasInputKeyJustPressed(EKeys::R))ResetTask();
   if(pc->WasInputKeyJustPressed(EKeys::One))Pending=0;
@@ -229,10 +230,21 @@ void ANovaTask::Tick(float dt){
     int32 request=1;
     FParse::Value(FCommandLine::Get(),TEXT("NovaFetch="),request);
     if(request<0||request>2){Mission=6;return;}
+    if(batch){
+        FParse::Value(FCommandLine::Get(),TEXT("NovaItems="),Items);
+        bool valid=!suite && !FParse::Param(FCommandLine::Get(),TEXT("LabVerify")) && Items.Len()>0 && Items.Len()<=3;
+        for(TCHAR digit:Items)valid &= digit>='0' && digit<='2';
+        if(!valid){Mission=6;UE_LOG(LogTemp,Warning,TEXT("LAB17 INVALID"));FPlatformMisc::RequestExit(false);return;}
+        request=Items[0]-'0';
+        Drops=FParse::Param(FCommandLine::Get(),TEXT("DropFrame"))?1:0;
+        if(FParse::Param(FCommandLine::Get(),TEXT("DeadSensor")))Drops=3;
+        UE_LOG(LogTemp,Display,TEXT("LAB17 BEGIN %s"),*Items);
+    }
     Requested=request;
     MovingGate=FParse::Param(FCommandLine::Get(),TEXT("MovingGate"));
     Shuffle=FParse::Param(FCommandLine::Get(),TEXT("Shuffle"));
-    if(Shuffle)for(int j=0;j<3;j++)Objects[j]->SetWorldLocation(Station((j+1)%3,false));
+    if(batch && FParse::Param(FCommandLine::Get(),TEXT("ReverseSlots")))RotationSlots=2;
+    if(Shuffle)for(int j=0;j<3;j++)Objects[j]->SetWorldLocation(Station((j+RotationSlots)%3,false));
  }
  bool mirror=pc->WasInputKeyJustPressed(EKeys::M);
  bool blocked=pc->WasInputKeyJustPressed(EKeys::B);
@@ -250,18 +262,41 @@ void ANovaTask::Tick(float dt){
     else if(SuiteStep==2 && Mission==5){mirror=true;Requested=2;MovingGate=false;SuiteStep=3;}
     else if(SuiteStep==3 && Mission==5){fetch=true;Requested=1;SuiteStep=4;}
  }
+ if(batch){
+    mirror=blocked=fetch=false;
+    if(Mission==5){
+        const double miss=FVector::Dist(Objects[Requested]->GetComponentLocation(),FVector(-168,Gripper*19,135));
+        if(!FMath::IsFinite(miss)||miss>=.5){Mission=6;}
+        else{
+            UE_LOG(LogTemp,Display,TEXT("LAB17 DONE %d %d"),BatchIndex,Requested);
+            BatchIndex++;
+            if(BatchIndex>=Items.Len()){
+                UE_LOG(LogTemp,Display,TEXT("LAB17 COMPLETE"));
+                Mission=7; FPlatformMisc::RequestExit(false);return;
+            }
+            Requested=Items[BatchIndex]-'0';
+            Retries=0;fetch=true;
+        }
+    }
+    if(Mission==6 || (Waiting && (HoldSeconds+=dt)>8.)){
+        UE_LOG(LogTemp,Warning,TEXT("LAB17 STOP %d"),BatchIndex);
+        Mission=7;FPlatformMisc::RequestExit(false);return;
+    }
+    if(!Waiting)HoldSeconds=0;
+    if(Mission==7)return;
+ }
  if(mirror||blocked||fetch){
  for(int r=0;r<7;r++)Pads[r]->SetWorldLocation(FVector((r-6)*32+6,0,10.5));
  for(auto* part:Parts)part->SetWorldLocationAndRotation(FVector::ZeroVector,FQuat::Identity);
  if(LabCam && !ViewPos.IsNearlyZero())LabCam->SetActorLocationAndRotation(ViewPos,ViewRot);
  Barrier->SetWorldLocation(FVector(-96,blocked?0:mirror?-15:15,43));
  ResetTask();
- if(Shuffle)for(int j=0;j<3;j++)Objects[j]->SetWorldLocation(Station((j+1)%3,false));
+ if(Shuffle)for(int j=0;j<3;j++)Objects[j]->SetWorldLocation(Station((j+RotationSlots)%3,false));
  GateTime=0;Checking=0;Waiting=false; GateSide=mirror?-15.:15.;
  Mission=1;WalkTime=0;Walking=true;ScanTime=0;Profile=0;Route=0;Recording=false;Cursor=0;
  }
  int chosen=pc->WasInputKeyJustPressed(EKeys::Four)?0:pc->WasInputKeyJustPressed(EKeys::Five)?1:pc->WasInputKeyJustPressed(EKeys::Six)?2:-1;
- if(suite)chosen=-1;
+ if(suite||batch)chosen=-1;
  if(chosen>=0){Waiting=false;Mission=0;Route=0;Barrier->SetWorldLocation(FVector(-96,80,43));
  ResetTask();Walking=true;WalkTime=0;Profile=chosen;Cursor=0;Recording=false;Paused=false;
  for(int r=0;r<7;r++)Pads[r]->SetWorldLocation(FVector((r-6)*32+6,0,10.5+NovaGait::pad(r,Profile)));
@@ -270,7 +305,17 @@ void ANovaTask::Tick(float dt){
  if(Mission==1){
  ScanTime+=dt;
  if(ScanTime<1.5)return;
- if(!Scan()){UE_LOG(LogTemp,Warning,TEXT("LAB11 BLOCK"));Mission=6;return;}
+ bool dropped=batch && Drops>0;
+ if(dropped){Drops--;UE_LOG(LogTemp,Display,TEXT("LAB17 DROPPED"));}
+ if(dropped||!Scan()){
+    if(batch && Retries<2){
+        ++Retries;
+        UE_LOG(LogTemp,Display,TEXT("LAB17 RETRY %d"),Retries);
+        ScanTime=0;return;
+    }
+    UE_LOG(LogTemp,Warning,TEXT("LAB11 BLOCK"));Mission=6;return;
+ }
+ if(batch && Retries)UE_LOG(LogTemp,Display,TEXT("LAB17 RECOVERED"));
  Mission=2;
  }
  if(Mission==6||Mission==5)return;
@@ -378,16 +423,16 @@ void ANovaHUD::DrawHUD(){
  Super::DrawHUD();
  auto* m=GetWorld()->GetAuthGameMode<ANovaTask>();if(!m||!Canvas)return;
  if(m->Mission||m->Walking){
- const TCHAR* states[]={TEXT("GAIT TEST"),TEXT("DEPTH SCAN"),TEXT("APPROACH"),TEXT("GRASP"),TEXT("RETURN"),TEXT("ITEM READY"),TEXT("PATH BLOCKED")};
+ const TCHAR* states[]={TEXT("GAIT TEST"),TEXT("DEPTH SCAN"),TEXT("APPROACH"),TEXT("GRASP"),TEXT("RETURN"),TEXT("ITEM READY"),TEXT("PATH BLOCKED"),TEXT("SESSION END")};
  FLinearColor ink=m->Mission==6?FLinearColor(1,.27,.08):FLinearColor(.09,.9,.76);
  DrawRect(FLinearColor(.006,.013,.022,.92),24,24,283,108);
  DrawRect(ink,24,24,3,108);
  const TCHAR* shape[]={TEXT("CUBE"),TEXT("BOTTLE"),TEXT("SPHERE")};
- DrawText(FString::Printf(TEXT("NOVA  1.6    /    %s"),shape[m->Requested]),ink,43,38,nullptr,1.15);
+ DrawText(FString::Printf(TEXT("NOVA  1.7    /    %s"),shape[m->Requested]),ink,43,38,nullptr,1.15);
  DrawText(m->Waiting && m->Mission!=0?TEXT("SAFETY HOLD"):states[m->Mission],FLinearColor::White,43,65,nullptr,1.42);
  DrawText(FString::Printf(TEXT("Route offset   %+.0f cm"),m->Route),FLinearColor::White,43,101);
  DrawRect(FLinearColor(.006,.013,.022,.92),24,Canvas->SizeY-59,650,37);
- DrawText(FParse::Param(FCommandLine::Get(),TEXT("NovaVerify"))?TEXT("Automated test   /   Keyboard controls disabled   /   Esc to close"):TEXT("G   Fetch      M   Mirror obstacle      B   Block route      4-6   Gait tests      Space   Pause"),FLinearColor::White,40,Canvas->SizeY-49);
+ DrawText(!m->Items.IsEmpty()?FString::Printf(TEXT("NOVA 1.8   /   Fetch %d of %d    |    Esc closes the simulation"),FMath::Min(m->BatchIndex+1,m->Items.Len()),m->Items.Len()):FParse::Param(FCommandLine::Get(),TEXT("NovaVerify"))?TEXT("Automated test   /   Keyboard controls disabled   /   Esc to close"):TEXT("G   Fetch      M   Mirror obstacle      B   Block route      4-6   Gait tests      Space   Pause"),FLinearColor::White,40,Canvas->SizeY-49);
  return;}
  const TCHAR* names[]={TEXT("Amber cube"),TEXT("Red bottle"),TEXT("White sphere")};
  const TCHAR* phases[]={TEXT("FAULT DETECTED"),TEXT("APPROACH"),TEXT("ALIGN"),TEXT("GRIP"),TEXT("LIFT"),TEXT("TRANSFER"),TEXT("PLACE"),TEXT("RETURN"),TEXT("TARGET MISSED")};
