@@ -1,5 +1,7 @@
 # NOVA-1 · Humanoid robotics simulation
 
+**[V1.9 · Local vision in Unreal](unreal/Lab11/Vision.md)** — An optional Qwen3-VL check compares simulated depth silhouettes with the planned pickup station before approach. Includes two recorded retrievals and limitations.
+
 **[V1.6 · English retrieval](unreal/Lab11/)** — In Unreal, request one of three objects by text. A depth camera identifies the shape, selects a reach target and monitors a moving barrier. [Verified mission events](unreal/Lab11/Evidence/language.log) include both arms and a pause during approach.
 
 **[V1.5 · Reactive walking](rl/adaptive/)** — In paired MuJoCo trials the biped passed 87/100 moving crossings, 76/100 raised-pad courses and 86/100 push tests. Two runs entered the crossing exclusion zone. See the module for the benchmark and viewer.

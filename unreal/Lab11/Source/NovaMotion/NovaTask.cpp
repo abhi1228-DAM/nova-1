@@ -316,7 +316,29 @@ void ANovaTask::Tick(float dt){
     UE_LOG(LogTemp,Warning,TEXT("LAB11 BLOCK"));Mission=6;return;
  }
  if(batch && Retries)UE_LOG(LogTemp,Display,TEXT("LAB17 RECOVERED"));
+ if(FParse::Param(FCommandLine::Get(),TEXT("NovaVision"))){
+    Mission=8;
+    ScanTime=0;
+    return;
+ }
  Mission=2;
+ }
+ if(Mission==8){
+    ScanTime+=dt;
+    FString reply;
+    if(!FFileHelper::LoadFileToString(reply,*(FPaths::ProjectDir()/TEXT("Reports/vlm.reply")))){
+        if(ScanTime<120)return;
+    }
+    FString nonce;
+    FParse::Value(FCommandLine::Get(),TEXT("VisionKey="),nonce);
+    const int32 slot=FMath::RoundToInt(Target.Y/14.)+1;
+    if(nonce.IsEmpty() || reply!=FString::Printf(TEXT("%s-%d-%d"),*nonce,Requested,slot) || !Scan(true)){
+        Mission=6;
+        UE_LOG(LogTemp,Warning,TEXT("LAB20 BLOCK"));
+        return;
+    }
+    UE_LOG(LogTemp,Display,TEXT("LAB20 AGREEMENT slot=%d"),slot);
+    Mission=2;
  }
  if(Mission==6||Mission==5)return;
  if(Mission==2||Mission==4){
@@ -423,16 +445,16 @@ void ANovaHUD::DrawHUD(){
  Super::DrawHUD();
  auto* m=GetWorld()->GetAuthGameMode<ANovaTask>();if(!m||!Canvas)return;
  if(m->Mission||m->Walking){
- const TCHAR* states[]={TEXT("GAIT TEST"),TEXT("DEPTH SCAN"),TEXT("APPROACH"),TEXT("GRASP"),TEXT("RETURN"),TEXT("ITEM READY"),TEXT("PATH BLOCKED"),TEXT("SESSION END")};
+ const TCHAR* states[]={TEXT("GAIT TEST"),TEXT("DEPTH SCAN"),TEXT("APPROACH"),TEXT("GRASP"),TEXT("RETURN"),TEXT("ITEM READY"),TEXT("PATH BLOCKED"),TEXT("SESSION END"),TEXT("VISION CHECK")};
  FLinearColor ink=m->Mission==6?FLinearColor(1,.27,.08):FLinearColor(.09,.9,.76);
  DrawRect(FLinearColor(.006,.013,.022,.92),24,24,283,108);
  DrawRect(ink,24,24,3,108);
  const TCHAR* shape[]={TEXT("CUBE"),TEXT("BOTTLE"),TEXT("SPHERE")};
- DrawText(FString::Printf(TEXT("NOVA  1.7    /    %s"),shape[m->Requested]),ink,43,38,nullptr,1.15);
+ DrawText(FString::Printf(TEXT("NOVA  1.9    /    %s"),shape[m->Requested]),ink,43,38,nullptr,1.15);
  DrawText(m->Waiting && m->Mission!=0?TEXT("SAFETY HOLD"):states[m->Mission],FLinearColor::White,43,65,nullptr,1.42);
  DrawText(FString::Printf(TEXT("Route offset   %+.0f cm"),m->Route),FLinearColor::White,43,101);
  DrawRect(FLinearColor(.006,.013,.022,.92),24,Canvas->SizeY-59,650,37);
- DrawText(!m->Items.IsEmpty()?FString::Printf(TEXT("NOVA 1.8   /   Fetch %d of %d    |    Esc closes the simulation"),FMath::Min(m->BatchIndex+1,m->Items.Len()),m->Items.Len()):FParse::Param(FCommandLine::Get(),TEXT("NovaVerify"))?TEXT("Automated test   /   Keyboard controls disabled   /   Esc to close"):TEXT("G   Fetch      M   Mirror obstacle      B   Block route      4-6   Gait tests      Space   Pause"),FLinearColor::White,40,Canvas->SizeY-49);
+ DrawText(!m->Items.IsEmpty()?FString::Printf(TEXT("NOVA 1.9   /   Fetch %d of %d    |    Esc closes the simulation"),FMath::Min(m->BatchIndex+1,m->Items.Len()),m->Items.Len()):FParse::Param(FCommandLine::Get(),TEXT("NovaVerify"))?TEXT("Automated test   /   Keyboard controls disabled   /   Esc to close"):TEXT("G   Fetch      M   Mirror obstacle      B   Block route      4-6   Gait tests      Space   Pause"),FLinearColor::White,40,Canvas->SizeY-49);
  return;}
  const TCHAR* names[]={TEXT("Amber cube"),TEXT("Red bottle"),TEXT("White sphere")};
  const TCHAR* phases[]={TEXT("FAULT DETECTED"),TEXT("APPROACH"),TEXT("ALIGN"),TEXT("GRIP"),TEXT("LIFT"),TEXT("TRANSFER"),TEXT("PLACE"),TEXT("RETURN"),TEXT("TARGET MISSED")};
@@ -555,6 +577,16 @@ bool ANovaTask::Scan(bool monitor){
  FVector point(found.X/found.Count,found.Y/found.Count,117);
  if(monitor)return FVector::Dist(point,Target)<.6;
  if(FVector::Dist(point,Objects[Requested]->GetComponentLocation())>.6)return false;
+ if(FParse::Param(FCommandLine::Get(),TEXT("NovaVision"))){
+    TArray<uint8> pixels;
+    for(int row=100;row<140;row++){
+        for(int col=208;col<304;col++){
+            float depth=img[row*512+col].R.GetFloat();
+            pixels.Add(depth>=138 && depth<=144 ? uint8(255-(depth-138)*32) : 0);
+        }
+    }
+    if(!FFileHelper::SaveArrayToFile(pixels,*(FPaths::ProjectDir()/TEXT("Reports/vlm.raw"))))return false;
+ }
  Target=point;
  Gripper=Target.Y>0?1:-1;
  UE_LOG(LogTemp,Display,TEXT("LAB16 PLAN id=%d y=%.2f side=%d"),Requested,Target.Y,Gripper);
