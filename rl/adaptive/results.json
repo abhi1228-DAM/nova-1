@@ -1,0 +1,36 @@
+{
+  "crossing": {
+    "baseline": {
+      "ok": 0,
+      "held": 88,
+      "zone_entries": 100,
+      "pause_and_pass": 0
+    },
+    "adaptive": {
+      "ok": 87,
+      "held": 87,
+      "zone_entries": 2,
+      "pause_and_pass": 87
+    }
+  },
+  "terrain": {
+    "baseline": {
+      "ok": 36,
+      "held": 36
+    },
+    "adaptive": {
+      "ok": 76,
+      "held": 76
+    }
+  },
+  "push": {
+    "baseline": {
+      "ok": 45,
+      "held": 46
+    },
+    "adaptive": {
+      "ok": 86,
+      "held": 86
+    }
+  }
+}

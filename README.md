@@ -1,5 +1,7 @@
 # NOVA-1 · Humanoid robotics simulation
 
+**[V1.5 · Reactive walking](rl/adaptive/)** — In paired MuJoCo trials the biped passed 87/100 moving crossings, 76/100 raised-pad courses and 86/100 push tests. Two runs entered the crossing exclusion zone. See the module for the benchmark and viewer.
+
 **[V1.4 · Forward walking](rl/walking/)** — On flat ground, the optimised MuJoCo gait passed 95/100 four-second trials and 82/100 ten-second trials in the reference benchmark. Includes a live viewer and reproducible gait search.
 
 **[V1.3 · Free-standing balance](rl/biped/)** — An eight-joint MuJoCo biped uses foot contact and a floating base. Three PPO policies and a conventional controller were evaluated on paired push trials. All held 98/100 standard trials. Strong-push recovery ranged from 40 to 44/100 for PPO plus feedback, versus 42/100 for feedback alone.
