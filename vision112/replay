@@ -1,0 +1,84 @@
+const phases=['Approach','Descend','Grasp','Lift','Transfer','Lower','Release','Retract','Return','Delivered']
+let suspended=null,playing=null,live=null
+const movies=[]
+function drawPose(id,path,t){
+ let pt=sample(path,t)
+ pose(pt,t>=2.6&&t<6.5)
+ objects[id].position.set(...(t<3?places[id]:t<6?pt:tray))
+}
+function remember(a,outcome,reason){
+ let clip={id:a.p.id,path:a.p.path,raw:a.raw,start:a.start,end:a.t,outcome,reason,scene:state()}
+ movies.push(clip)
+ let opt=document.createElement('option')
+ opt.value=movies.length-1;opt.textContent=movies.length+' · '+names[clip.id]+' · '+outcome
+ $('clips').prepend(opt);$('clips').value=opt.value
+ return clip
+}
+function controls(){
+ $('resume').hidden=!suspended
+ $('resume').disabled=busy||unsafe(state())||failed
+ $('clips').disabled=$('watch').disabled=!!(busy||pending||active||playing||!movies.length)
+ $('fault').disabled=$('go').disabled
+ if(suspended)$('tip').textContent=unsafe(state())?'Clear the hazard to enable a fresh path check. The arm stays frozen.':'Hazard cleared. Recheck the path to continue or reset to discard this run.'
+ else $('tip').textContent='The dashed line shows the gripper path. Use the obstacle test to interrupt a transfer.'
+}
+async function resume(){
+ if(!suspended||busy||unsafe(state())||failed)return
+ const a=suspended,n=version,st=state(),p=decide(a.raw,st)
+ if(p.decision==='BLOCK'||st.mass!==a.mass||p.id!==a.p.id||grip.position.distanceTo(V(...sample(p.path,a.t)))>.001)return halt('Recovery check failed. Reset required.')
+ busy=true;lock()
+ await audit('RECHECK',{raw:a.raw,t:a.t,scene:st,decision:p.decision,path:p.path})
+ if(n!==version||failed){busy=false;lock();return}
+ if(p.decision==='APPROVE'&&!confirm('Approve one slow recovery at '+a.mass+' g?')){
+   busy=false;lock();audit('DECLINED',{reason:'Recovery declined. Arm remains stopped.'});return
+ }
+ await audit('RESUME',{raw:a.raw,t:a.t,reason:'Path rechecked. Continuing from '+phases[Math.floor(a.t)]+'.'})
+ busy=false
+ if(n===version&&!unsafe(state())&&!failed){
+  a.start=a.t;a.last=clock();active=a;suspended=null;stopped=false;show({...p,decision:'RESUMED',reason:'Continuing from the saved pose after a fresh clearance check.'})
+ }
+ lock()
+}
+function reviewAt(t){
+ let c=playing.clip
+ playing.t=Math.min(c.end,Math.max(c.start,t))
+ let end=playing.t>=c.end
+ zone.visible=end&&c.scene.human;gate.visible=end&&c.scene.obstacle
+ drawPose(c.id,c.path,playing.t)
+ $('seek').value=playing.t
+ $('phase').textContent='REPLAY · '+phases[Math.floor(playing.t)].toUpperCase()
+ $('pct').textContent=Math.round(playing.t/9*100)+'% of path'
+ if(end){playing.running=false;$('play').textContent='Replay'}
+}
+function watch(){
+ if(!movies.length||active||pending||busy||playing)return
+ live={human:zone.visible,obstacle:gate.visible,phase:$('phase').textContent,positions:objects.map(o=>o.position.clone()),transforms:[...links,...joints,grip,...fingers].map(g=>[g.position.clone(),g.quaternion.clone()]),geometry:line.geometry.clone()}
+ let clip=movies[Number($('clips').value)]
+ playing={clip,running:true,last:clock(),t:clip.start}
+ for(let el of ['workspace','command','old','archive'])$(el).inert=true
+ $('workspace').hidden=$('archive').hidden=true
+ $('player').hidden=false;$('play').textContent='Pause'
+ $('summary').textContent=clip.raw+' · '+clip.reason
+ $('seek').min=clip.start;$('seek').max=clip.end
+ restore();preview(clip.path);reviewAt(clip.start)
+}
+function exitReplay(){
+ if(!playing)return
+ playing=null
+ for(let el of ['workspace','command','old','archive'])$(el).inert=false
+ $('workspace').hidden=$('archive').hidden=false;$('player').hidden=true
+ zone.visible=live.human;gate.visible=live.obstacle
+ objects.forEach((o,i)=>o.position.copy(live.positions[i]))
+ ;[...links,...joints,grip,...fingers].forEach((g,i)=>{g.position.copy(live.transforms[i][0]);g.quaternion.copy(live.transforms[i][1])})
+ line.geometry.dispose();line.geometry=live.geometry
+ $('phase').textContent=live.phase;live=null;lock()
+}
+$('play').onclick=()=>{
+ if(playing.t>=playing.clip.end)reviewAt(playing.clip.start)
+ playing.running=!playing.running;playing.last=clock();$('play').textContent=playing.running?'Pause':'Play'
+}
+$('seek').oninput=()=>{playing.running=false;$('play').textContent='Play';reviewAt(+$('seek').value)}
+$('watch').onclick=watch;$('exit').onclick=exitReplay;$('resume').onclick=resume
+$('fault').onclick=()=>{if(unsafe(state()))return run();$('mass').value='100';$('cmd').value=commands[0];run(false,true)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')exitReplay()})
+controls()

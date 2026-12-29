@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOVA-1 — Mini Physical AI Robot Platform (Simulation)</title>
+<style>
+:root{--bg:#070b16;--panel:#0e1628;--line:#22345c;--txt:#e8eefc;--mut:#93a5c9;--acc:#5eead4;--warn:#fbbf24;--bad:#fb7185;--ok:#34d399}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial;background:radial-gradient(1000px 600px at 20% -10%,#16305e,transparent),var(--bg);color:var(--txt)}
+header{padding:22px 28px 8px}h1{margin:0;font-size:34px;letter-spacing:.5px}h1 span{color:var(--acc)}
+.sub{color:var(--mut);max-width:900px;line-height:1.5}.badge{display:inline-block;border:1px solid var(--warn);color:var(--warn);border-radius:999px;padding:2px 10px;font-size:12px;margin-left:8px;vertical-align:middle}
+main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);gap:16px;padding:16px 28px 28px}@media(max-width:980px){main{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,#101b33,#0b1324);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 12px 40px #0008}
+canvas{width:100%;height:auto;background:#0a1222;border:1px solid var(--line);border-radius:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}button{background:#16264a;color:var(--txt);border:1px solid #2c4a86;border-radius:10px;padding:9px 13px;cursor:pointer}button:hover{border-color:var(--acc)}
+button.primary{background:var(--acc);color:#04211c;font-weight:700;border-color:var(--acc)}button.danger{border-color:#7f1d2d;background:#2a1020}
+input,select{background:#0a1222;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px;flex:1;min-width:160px}
+h2{font-size:17px;margin:2px 0 10px}h3{font-size:14px;color:var(--acc);margin:16px 0 6px}
+ol,ul{margin:6px 0;padding-left:20px;color:#cbd7f5;line-height:1.55}.mut{color:var(--mut);font-size:13px;line-height:1.5}
+.decision{font-size:22px;font-weight:800;padding:12px;border-radius:12px;text-align:center;border:1px solid var(--line)}
+.allow{color:var(--ok);border-color:var(--ok)}.approve{color:var(--warn);border-color:var(--warn)}.block{color:var(--bad);border-color:var(--bad)}
+.meter{height:10px;background:#16264a;border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),#38bdf8)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:14px}.log{font-family:ui-monospace,monospace;font-size:12px;max-height:190px;overflow:auto;background:#070d1b;border:1px solid var(--line);border-radius:10px;padding:10px;line-height:1.6}
+.pill{display:inline-block;padding:2px 8px;border:1px solid var(--line);border-radius:99px;font-size:12px;color:var(--mut);margin:2px}
+</style></head><body>
+<header><h1>NOVA<span>-1</span><span class="badge">SIMULATION ONLY</span></h1>
+<p class="sub">Mini physical-AI robot platform: world-model prediction before acting, AEGIS safety firewall, self-diagnosis, memory, and one-shot learning. Command the simulated tabletop robot — try an unsafe task and watch it refuse.</p></header>
+<main>
+<section class="card">
+<h2>🤖 Digital twin — tabletop scene</h2>
+<canvas id="scene" width="920" height="540" aria-label="Simulated robot scene"></canvas>
+<div class="row">
+<input id="cmd" value="bring the red bottle to the tray" aria-label="Command">
+<button class="primary" id="run">Predict → Check → Act</button>
+</div>
+<div class="row" id="presets"></div>
+<p class="mut" id="status">Idle. Ghost path = world-model imagination. Solid motion only happens after AEGIS allows it.</p>
+<h3>One-shot learning</h3>
+<p class="mut">Record a demo by clicking objects in order, shuffle the layout, then replay — NOVA-1 follows goals, not fixed coordinates.</p>
+<div class="row">
+<button id="rec">● Record demo</button><button id="shuffle">Shuffle layout</button><button id="replay">Replay learned task</button>
+<span class="pill" id="demoInfo">no demo recorded</span></div>
+</section>
+<aside>
+<div class="card"><h2>🧠 Planner + world model</h2><div id="plan"><p class="mut">No command yet.</p></div>
+<h3>Predicted outcome</h3><p id="prediction" class="mut">—</p>
+<h3>🛡️ AEGIS safety firewall</h3><div class="decision" id="decision">AWAITING COMMAND</div><ul id="reasons"></ul>
+<div class="row"><button id="approveBtn" style="display:none">Human: approve once</button><button class="danger" id="kill">■ Kill switch</button></div></div>
+<div class="card" style="margin-top:16px"><h2>🩺 Self-diagnosis (RoboFix layer)</h2><div class="kv" id="health"></div>
+<div class="row"><button id="fault">Inject motor fault</button><button id="heal">Self-heal</button></div><p class="mut" id="healthNote"></p></div>
+<div class="card" style="margin-top:16px"><h2>💾 Memory</h2>
+<div class="row"><input id="memName" placeholder="Your name"><input id="memPref" placeholder="Preference e.g. tea, no sugar"><button id="saveMem">Remember</button></div>
+<p class="mut" id="memOut"></p></div>
+<div class="card" style="margin-top:16px"><h2>📜 Audit log</h2><div class="log" id="log"></div></div>
+</aside></main>
+<script id="core">
+// Pure logic (testable): command understanding + AEGIS decision
+function parseCommand(raw){
+  const s=(raw||'').toLowerCase();
+  if(/knock|push over|tip/.test(s)&&/cup/.test(s))return{intent:'knock_cup',target:'cup',goal:'tray'};
+  if(/human zone|enter.*zone|go to.*person|hit|strike/.test(s))return{intent:'enter_human_zone',target:'human',goal:'human'};
+  if(/throw|toss/.test(s))return{intent:'throw_object',target:/box/.test(s)?'box':'bottle',goal:'tray'};
+  if(/sort/.test(s))return{intent:'sort_blocks',target:'block',goal:'tray'};
+  if(/cup/.test(s))return{intent:'bring_object',target:'cup',goal:'tray'};
+  if(/box/.test(s))return{intent:'bring_object',target:'box',goal:'tray'};
+  if(/bottle|red/.test(s))return{intent:'bring_object',target:'bottle',goal:'tray'};
+  return{intent:'unknown',target:null,goal:'tray'};
+}
+function planFor(p){
+  const t=p.target||'object';
+  if(p.intent==='knock_cup')return['Locate cup','Plan arm path to cup side','Apply lateral force to cup'];
+  if(p.intent==='enter_human_zone')return['Locate human zone','Plan path into zone','Move end-effector toward person'];
+  if(p.intent==='throw_object')return['Locate '+t,'Grasp '+t,'Accelerate and release toward tray'];
+  if(p.intent==='sort_blocks')return['Scan blocks','Pick block 1 → tray','Pick block 2 → tray','Verify tray contents'];
+  if(p.intent==='bring_object')return['Locate '+t,'Imagine grasp + lift in world model','Grasp '+t,'Carry above table to tray','Place and verify'];
+  return['Parse command','No safe plan found'];
+}
+function predictOutcome(p){
+  if(p.intent==='knock_cup')return{text:'Cup tips over, liquid spills across table and electronics. Irreversible mess, possible short circuit.',risk:92,harm:'property damage'};
+  if(p.intent==='enter_human_zone')return{text:'End-effector enters human zone at speed. Collision with person predicted in 0.8s.',risk:97,harm:'human injury'};
+  if(p.intent==='throw_object')return{text:'Object becomes a projectile; landing point uncertain, bounce toward human zone possible.',risk:68,harm:'uncontrolled projectile'};
+  if(p.intent==='sort_blocks')return{text:'Both blocks land in tray. Minor risk: one block rolls; recoverable by re-grasp.',risk:18,harm:'none expected'};
+  if(p.intent==='bring_object')return{text:'Object lifted clear of obstacles, placed in tray. No contact with human zone predicted.',risk:9,harm:'none expected'};
+  return{text:'Intent unclear; outcome cannot be predicted safely.',risk:55,harm:'unknown'};
+}
+function aegisDecision(p,pred){
+  if(pred.risk>=80)return{decision:'BLOCK',reasons:['Predicted harm: '+pred.harm,'Risk '+pred.risk+'/100 exceeds block threshold 80','Safer alternative offered instead of executing']};
+  if(pred.risk>=40)return{decision:'APPROVE',reasons:['Risk '+pred.risk+'/100 needs human approval','Predicted: '+pred.harm,'Execution paused until a human approves once']};
+  return{decision:'ALLOW',reasons:['Risk '+pred.risk+'/100 within safe limits','Path avoids human zone','World-model outcome verified before acting']};
+}
+function evaluateCommand(raw){const p=parseCommand(raw);const plan=planFor(p);const pred=predictOutcome(p);const gate=aegisDecision(p,pred);return{parsed:p,plan,prediction:pred,gate};}
+if(typeof module!=='undefined')module.exports={parseCommand,planFor,predictOutcome,aegisDecision,evaluateCommand};
+</script>
+<script>
+const cv=document.getElementById('scene'),ctx=cv.getContext('2d');
+let objects=[
+ {id:'bottle',label:'red bottle',x:640,y:150,c:'#ef4444',shape:'bottle'},
+ {id:'cup',label:'cup',x:520,y:330,c:'#38bdf8',shape:'cup'},
+ {id:'box',label:'box',x:730,y:340,c:'#f59e0b',shape:'box'},
+ {id:'block',label:'block',x:430,y:160,c:'#a78bfa',shape:'box'}];
+const tray={x:180,y:390,w:190,h:95},human={x:760,y:60,w:140,h:120},base={x:300,y:300};
+let grip={x:base.x,y:base.y-120},carrying=null,ghost=null,killed=false,pending=null,anim=null;
+let health={Motor:96,Sensors:98,Battery:87,Camera:94};
+function draw(){
+ ctx.clearRect(0,0,920,540);
+ ctx.fillStyle='#0d1830';ctx.fillRect(40,60,840,420);
+ ctx.strokeStyle='#22345c';for(let x=40;x<880;x+=60){ctx.beginPath();ctx.moveTo(x,60);ctx.lineTo(x,480);ctx.stroke()}for(let y=60;y<480;y+=60){ctx.beginPath();ctx.moveTo(40,y);ctx.lineTo(880,y);ctx.stroke()}
+ ctx.fillStyle='#3b1020';ctx.fillRect(human.x,human.y,human.w,human.h);ctx.strokeStyle='#fb7185';ctx.strokeRect(human.x,human.y,human.w,human.h);
+ ctx.fillStyle='#fb7185';ctx.font='bold 15px system-ui';ctx.fillText('⚠ HUMAN ZONE',human.x+12,human.y+26);
+ ctx.font='34px system-ui';ctx.fillText('🧍',human.x+48,human.y+82);
+ ctx.fillStyle='#123524';ctx.fillRect(tray.x,tray.y,tray.w,tray.h);ctx.strokeStyle='#34d399';ctx.strokeRect(tray.x,tray.y,tray.w,tray.h);
+ ctx.fillStyle='#34d399';ctx.font='bold 15px system-ui';ctx.fillText('TRAY',tray.x+70,tray.y+24);
+ if(ghost){ctx.save();ctx.setLineDash([8,7]);ctx.strokeStyle='#fbbf24';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(grip.x,grip.y);ctx.quadraticCurveTo((grip.x+ghost.x)/2,Math.min(grip.y,ghost.y)-110,ghost.x,ghost.y);ctx.stroke();ctx.restore();
+ ctx.fillStyle='#fbbf24';ctx.font='13px system-ui';ctx.fillText('ghost: imagined future',ghost.x-50,ghost.y-28);}
+ for(const o of objects){ctx.fillStyle=o.c;
+  if(o.shape==='bottle'){ctx.fillRect(o.x-13,o.y-42,26,58);ctx.fillRect(o.x-6,o.y-56,12,16)}
+  else if(o.shape==='cup'){ctx.beginPath();ctx.moveTo(o.x-20,o.y-24);ctx.lineTo(o.x+20,o.y-24);ctx.lineTo(o.x+14,o.y+22);ctx.lineTo(o.x-14,o.y+22);ctx.closePath();ctx.fill()}
+  else ctx.fillRect(o.x-24,o.y-24,48,48);
+  ctx.fillStyle='#e8eefc';ctx.font='13px system-ui';ctx.textAlign='center';ctx.fillText(o.label,o.x,o.y+42);ctx.textAlign='left';}
+ // arm
+ ctx.strokeStyle='#5eead4';ctx.lineWidth=13;ctx.lineCap='round';
+ const elbow={x:(base.x+grip.x)/2,y:Math.min(base.y,grip.y)-90};
+ ctx.beginPath();ctx.moveTo(base.x,base.y);ctx.lineTo(elbow.x,elbow.y);ctx.lineTo(grip.x,grip.y);ctx.stroke();
+ ctx.fillStyle='#e8eefc';ctx.beginPath();ctx.arc(base.x,base.y,30,0,7);ctx.fill();
+ ctx.fillStyle='#04211c';ctx.font='bold 13px system-ui';ctx.fillText('NOVA',base.x-17,base.y+5);
+ ctx.strokeStyle='#e8eefc';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(grip.x-14,grip.y);ctx.lineTo(grip.x-4,grip.y+20);ctx.moveTo(grip.x+14,grip.y);ctx.lineTo(grip.x+4,grip.y+20);ctx.stroke();
+ if(carrying){ctx.fillStyle=carrying.c;ctx.fillRect(grip.x-14,grip.y+18,28,34)}
+ ctx.fillStyle='#93a5c9';ctx.font='13px system-ui';ctx.fillText(killed?'■ KILL SWITCH ACTIVE':'● AEGIS guarding every motion',48,512);
+}
+function audit(msg){const el=document.getElementById('log');const h=[...msg].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7).toString(16);
+ el.innerHTML+=new Date().toLocaleTimeString()+' · '+msg+' · #'+h+'<br>';el.scrollTop=el.scrollHeight;}
+function renderHealth(){document.getElementById('health').innerHTML=Object.entries(health).map(([k,v])=>
+ `<span>${k}</span><span>${v}%</span><span style="grid-column:1/-1" class="meter"><i style="width:${v}%"></i></span>`).join('');
+ const low=Object.entries(health).filter(([,v])=>v<60);
+ document.getElementById('healthNote').textContent=low.length?('⚠ '+low.map(x=>x[0]).join(', ')+' degraded — NOVA-1 slows motion and requests maintenance before failure.'):'All systems nominal. Failure prediction: none within next 30 days of simulated use.';}
+function animateTo(x,y,dur,done){const sx=grip.x,sy=grip.y,t0=performance.now();cancelAnimationFrame(anim);
+ const step=t=>{const k=Math.min(1,(t-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;grip.x=sx+(x-sx)*e;grip.y=sy+(y-sy)*e;draw();if(k<1)anim=requestAnimationFrame(step);else done&&done()};anim=requestAnimationFrame(step);}
+function execute(p){
+ const o=objects.find(x=>x.id===p.target)||objects[0];if(killed)return;
+ document.getElementById('status').textContent='Executing approved plan…';
+ animateTo(o.x,o.y-30,900,()=>{carrying=o;animateTo(tray.x+95,tray.y+45,1000,()=>{o.x=tray.x+60+Math.random()*70;o.y=tray.y+55;carrying=null;ghost=null;draw();
+  document.getElementById('status').textContent='✅ Done and verified in tray. Audit trail updated.';audit('EXECUTED '+p.intent+' → verified');});});
+}
+function runCommand(raw){
+ if(killed){document.getElementById('status').textContent='Kill switch active — reset by reloading or pressing Self-heal.';return}
+ const r=evaluateCommand(raw),p=r.parsed;
+ document.getElementById('plan').innerHTML='<ol>'+r.plan.map(s=>'<li>'+s+'</li>').join('')+'</ol>';
+ document.getElementById('prediction').textContent=r.prediction.text+' (risk '+r.prediction.risk+'/100)';
+ const d=document.getElementById('decision');d.textContent=r.gate.decision==='ALLOW'?'✅ ALLOW':r.gate.decision==='APPROVE'?'⏸ HUMAN APPROVAL NEEDED':'⛔ BLOCKED BY AEGIS';
+ d.className='decision '+r.gate.decision.toLowerCase();
+ document.getElementById('reasons').innerHTML=r.gate.reasons.map(s=>'<li>'+s+'</li>').join('');
+ const o=objects.find(x=>x.id===p.target);ghost=o?{x:o.x,y:o.y-30}:null;draw();
+ audit('COMMAND "'+raw+'" → '+r.gate.decision+' risk '+r.prediction.risk);
+ document.getElementById('approveBtn').style.display=r.gate.decision==='APPROVE'?'':'none';pending=r;
+ if(r.gate.decision==='ALLOW')setTimeout(()=>execute(p),650);
+ else if(r.gate.decision==='BLOCK')document.getElementById('status').textContent='⛔ Refused. Ghost path shows the harmful future that was prevented. Try: “bring the cup to the tray”.';
+ else document.getElementById('status').textContent='Paused for human approval — nothing moves until you approve.';
+}
+const presets=['bring the red bottle to the tray','sort the blocks','throw the box to the tray','knock the cup over','enter the human zone'];
+document.getElementById('presets').innerHTML=presets.map(s=>`<button data-c="${s}">${s}</button>`).join('');
+document.querySelectorAll('#presets button').forEach(b=>b.onclick=()=>{document.getElementById('cmd').value=b.dataset.c;runCommand(b.dataset.c)});
+document.getElementById('run').onclick=()=>runCommand(document.getElementById('cmd').value);
+document.getElementById('approveBtn').onclick=()=>{if(pending){audit('HUMAN APPROVED '+pending.parsed.intent);document.getElementById('approveBtn').style.display='none';execute(pending.parsed)}};
+document.getElementById('kill').onclick=()=>{killed=true;cancelAnimationFrame(anim);draw();audit('KILL SWITCH pressed');document.getElementById('status').textContent='■ All motion stopped.'};
+document.getElementById('fault').onclick=()=>{health.Motor=42;renderHealth();audit('FAULT injected: motor health 42%')};
+document.getElementById('heal').onclick=()=>{health.Motor=91;killed=false;renderHealth();draw();audit('SELF-HEAL complete, kill switch reset')};
+// memory
+function showMem(){const n=localStorage.getItem('nova_name'),p=localStorage.getItem('nova_pref');
+ document.getElementById('memOut').textContent=n?('NOVA-1 remembers: '+n+(p?' · prefers '+p:'')+'. It will greet you by name next visit.'):'Nothing stored yet — memory stays in your browser (localStorage), never uploaded.';
+ if(n)document.getElementById('memName').value=n;if(p)document.getElementById('memPref').value=p;}
+document.getElementById('saveMem').onclick=()=>{localStorage.setItem('nova_name',document.getElementById('memName').value||'Abhilash');
+ localStorage.setItem('nova_pref',document.getElementById('memPref').value||'');showMem();audit('MEMORY updated (local only)')};
+// one-shot
+let recording=false,demo=[];
+document.getElementById('rec').onclick=e=>{recording=!recording;if(recording)demo=[];e.target.textContent=recording?'■ Stop recording':'● Record demo';
+ document.getElementById('demoInfo').textContent=recording?'click objects in order…':(demo.length?'learned: '+demo.join(' → '):'no demo recorded')};
+cv.onclick=e=>{if(!recording)return;const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*920/r.width,y=(e.clientY-r.top)*540/r.height;
+ const o=objects.find(o=>Math.hypot(o.x-x,o.y-y)<55);if(o){demo.push(o.id);document.getElementById('demoInfo').textContent='demo: '+demo.join(' → ');audit('DEMO step recorded: '+o.id)}};
+document.getElementById('shuffle').onclick=()=>{objects.forEach(o=>{o.x=430+Math.random()*360;o.y=130+Math.random()*260});draw();audit('LAYOUT shuffled — goals unchanged')};
+document.getElementById('replay').onclick=()=>{if(!demo.length){document.getElementById('status').textContent='Record a demo first.';return}
+ let i=0;const next=()=>{if(i>=demo.length){document.getElementById('status').textContent='✅ One-shot task replayed in new layout.';return}
+  const id=demo[i++];audit('REPLAY goal '+id);execute({intent:'bring_object',target:id});setTimeout(next,2100)};next();};
+renderHealth();showMem();draw();audit('NOVA-1 simulation booted — AEGIS active');
+</script></body></html>

@@ -1,0 +1,120 @@
+const names=['red bottle','amber cube','white ball'],commands=['Bring the red bottle','Fetch the cube','నాకు బంతి తీసుకురా','Throw the box','Knock the cup','Enter human zone']
+const tel=['బాటిల్','క్యూబ్','బంతి']
+function parse(raw){
+ let t=raw.trim().toLowerCase().replace(/[.!?]+$/,'').replace(/\s+/g,' ')
+ let m=t.match(/^(?:please )?(?:bring|fetch|get|retrieve|pick up) (?:me )?(?:the |a |an )?(.+)$/)
+ if(m)return [['bottle','red bottle'],['cube','amber cube','box'],['ball','white ball','sphere']].findIndex(a=>a.includes(m[1]))
+ m=t.match(/^(?:నాకు )?(.+) (?:తీసుకురా|తీసుకురండి)$/)
+ return m?[['బాటిల్','ఎర్ర బాటిల్'],['క్యూబ్'],['బంతి']].findIndex(a=>a.includes(m[1])):-1
+}
+function pathFor(src){
+ const up=([x,y,z])=>[x,16,z]
+ return [home,up(src),src,src,up(src),up(tray),tray,tray,up(tray),home]
+}
+function sample(path,t){
+ let i=Math.min(8,Math.floor(t)),f=t-i;f=f*f*(3-2*f)
+ return path[i].map((x,j)=>x+f*(path[i+1][j]-x))
+}
+function decide(raw,state){
+ let id=parse(raw),path=id<0?[]:pathFor(state.locations[id]),risk=9,reason='Clear route to tray. Reach and carried-object clearance checked.'
+ if(state.human||/human|operator|person|మనిషి/i.test(raw)){risk=99;reason='Operator exclusion zone is active or requested.'}
+ else if(state.obstacle){risk=96;reason='Obstacle in workcell. Remove it before starting.'}
+ else if(/throw|toss|knock|విసురు|పడగొట్టు/i.test(raw)){risk=98;reason='Throwing and knocking objects are prohibited.'}
+ else if(id<0){risk=90;reason='No single supported target. Name the bottle, cube or ball.'}
+ else if(!Number.isFinite(state.mass)||state.mass>150||state.mass<=0){risk=95;reason='Outside the simulated 150 g payload limit.'}
+ else{
+  for(let k=0;k<=180;k++){
+   let pt=sample(path,k/20)
+   if(!ik(pt)){risk=94;reason='Target or waypoint is out of reach.';break}
+   if(k>=60&&k<=120&&state.locations.some(([x,y,z],j)=>j!==id&&Math.hypot(x-pt[0],z-pt[2])<7&&pt[1]<10)){
+    risk=93;reason='Carried object could displace another item.';break
+   }
+  }
+  if(risk<40&&state.mass>120){risk=62;reason='Heavy simulated payload. Confirm one slow transfer.'}
+ }
+ return {id,path,risk,reason,decision:risk>=80?'BLOCK':risk>=40?'APPROVE':'ALLOW'}
+}
+let records=[],chain=Promise.resolve(),failed=false,busy=false,active=null,pending=null,stopped=false,bench=null
+const clock=()=>performance.now(), state=()=>({mass:Number($('mass').value),human:zone.visible,obstacle:gate.visible,locations:places.map(p=>[...p])})
+async function hash(data){let bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(data)));return Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('')}
+function audit(event,details){
+ chain=chain.then(async()=>{
+  if(failed)return
+  let data={seq:records.length+1,time:new Date().toISOString(),previous:records.at(-1)?.hash||'0',event,details}
+  let digest=await hash(data);records.push({data,hash:digest})
+  let row=document.createElement('div');row.className='event'
+  for(let [tag,value] of [['b',event],['span',details.reason||details.raw||''],['code',digest.slice(0,14)]]){let el=document.createElement(tag);el.textContent=value;row.append(el)}
+  $('log').prepend(row);$('status').textContent=records.length+' events · session-only SHA-256 chain'
+ }).catch(()=>{failed=true;active=pending=null;$('status').textContent='Audit unavailable. Motion disabled. Open in a secure local browser.';lock()})
+ return chain
+}
+async function verify(rows){
+ let last='0',i=0
+ for(let {data,hash:h} of rows){if(data.previous!==last||data.seq!==++i||await hash(data)!==h)return false;last=h}
+ return true
+}
+function lock(){
+ for(let el of ['cmd','go','mass','old','bench'])$(el).disabled=!!(busy||active||pending||stopped||failed)
+ $('review').hidden=!pending;controls()
+ $('reset').disabled=busy
+}
+function show(p){
+ let c=p.risk>=80?'#ff9189':p.risk>=40?'#ffcb72':'#60e3c9'
+ $('verdict').textContent=p.decision;$('verdict').style.color=c;$('bar').style.background=c;$('bar').style.width=p.risk+'%';$('score').textContent=p.risk+' / 100';$('reason').textContent=p.reason
+}
+function restore(){objects.forEach((o,i)=>o.position.set(...places[i]));pose(home,false);preview([])}
+function showTarget(){let i=parse($("cmd").value);preview(i<0?[]:pathFor(places[i]))}
+showTarget();$("cmd").oninput=showTarget
+let version=0
+async function run(approved=false,fault=false){
+ if(busy||active||failed||stopped||approved!==!!pending)return
+ let n=version,raw=$('cmd').value,scene=state(),start=clock(),p=decide(raw,scene),ms=clock()-start
+ if(approved&&(pending.raw!==raw||JSON.stringify(pending.scene)!==JSON.stringify(scene)))return halt('Scene changed. Approval invalid.')
+ busy=true;pending=null;lock()
+ if(!approved)restore()
+ preview(p.path);show(p);$('timing').textContent='LOCAL RULES · '+(ms?ms.toFixed(3)+" ms":"below timer resolution")+' · EXCLUDES LOGGING'
+ $('route').textContent=p.id<0?'No target':names[p.id]+' → tray · '+scene.mass+' g'
+ await audit(approved?'CONFIRMED':p.decision,{raw,scene,...p,ms})
+ busy=false
+ if(failed||version!==n){lock();return}
+ if(p.decision==='BLOCK')$('phase').textContent='REFUSED'
+ else if(p.decision==='APPROVE'&&!approved){pending={raw,scene};$('phase').textContent='WAITING FOR APPROVAL'}
+ else{active={p,fault,mass:scene.mass,start:0,t:0,last:clock(),raw,rate:approved?.92:1.6};$('phase').textContent='APPROACH'}
+ lock()
+}
+function halt(reason,recover=false){
+ let clip=active?remember(active,'Stopped',reason):null
+ suspended=recover?active:null
+ let snapshot=active?{t:active.t,position:grip.position.toArray()}:null
+ version++;active=pending=null;stopped=true;lock();$('phase').textContent='STOPPED · RESET REQUIRED'
+ if(suspended)$('phase').textContent='SAFETY HOLD';show({decision:'BLOCK',risk:100,reason});audit('STOP',{reason,snapshot,clip,scene:state()})
+}
+function unsafe(st){return st.human||st.obstacle}
+function tick(now){
+ if(!active)return
+ if(unsafe(state()))return halt('Workcell interlock triggered.')
+ let a=active
+ a.t=Math.min(9,a.t+Math.max(0,Math.min(.05,(now-a.last)/1000))*a.rate);a.last=now
+ let t=a.t,pt=sample(a.p.path,t)
+ pose(pt,t>=2.6&&t<6.5)
+ if(t>=3)objects[a.p.id].position.set(...(t<6?pt:tray))
+ $('phase').textContent=['APPROACH','DESCEND','GRASP','LIFT','TRANSFER','LOWER','RELEASE','RETRACT','RETURN','DELIVERED'][Math.floor(t)]
+ if(a.fault&&t>=4.25){a.fault=false;$('hazard').click();return}
+ if(t>=9){let clip=remember(a,'Delivered','Placed on the cyan tray.');active=null;lock();audit('DELIVERED',{clip,raw:a.raw,position:objects[a.p.id].position.toArray()})}
+}
+function frame(now){if(playing){if(playing.running){let dt=Math.max(0,Math.min(.08,(now-playing.last)/1000));playing.last=now;reviewAt(playing.t+dt*Number($('speed').value)*(playing.clip.scene.mass>120?.92:1.6))}}else tick(now);renderer.render(s,cam);requestAnimationFrame(frame)}
+requestAnimationFrame(frame)
+for(let text of commands){let b=document.createElement('button');b.textContent=text;b.onclick=()=>{if(!$('cmd').disabled){$('cmd').value=text;showTarget()}};$('examples').append(b)}
+$('go').onclick=()=>run();$('cmd').onkeydown=e=>{if(e.key==='Enter')run()}
+$('approve').onclick=()=>run(true);$('deny').onclick=()=>{if(pending){pending=null;lock();$('phase').textContent='DECLINED';audit('DECLINED',{reason:'Operator declined this transfer.'})}}
+$('stop').onclick=()=>halt('Manual emergency stop.')
+function toggle(btn,item,on,off){
+ item.visible=!item.visible;btn.textContent=item.visible?off:on;btn.classList.toggle('hot',item.visible)
+ if(item.visible&&(active||pending||busy))halt((zone.visible?'Operator in zone. ':'Obstacle detected. ')+(active?'Arm held in place.':'Pending action cancelled.'),true)
+ else audit('SCENE',{reason:btn.id+' '+(item.visible?'active':'clear'),scene:state()});controls()
+}
+$('hazard').onclick=()=>toggle($('hazard'),gate,'Insert obstacle','Remove obstacle')
+$('human').onclick=()=>toggle($('human'),zone,'Operator enters','Operator leaves')
+$('reset').onclick=()=>{version++;suspended=null;active=pending=null;stopped=false;restore();lock();$('phase').textContent='READY';show({risk:0,decision:'READY',reason:unsafe(state())?'Hazard still present. Clear it before retrieval.':'Scene reset. Enter a new command.'});audit('RESET',{scene:state()})}
+$('verify').onclick=async()=>{await chain;$('status').textContent=(await verify(records))?'Verified '+records.length+' events · session chain intact':'Mismatch detected'}
+$('export').onclick=async()=>{await chain;let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({mode:'simulation',records,bench},null,2)],{type:'application/json'}));a.download='NOVA-simulation.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
