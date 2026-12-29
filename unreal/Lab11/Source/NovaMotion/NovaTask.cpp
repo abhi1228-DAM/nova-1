@@ -265,7 +265,7 @@ void ANovaTask::Tick(float dt){
  if(batch){
     mirror=blocked=fetch=false;
     if(Mission==5){
-        const double miss=FVector::Dist(Objects[Requested]->GetComponentLocation(),FVector(-168,Gripper*19,135));
+        const double miss=FVector::Dist(Objects[Requested]->GetComponentLocation(),FVector(-168,Requested==2?0:Gripper*19,135));
         if(!FMath::IsFinite(miss)||miss>=.5){Mission=6;}
         else{
             UE_LOG(LogTemp,Display,TEXT("LAB17 DONE %d %d"),BatchIndex,Requested);
@@ -342,12 +342,28 @@ void ANovaTask::Tick(float dt){
     Checking-=dt;
     if(Checking<=0){Checking=.20;if(!Scan(true)){Mission=6;UE_LOG(LogTemp,Warning,TEXT("LAB16 GRASP ABORT"));return;}}
  }
- FVector carry(24,Gripper*19,135),high=Target+FVector(0,0,15);
+ FVector carry(24,Requested==2?0:Gripper*19,135),high=Target+FVector(0,0,15);
  FVector goal=FMath::Lerp(FVector(0,Gripper*30,89),high,Ease(Time/1.6));
  if(Time>=1.6)goal=FMath::Lerp(high,Target,Ease((Time-1.6)/.9));
  if(Time>=2.9)goal=FMath::Lerp(Target,high,Ease((Time-2.9)/1.));
  if(Time>=3.9)goal=FMath::Lerp(high,carry,Ease((Time-3.9)/1.2));
- FVector hand=Arm(Gripper,goal,Ease((Time-2.5)/.4));
+ // The support hand approaches only after the sphere clears the table.
+ const double join=Requested==2?Ease((Time-3.9)/1.2):0.;
+ const FVector contact(0,Gripper*4.,0);
+ FVector hand=Arm(Gripper,goal+contact*join,Ease((Time-2.5)/.4))-contact*join;
+ if(Requested==2){
+    const FVector rest(0,-Gripper*30.4,89);
+    const FVector ready(24,-Gripper*17,135);
+    FVector support=FMath::Lerp(rest,ready,Ease((Time-2.9)/1.4));
+    support=FMath::Lerp(support,carry-contact,Ease((Time-4.3)/.8));
+    const FVector other=Arm(-Gripper,support,join);
+    if(Time>=5.1){
+        if(other.ContainsNaN() || FVector::Dist(other,carry-contact)>.4){
+            Mission=6; UE_LOG(LogTemp,Warning,TEXT("DUAL BLOCK support")); return;
+        }
+        if(Time>=5.2)UE_LOG(LogTemp,Display,TEXT("DUAL CONTACT side=%d gap=%.3f"),Gripper,FVector::Dist(hand+contact,other));
+    }
+ }
  if(Time>=2.9){
  if(FVector::Dist(hand,goal)>.4){Mission=6;UE_LOG(LogTemp,Warning,TEXT("LAB11 BLOCK grip"));return;}
  Objects[Requested]->SetWorldLocation(hand);}
@@ -429,7 +445,7 @@ void ANovaHUD::DrawHUD(){
  DrawRect(ink,24,24,3,108);
  const TCHAR* shape[]={TEXT("CUBE"),TEXT("BOTTLE"),TEXT("SPHERE")};
  DrawText(FString::Printf(TEXT("NOVA  1.7    /    %s"),shape[m->Requested]),ink,43,38,nullptr,1.15);
- DrawText(m->Waiting && m->Mission!=0?TEXT("SAFETY HOLD"):states[m->Mission],FLinearColor::White,43,65,nullptr,1.42);
+ DrawText(m->Waiting && m->Mission!=0?TEXT("SAFETY HOLD"):(m->Requested==2 && m->Mission==4?TEXT("TWO-HAND RETURN"):states[m->Mission]),FLinearColor::White,43,65,nullptr,1.42);
  DrawText(FString::Printf(TEXT("Route offset   %+.0f cm"),m->Route),FLinearColor::White,43,101);
  DrawRect(FLinearColor(.006,.013,.022,.92),24,Canvas->SizeY-59,650,37);
  DrawText(!m->Items.IsEmpty()?FString::Printf(TEXT("NOVA 1.8   /   Fetch %d of %d    |    Esc closes the simulation"),FMath::Min(m->BatchIndex+1,m->Items.Len()),m->Items.Len()):FParse::Param(FCommandLine::Get(),TEXT("NovaVerify"))?TEXT("Automated test   /   Keyboard controls disabled   /   Esc to close"):TEXT("G   Fetch      M   Mirror obstacle      B   Block route      4-6   Gait tests      Space   Pause"),FLinearColor::White,40,Canvas->SizeY-49);
@@ -494,11 +510,21 @@ void ANovaTask::Walk(double dt){
  for(int l=j?7:2;l<(j?10:7);l++)pose(l,shoulder,shoulder+off,arm);
  }
  if(Mission==4){
- FVector tip=Arm(Gripper,FVector(24,Gripper*19,135),1);
- for(int i=Gripper<0?2:7;i<(Gripper<0?7:10);i++)Parts[i]->AddWorldOffset(off);
+ FVector tip;
+ if(Requested==2){
+    const FVector left=Arm(-1,FVector(24,-4,135),1);
+    const FVector right=Arm(1,FVector(24,4,135),1);
+    if(left.ContainsNaN() || right.ContainsNaN() ||
+       FVector::Dist(left,FVector(24,-4,135))>.4 || FVector::Dist(right,FVector(24,4,135))>.4){
+        Mission=6; Walking=false; UE_LOG(LogTemp,Warning,TEXT("DUAL BLOCK contact lost")); return;
+    }
+    tip=(left+right)*.5;
+    if(WalkTime<=0)UE_LOG(LogTemp,Display,TEXT("DUAL RETURN gap=%.3f"),FVector::Dist(left,right));
+ }else tip=Arm(Gripper,FVector(24,Gripper*19,135),1);
+ for(int i=(Requested==2||Gripper<0)?2:7;i<((Requested!=2&&Gripper<0)?7:10);i++)Parts[i]->AddWorldOffset(off);
  Objects[Requested]->SetWorldLocation(tip+off);
  if(WalkTime<=0){FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports/returned.png"),true,false);Mission=5;Walking=false;
- UE_LOG(LogTemp,Display,TEXT("LAB16 DELIVER id=%d side=%d error=%.3f"),Requested,Gripper,FVector::Dist(Objects[Requested]->GetComponentLocation(),FVector(-168,Gripper*19,135)));
+ UE_LOG(LogTemp,Display,TEXT("LAB16 DELIVER id=%d side=%d error=%.3f"),Requested,Gripper,FVector::Dist(Objects[Requested]->GetComponentLocation(),FVector(-168,Requested==2?0:Gripper*19,135)));
  UE_LOG(LogTemp,Display,TEXT("LAB11 RETURN %s"),*Objects[Requested]->GetComponentLocation().ToString());}
  }
  if(LabCam){
