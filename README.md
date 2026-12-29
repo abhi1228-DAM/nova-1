@@ -1,5 +1,7 @@
 # NOVA-1 · Humanoid robotics simulation
 
+**[V1.3 · Free-standing balance](rl/biped/)** — An eight-joint MuJoCo biped uses foot contact and a floating base. Three PPO policies and a conventional controller were evaluated on paired push trials. All held 98/100 standard trials. Strong-push recovery ranged from 40 to 44/100 for PPO plus feedback, versus 42/100 for feedback alone.
+
 **[V1.2 · Reinforcement learning](rl/standing/)** — A separate MuJoCo ankle-balance experiment compares PPO with conventional feedback. Both held 100/100 standard trials and 71/100 stronger disturbances. The Unreal demo still uses scripted gait control.
 
 **Lab 11 · Unreal Engine 5.9** — A simulated humanoid scans a workcell, chooses a path around a barrier, picks up a bottle and walks backwards to its starting position.

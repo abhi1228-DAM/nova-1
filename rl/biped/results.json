@@ -1,0 +1,46 @@
+{
+  "standard": {
+    "PD": {
+      "held": 98,
+      "recovered": 98,
+      "mean_seconds": 3.9682
+    },
+    "11": {
+      "held": 98,
+      "recovered": 98,
+      "mean_seconds": 3.9692
+    },
+    "22": {
+      "held": 98,
+      "recovered": 98,
+      "mean_seconds": 3.972
+    },
+    "33": {
+      "held": 98,
+      "recovered": 98,
+      "mean_seconds": 3.9734
+    }
+  },
+  "stress": {
+    "PD": {
+      "held": 42,
+      "recovered": 42,
+      "mean_seconds": 2.776
+    },
+    "11": {
+      "held": 43,
+      "recovered": 40,
+      "mean_seconds": 2.798
+    },
+    "22": {
+      "held": 43,
+      "recovered": 42,
+      "mean_seconds": 2.8116
+    },
+    "33": {
+      "held": 44,
+      "recovered": 44,
+      "mean_seconds": 2.808
+    }
+  }
+}
