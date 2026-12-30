@@ -22,8 +22,8 @@ def roll(e):
     return acts[np.argmin(vertical+.1*effort)]
 
 
-def select(e):
-    rng=np.random.default_rng(2700)
+def select(e,seed=2700):
+    rng=np.random.default_rng(seed)
     lo,hi=e.m.jnt_range[e.m.actuator_trnid[[0,1,2,12,13],0]].T
     best=-np.inf
     mean=BASE.copy()

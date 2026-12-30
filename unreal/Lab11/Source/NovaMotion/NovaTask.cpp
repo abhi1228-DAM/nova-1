@@ -203,7 +203,8 @@ void ANovaTask::BeginPlay(){
  if(FParse::Param(FCommandLine::Get(),TEXT("NovaReplay26"))){
     TArray<uint8> bytes;
     const bool recovery=FParse::Param(FCommandLine::Get(),TEXT("Recovery27"));
-    const FString tracePath=FPaths::ProjectDir()/(recovery?TEXT("Reports/show27.bin"):TEXT("Reports/show26.bin"));
+    const bool resume=FParse::Param(FCommandLine::Get(),TEXT("Resume28"));
+    const FString tracePath=FPaths::ProjectDir()/(resume?TEXT("Reports/show28.bin"):recovery?TEXT("Reports/show27.bin"):TEXT("Reports/show26.bin"));
     if(LabCam && FFileHelper::LoadFileToArray(bytes,*tracePath) && bytes.Num()>0 && bytes.Num()%832==0){
         Trace26.SetNumUninitialized(bytes.Num()/8);
         FMemory::Memcpy(Trace26.GetData(),bytes.GetData(),bytes.Num());
@@ -556,6 +557,7 @@ void ANovaHUD::DrawHUD(){
  if(!m->Trace26.IsEmpty()){
     const double* d=m->Trace26.GetData()+104*m->Frame26;
     const bool recovery=d[4]>=4;
+    const bool resume=d[4]>=9;
     const bool fail=d[5]<0 || d[4]<2 || d[5]==2;
     const FLinearColor accent=fail?FLinearColor(1,.36,.1):FLinearColor(.1,.95,.78);
     const TCHAR* label=d[5]<0?TEXT("BALANCE / ROUTE FAILED"):d[4]<2?TEXT("GRIP LOST"):d[1]>200?(d[5]>0?TEXT("ARRIVED"):TEXT("CARRY")):d[2]>0?TEXT("PUSH"):d[1]>50?TEXT("RECOVER"):TEXT("GRIP");
@@ -564,13 +566,17 @@ void ANovaHUD::DrawHUD(){
             d[4]<7?(d[3]>60?TEXT("FLOOR RECOVERY"):TEXT("STAND AND SETTLE")):
             d[2]>0?TEXT("EXTERNAL PUSH"):d[1]<50?TEXT("READY"):TEXT("CORRECT AND SETTLE");
     }
+    if(resume){
+        static const TCHAR* stages[]={TEXT("REACH 1"),TEXT("REACH 2"),TEXT("PUSH"),TEXT("TASK PAUSED"),TEXT("GET UP"),TEXT("RESUME REACH 2"),TEXT("REACH 3")};
+        label=d[5]==1?TEXT("TASK COMPLETE"):stages[FMath::Clamp(int(d[4])-9,0,6)];
+    }
     DrawRect(FLinearColor(.01,.02,.04,.93),20,20,340,123);
     DrawRect(accent,20,20,4,123);
-    DrawText(FString::Printf(TEXT("NOVA %s    /    REPLAY    /    %s"),recovery?TEXT("2.7"):TEXT("2.6"),m->Freeze26?TEXT("PAUSED"):m->Slow26?TEXT("0.25x"):TEXT("0.5x")),accent,36,30);
+    DrawText(FString::Printf(TEXT("NOVA %s    /    REPLAY    /    %s"),resume?TEXT("2.8"):recovery?TEXT("2.7"):TEXT("2.6"),m->Freeze26?TEXT("PAUSED"):m->Slow26?TEXT("0.25x"):TEXT("0.5x")),accent,36,30);
     DrawText(label,FLinearColor::White,36,50,nullptr,1.25);
     DrawText(FString::Printf(TEXT("Trial %.0f    Frame %.0f    Tilt %.1f deg"),d[0],d[1],d[3]),FLinearColor::White,36,78);
     if(recovery){
-        const TCHAR* task=d[4]==4?TEXT("Side B"):d[4]==5?TEXT("Face down"):d[4]==6?TEXT("Side A"):d[4]==7?TEXT("Unloaded"):TEXT("Torso load");
+        const TCHAR* task=resume?TEXT("Arm task"):d[4]==4?TEXT("Side B"):d[4]==5?TEXT("Face down"):d[4]==6?TEXT("Side A"):d[4]==7?TEXT("Unloaded"):TEXT("Torso load");
         DrawText(FString::Printf(TEXT("%s   /   %.1f N   /   Hip %.1f cm"),task,d[2],100*d[8]),accent,36,96);
     }else DrawText(FString::Printf(TEXT("%.1f N    Jaw contacts %.0f / 2"),d[2],d[4]),accent,36,96);
     DrawText(TEXT("Space pause    Arrows step    S slow    R restart"),FLinearColor::White,36,116);
@@ -1065,7 +1071,7 @@ void ANovaTask::Replay26(float dt){
  if(!Freeze26){
     Acc26+=dt;
     const double* now=Trace26.GetData()+104*Frame26;
-    const double interval=(now[1]==1 || Frame26+1==total || now[105]==1)?1.2:(Slow26?.08:.04);
+    const double interval=(now[1]==1 || (now[4]>=9 && (now[1]==65 || now[1]==145 || now[1]==520)) || Frame26+1==total || now[105]==1)?1.2:(Slow26?.08:.04);
     if(Acc26>=interval){
         Acc26=FMath::Min(.035,Acc26-interval);
         Frame26++;
@@ -1073,8 +1079,8 @@ void ANovaTask::Replay26(float dt){
             Frame26=0;
             UE_LOG(LogTemp,Display,TEXT("NOVA26 loop %d frames=%d"),++Laps26,total);
         }
-        if(Laps26==0 && (Frame26%300==0 || Frame26==30 || Frame26==165 || Frame26==1200) && FParse::Param(FCommandLine::Get(),TEXT("NovaShots"))){
-            FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports")/FString::Printf(TEXT("editor%d-%d.png"),Trace26[4]>=4?27:26,Frame26),true,false);
+        if(Laps26==0 && (Frame26%300==0 || Frame26==30 || Frame26==165 || Frame26==1200 || (Trace26[4]>=9 && (Frame26==105 || Frame26==525))) && FParse::Param(FCommandLine::Get(),TEXT("NovaShots"))){
+            FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports")/FString::Printf(TEXT("editor%d-%d.png"),Trace26[4]>=9?28:Trace26[4]>=4?27:26,Frame26),true,false);
         }
     }
  }

@@ -50,9 +50,11 @@ def objective(s):
     return error[:,-25:].mean(1)+2*bad.any(1)+bad.mean(1)
 
 
-def plan(e,correct=False,actor=None,late=False):
-    rng=np.random.default_rng(27)
+def plan(e,correct=False,actor=None,late=False,variant=0):
+    rng=np.random.default_rng(27+variant)
     actions=candidates(-2*e.d.qpos[:2] if correct else e.d.qvel[:2])
+    if variant:
+        actions[1:]*=[1.,.82,1.17,.68][variant]
     if correct:
         actions[1:,:,0:8]*=.72
     if late:
@@ -60,7 +62,8 @@ def plan(e,correct=False,actor=None,late=False):
     lo,hi=e.m.jnt_range[e.m.actuator_trnid[:,0]].T
     scale=np.array([.18,.23,.18,.14]*2+[.18,.18,.4,.4])
     for k in range(4):
-        refs=np.repeat(actions,[15,25,35] if late else [30,45,55],axis=1)
+        timings=([30,45,55],[20,40,45],[20,25,50],[35,25,60])
+        refs=np.repeat(actions,[15,25,35] if late else timings[variant],axis=1)
         targets=np.pad(refs,((0,0),(0,230),(0,0)))
         s=simulate(e,targets)
         scores=objective(s)
