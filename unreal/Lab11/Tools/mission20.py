@@ -38,13 +38,30 @@ def validate(record):
                 require('CELL END phase=9 scans=1' in text and not trace,'Blind pickup permitted')
                 return 'stopped at perception'
             require(case=='normal','Unknown scenario')
-            verify(layout,trace,text)
+            actions=verify(layout,trace,text)
+            if 'instruction' in record:
+                from intent21 import order_for
+                g=record['gait']
+                require(g['arrived'] and g['switches']>=8 and 1.91<=g['x']<=1.97 and abs(g['y'])<=.12,'Bad gait')
+                receipt=f"V21 GAIT frames={g['steps']} x={g['x']:.4f} y={g['y']:.4f}"
+                require(text.index('V20 RESUME')<text.index(receipt)<text.index('V20 AT TABLE'),'Unverified gait')
+                require([a['item'] for a in actions]==order_for(record['instruction']),'Wrong task order')
+                require(record['grounded']==[('red','blue')[actions[0]['item']]],'Wrong visual instruction')
+                require(record['confirmations']==[['square','circle']]*3,'Missing visual agreement')
             return 'two placements verified'
     require(not trace and 'CELL END' not in text and 'LAB11 ARRIVED' not in text,'Unexpected movement')
     return 'stopped at '+('balance' if case=='push' else 'route')
 
 
-def run(layout,case):
+def run(layout,case,instruction=None):
+    gait=None
+    confirmations=[]
+    grounded=[]
+    if instruction is not None:
+        from intent21 import order_for,confirm,DirectedCell,ground
+        from walk21 import Walker,walk
+        priority=order_for(instruction)
+        net=Walker()
     key=secrets.token_hex(12)
     base=REPORT/key
     log=REPORT/'play.log'
@@ -52,6 +69,8 @@ def run(layout,case):
     cmd=['bash','Preview.command','-Unified','-BalanceSession='+key,'-CellSession='+key,'-Layout='+layout]
     if case=='jam':
         cmd.append('-JamGate')
+    if instruction is not None:
+        cmd.append('-Learned21')
     actor=policy(33)
     env=Biped(case=='push')
     proc=subprocess.Popen(cmd,cwd=ROOT)
@@ -71,12 +90,24 @@ def run(layout,case):
             image.unlink()
             if case=='blind':
                 rgb.fill(0)
+            elif instruction is not None:
+                try:
+                    if not confirmations:
+                        grounded.append(ground(rgb,instruction))
+                    confirmations.append(confirm(rgb))
+                except Exception as exc:
+                    raise ValueError('Local visual check failed') from exc
             return rgb
     try:
         balance=episode(env,16000,actor,lambda p:transmit(p,'.pose'))
         trace=[]
         if balance['status']==1 and case!='jam':
-            cell=Cell(lambda p:transmit(p,'.step'),list(map(int,layout)))
+            if instruction is not None:
+                gait=walk(env,net,lambda p:transmit(p,'.stride'))
+                require(gait['arrived'],'Approach failed')
+                cell=DirectedCell(lambda p:transmit(p,'.step'),list(map(int,layout)),priority)
+            else:
+                cell=Cell(lambda p:transmit(p,'.step'),list(map(int,layout)))
             try:
                 trace=cell.run()
             except ValueError as exc:
@@ -87,20 +118,24 @@ def run(layout,case):
         require(code==0,'Unreal exited with error')
         lines=log.read_text(errors='replace').splitlines()
         events='\n'.join(line.split('LogTemp: ')[-1] for line in lines
-                         if re.search(r'LogTemp: (?:Display|Warning|Error): (V20 |BALANCE |CELL |LAB11 ARRIVED)',line))
+                         if re.search(r'LogTemp: (?:Display|Warning|Error): (V21 |V20 |BALANCE |CELL |LAB11 ARRIVED)',line))
         record=dict(layout=layout,case=case,balance=balance,trace=trace,events=events,seconds=round(time.monotonic()-start,2))
+        if instruction is not None:
+            record.update(instruction=instruction,gait=gait,confirmations=confirmations,grounded=grounded)
         record['result']=validate(record)
-        output=REPORT/'v20'
+        output=REPORT/('v21' if instruction is not None else 'v20')
         output.mkdir(exist_ok=True)
-        (output/f'{case}-{layout}.json').write_text(json.dumps(record,indent=2)+'\n')
+        suffix='-'+('red','blue')[priority[0]] if instruction is not None else ''
+        (output/f'{case}-{layout}{suffix}.json').write_text(json.dumps(record,indent=2)+'\n')
         print(case,layout,record['result'],record['seconds'],'s',flush=True)
     finally:
-        for ext in ['.pose','.step','.rgb','.tmp']:
+        for ext in ['.pose','.stride','.step','.rgb','.tmp']:
             base.with_suffix(ext).unlink(missing_ok=True)
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
+    parser.add_argument('--instruction')
     parser.add_argument('--layout',default='021')
     parser.add_argument('--case',choices=['normal','push','jam','blind'],default='normal')
     args=parser.parse_args()
@@ -109,4 +144,4 @@ if __name__=='__main__':
     REPORT.mkdir(exist_ok=True)
     with (REPORT/'queue.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        run(args.layout,args.case)
+        run(args.layout,args.case,args.instruction)

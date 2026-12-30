@@ -1,5 +1,13 @@
 # NOVA-1 · Humanoid robotics simulation
 
+**[V2.1 · Learned walking and English-directed sorting](unreal/Lab11/V2.1.md)**
+
+![Live biped approach in Unreal](unreal/Lab11/Evidence/V21/stride21.png)
+
+The same table supports two pickup orders. Compare [cylinder first](unreal/Lab11/Evidence/V21/blue.png) and [cube first](unreal/Lab11/Evidence/V21/red.png). NOVA-1 uses its own learned walking controller and local Qwen3-VL checks. No Figure software is included.
+
+    bash unreal/Lab11/Run21.command "Move the blue cylinder then the red cube"
+
 **[V2.0 · Unified Unreal mission](unreal/Lab11/V2.0.md)**
 
 Recover from a push, wait for a moving barrier, walk to the workbench and sort two objects in one Unreal session. The HUD shows the current stage and camera scan count.

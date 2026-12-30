@@ -199,6 +199,7 @@ void ANovaTask::BeginPlay(){
  ResetTask();
  Unified=FParse::Param(FCommandLine::Get(),TEXT("Unified"));
  if(Unified){
+    Learned21=FParse::Param(FCommandLine::Get(),TEXT("Learned21"));
     GateFault=FParse::Param(FCommandLine::Get(),TEXT("JamGate"));
     FString layout;
     FParse::Value(FCommandLine::Get(),TEXT("Layout="),layout);
@@ -532,11 +533,12 @@ void ANovaHUD::DrawHUD(){
     const FLinearColor accent=warning?FLinearColor(1,.4,.1):FLinearColor(.12,.93,.78);
     DrawRect(FLinearColor(.006,.015,.026,.95),24,24,357,126);
     DrawRect(accent,24,24,4,126);
-    DrawText(TEXT("NOVA-1    /    V2.0     +     MISSION"),accent,43,36,nullptr,1.15);
+    DrawText(m->Learned21?TEXT("NOVA-1   /   V2.1   LEARNED GAIT"):TEXT("NOVA-1    /    V2.0     +     MISSION"),accent,43,36,nullptr,1.15);
     DrawText(stageNames[m->Stage20],FLinearColor::White,43,62,nullptr,1.35);
     FString detail=m->CellLabel;
     if(m->Stage20==0)detail=FString::Printf(TEXT("Tilt %.2f deg    Push %.1f N"),m->TiltDeg,m->PushN);
     if(m->Stage20==1)detail=m->Waiting?TEXT("AEGIS   /   HOLD"):TEXT("DEPTH   /   CLEAR");
+    if(m->Learned21 && m->Stage20==1 && !m->Waiting)detail=FString::Printf(TEXT("GAIT   /   %.2f m"),m->WalkTime);
     DrawText(detail,accent,43,91,nullptr,1.1);
     DrawText(FString::Printf(TEXT("Balance %d/200    RGB scans %d"),m->BalanceTick,m->CellScan),FLinearColor::White,43,118);
     return;
@@ -855,14 +857,14 @@ void ANovaTask::MissionStep(double dt){
     Sensor->CaptureSource=ESceneCaptureSource::SCS_SceneDepth;
     Sensor->OrthoWidth=256;
     Sensor->SetWorldLocation(FVector(-48,0,260));
-    Route=-24;
+    Route=Learned21?0:-24;
     UE_LOG(LogTemp,Display,TEXT("V20 RECOVERED"));
     return;
  }
  if(Stage20==1){
     const double step=FMath::Min(.06,dt);
-    if(WalkTime>=2.)GateTime+=step;
-    auto gate=[&](double t){return 15.*(1.-Ease(t/.45)+(GateFault?0.:Ease((t-2.)/.45)));};
+    if(Learned21 || WalkTime>=2.)GateTime+=step;
+    auto gate=[&](double t){if(Learned21)return GateFault?0.:46.*Ease((t-.8)/.9);return 15.*(1.-Ease(t/.45)+(GateFault?0.:Ease((t-2.)/.45)));};
     Barrier->SetWorldLocation(FVector(-96,gate(GateTime),43));
     Checking-=step;
     if(Checking<=0){
@@ -880,7 +882,10 @@ void ANovaTask::MissionStep(double dt){
         Waiting=!clear;
     }
     if(Waiting){HoldSeconds+=step;if(HoldSeconds>4.)halt(TEXT("ROUTE"));return;}
-    HoldSeconds=0;Walk(step);
+    HoldSeconds=0;
+    if(Learned21){
+        if(!Advance21(step)){halt(TEXT("GAIT"));return;}
+    }else Walk(step);
     if(Mission==3){
         Stage20=2;
         Sensor->CaptureSource=ESceneCaptureSource::SCS_SceneColorHDR;
@@ -892,4 +897,55 @@ void ANovaTask::MissionStep(double dt){
     return;
  }
  CellStep(dt);
+}
+
+// The biped keeps its MuJoCo state across the balance-to-walk transition.
+bool ANovaTask::Advance21(double dt){
+ if(Blend21>0){
+    const double alpha=FMath::Min(1.,dt/Blend21);
+    for(auto* part:Parts){
+        part->SetWorldLocationAndRotation(part->GetComponentLocation()*(1.-alpha),
+            FQuat::Slerp(part->GetComponentQuat(),FQuat::Identity,alpha));
+    }
+    Blend21-=dt;
+    if(Blend21<=0)Mission=3;
+    return true;
+ }
+ Age21+=dt;
+ if(Age21>12.)return false;
+ BalanceClock=FMath::Min(.04,BalanceClock+dt);
+ if(BalanceClock<.02)return true;
+ const FString file=FPaths::ProjectDir()/TEXT("Reports")/(BalanceToken+TEXT(".stride"));
+ if(!FPaths::FileExists(file))return true;
+ TArray<uint8> bytes;
+ double d[53];
+ if(!FFileHelper::LoadFileToArray(bytes,*file)||bytes.Num()!=sizeof(d))return false;
+ FMemory::Memcpy(d,bytes.GetData(),sizeof(d));
+ for(double x:d)if(!FMath::IsFinite(x))return false;
+ if(d[0]!=Frame21+1||d[0]>200||d[1]<-.12||d[1]>1.97||FMath::Abs(d[2])>.36||
+    (d[3]!=0 && d[3]!=1) || d[1]!=d[4] || d[2]!=d[5])return false;
+ if(d[3]==1 && (d[1]<1.91||FMath::Abs(d[2])>.12))return false;
+ for(int j=0;j<7;++j){
+    const double* b=d+4+7*j;
+    if(FVector(b[0],b[1],b[2]).Size()>3. || !FQuat(b[4],b[5],b[6],b[3]).IsNormalized())return false;
+ }
+ for(int i=0;i<16;++i){
+    int j=i<10?0:i-9;
+    const double* b=d+4+7*j;
+    FVector dest(-192+100*b[0],-100*b[1],30+100*b[2]);
+    FQuat rotation(-b[4],b[5],-b[6],b[3]);
+    FVector pivot(0,j==0?0.:(j<=3?-11.7:11.7),j==0?111.:(j%3==1?111.:j%3==2?78.:38.));
+    Parts[i]->SetWorldLocationAndRotation(dest-rotation.RotateVector(pivot),rotation);
+ }
+ WalkTime=d[1];Frame21++;BalanceClock-=.02;Age21=0;
+ const double mix=Ease((WalkTime-1.35)/.56);
+ const FVector eye(38+100*WalkTime,-410,167);
+ LabCam->SetActorLocationAndRotation(FMath::Lerp(eye,ViewPos,mix),
+    FQuat::Slerp((FVector(-192+100*WalkTime,0,105)-eye).Rotation().Quaternion(),ViewRot,mix));
+ if(Frame21==100)FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports/stride21.png"),true,false);
+ if(d[3]==1){
+    Blend21=.55;
+    UE_LOG(LogTemp,Display,TEXT("V21 GAIT frames=%d x=%.4f y=%.4f"),Frame21,d[1],d[2]);
+ }
+ return IFileManager::Get().Delete(*file,true);
 }

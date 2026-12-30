@@ -101,12 +101,15 @@ class Cell:
         self.trace.append(dict(step=self.counter,centres_m={str(i):np.round(v,4).tolist() for i,v in seen.items()}))
         return seen
 
+    def choose(self,pending,scene):
+        return min(pending,key=lambda j:abs(scene[j][1]-self.pose[1]))
+
     def run(self):
         self.move(1,self.pose,10)
         scene=self.scan()
         for _ in range(2):
             pending=[i for i in (0,1) if i not in self.completed]
-            i=min(pending,key=lambda j:abs(scene[j][1]-self.pose[1]))
+            i=self.choose(pending,scene)
             x,y=scene[i]
             goal=np.array([.32,y])
             if abs(x-.18)>.008 or abs(y)>.15 or any(np.linalg.norm(goal-v)<.10 for k,v in scene.items() if k!=i):

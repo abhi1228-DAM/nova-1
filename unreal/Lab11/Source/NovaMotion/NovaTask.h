@@ -51,6 +51,10 @@ private:
  TArray<int32> Demo;
  bool Unified=false,GateFault=false;
  int Stage20=0;
+ bool Learned21=false;
+ int Frame21=0;
+ double Age21=0,Blend21=0;
+ bool Advance21(double dt);
  void MissionStep(double dt);
  FString CellToken,CellLabel=TEXT("INITIALISING");
  UStaticMeshComponent* Jaws[2]={};
