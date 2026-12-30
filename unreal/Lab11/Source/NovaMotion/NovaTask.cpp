@@ -559,7 +559,7 @@ void ANovaHUD::DrawHUD(){
     const FLinearColor accent=m->BalanceResult<0?FLinearColor(1,.3,.1):FLinearColor(.1,.95,.78);
     DrawRect(FLinearColor(.01,.02,.04,.93),24,24,365,134);
     DrawRect(accent,24,24,4,134);
-    DrawText(m->Brace?TEXT("NOVA 1.19   /   WIDE   /   PPO + PD"):TEXT("NOVA 1.16   /   PPO + PD   /   LIVE"),accent,42,37,nullptr,1.2);
+    DrawText(FParse::Param(FCommandLine::Get(),TEXT("Stance23"))?TEXT("NOVA 2.3   /   LATERAL RECOVERY"):m->Brace?TEXT("NOVA 1.19   /   WIDE   /   PPO + PD"):TEXT("NOVA 1.16   /   PPO + PD   /   LIVE"),accent,42,37,nullptr,1.2);
     const TCHAR* state=m->BalanceResult<0?TEXT("FAILED"):m->BalanceResult==1?TEXT("RECOVERED"):m->BalanceResult==2?TEXT("HELD ONLY"):m->BalanceTick==0?TEXT("CONNECTING"):m->PushN>0?TEXT("PUSH"):m->BalanceTick<=50?TEXT("STANDING"):TEXT("STABILISING");
     DrawText(FString::Printf(TEXT("%s    %.2f s"),state,m->BalanceTick*.02),FLinearColor::White,42,66,nullptr,1.4);
     DrawText(FString::Printf(TEXT("Tilt %.2f deg    Drift %.2f cm"),m->TiltDeg,m->DriftCm),FLinearColor::White,42,98);
@@ -779,9 +779,13 @@ void ANovaTask::BalanceStep(double dt){
  BalanceClock-=.02;BalanceWait=0;BalanceTick++;
  TiltDeg=data[1];DriftCm=data[2];PushN=data[3];BalanceResult=int(data[4]);
  if(!IFileManager::Get().Delete(*path,true)){stop();return;}
+ const bool lateral = FParse::Param(FCommandLine::Get(),TEXT("Stance23"));
+ if(lateral && BalanceTick==66){
+    FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports/step23.png"),true,false);
+ }
  if(BalanceTick==55 || BalanceResult){
     UE_LOG(LogTemp,Display,TEXT("BALANCE frame=%d tilt=%.4f drift=%.4f force=%.2f status=%d"),BalanceTick,TiltDeg,DriftCm,PushN,BalanceResult);
-    FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports")/(BalanceResult?TEXT("settled16.png"):TEXT("push16.png")),true,false);
+    FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports")/(lateral?(BalanceResult?TEXT("settled23.png"):TEXT("push23.png")):(BalanceResult?TEXT("settled16.png"):TEXT("push16.png"))),true,false);
  }
 }
 

@@ -56,13 +56,13 @@ def benchmark(actor):
     (REPORT/'benchmark16.json').write_text(json.dumps(results,indent=2))
 
 
-def live(env,seed,actor,wide=False):
+def live(env,seed,actor,wide=False,stance=False):
     token=secrets.token_hex(12)
     path=REPORT/(token+'.pose')
     tmp=path.with_suffix('.tmp')
     with (REPORT/'queue.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        proc=subprocess.Popen(['bash','Preview.command','-BalanceSession='+token]+(["-WideBrace"] if wide else []),cwd=ROOT)
+        proc=subprocess.Popen(['bash','Preview.command','-BalanceSession='+token]+(["-WideBrace"] if wide else [])+(["-Stance23"] if stance else []),cwd=ROOT)
         def send(packet):
             tmp.write_bytes(packet.tobytes())
             tmp.replace(path)
@@ -79,7 +79,7 @@ def live(env,seed,actor,wide=False):
             if code or 'BALANCE STOP' in log or not any(marker in line and f"status={result['status']}" in line for line in log.splitlines()):
                 raise RuntimeError('Unverified Unreal result')
             print(json.dumps(result))
-            (REPORT/'live16.json').write_text(json.dumps(result,indent=2))
+            (REPORT/('live23.json' if stance else 'live16.json')).write_text(json.dumps(result,indent=2))
         finally:
             tmp.unlink(missing_ok=True)
             path.unlink(missing_ok=True)

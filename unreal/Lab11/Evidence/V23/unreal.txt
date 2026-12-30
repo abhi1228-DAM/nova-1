@@ -1,0 +1,2 @@
+[2026.12.30-12.29.40:577][ 63]LogTemp: Display: BALANCE frame=55 tilt=7.1401 drift=2.2909 force=129.78 status=0
+[2026.12.30-12.29.44:541][227]LogTemp: Display: BALANCE frame=200 tilt=0.3869 drift=6.0305 force=0.00 status=1
