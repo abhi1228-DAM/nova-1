@@ -66,6 +66,7 @@ private:
  bool CellDone=false,CellShot=false;
  void CellStep(double dt);
  FString BalanceToken;
+ bool CrossHold=false;
  int BalanceTick=0,BalanceResult=0;
  double BalanceWait=0,BalanceClock=0,TiltDeg=0,DriftCm=0,PushN=0;
  void BalanceStep(double dt);

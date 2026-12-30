@@ -47,9 +47,12 @@ class Body(Stance):
         mj.mj_forward(self.m,d)
         self.t+=1
 
+    def pulse_sample(self):
+        return self.d.xfrc_applied[1,:2].copy()
+
     def predict(self,actor,prior):
         # First measured force sample, no access to the pulse end.
-        measured=self.d.xfrc_applied[1,:2].copy()
+        measured=self.pulse_sample()
         if abs(measured[1])<75:
             return prior if prior in (0,1,2) else 0
         def score(action):

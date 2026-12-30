@@ -195,6 +195,7 @@ void ANovaTask::BeginPlay(){
         LabCam->SetActorLocationAndRotation(eye,(FVector(8,0,135)-eye).Rotation());
     }
  }
+ if(FParse::Param(FCommandLine::Get(),TEXT("Cross25")))Brace=block(FVector(-161,0,132),FVector(7,21,14),mats[1]);
  if(FParse::Param(FCommandLine::Get(),TEXT("WideBrace")))Brace=block(FVector(-161,0,111),FVector(13,41,9),metal);
  ResetTask();
  Unified=FParse::Param(FCommandLine::Get(),TEXT("Unified"));
@@ -560,9 +561,11 @@ void ANovaHUD::DrawHUD(){
     DrawRect(FLinearColor(.01,.02,.04,.93),24,24,365,134);
     DrawRect(accent,24,24,4,134);
     const bool body24=FParse::Param(FCommandLine::Get(),TEXT("Body24"));
-    DrawText(body24?TEXT("NOVA 2.4   /   WHOLE BODY"):FParse::Param(FCommandLine::Get(),TEXT("Stance23"))?TEXT("NOVA 2.3   /   LATERAL RECOVERY"):m->Brace?TEXT("NOVA 1.19   /   WIDE   /   PPO + PD"):TEXT("NOVA 1.16   /   PPO + PD   /   LIVE"),accent,42,37,nullptr,1.2);
+    const bool cross25=FParse::Param(FCommandLine::Get(),TEXT("Cross25"));
+    DrawText(cross25?TEXT("NOVA 2.5   /   LOADED CROSSING"):body24?TEXT("NOVA 2.4   /   WHOLE BODY"):FParse::Param(FCommandLine::Get(),TEXT("Stance23"))?TEXT("NOVA 2.3   /   LATERAL RECOVERY"):m->Brace?TEXT("NOVA 1.19   /   WIDE   /   PPO + PD"):TEXT("NOVA 1.16   /   PPO + PD   /   LIVE"),accent,42,37,nullptr,1.2);
     const TCHAR* state=m->BalanceResult<0?TEXT("FAILED"):m->BalanceResult==1?TEXT("RECOVERED"):m->BalanceResult==2?TEXT("HELD ONLY"):m->BalanceTick==0?TEXT("CONNECTING"):m->PushN>0?TEXT("PUSH"):m->BalanceTick<=50?TEXT("STANDING"):TEXT("STABILISING");
     if(body24 && m->BalanceResult>=0 && m->BalanceTick>=200)state=m->BalanceResult==1?TEXT("ARRIVED"):TEXT("WALKING");
+    if(cross25 && m->CrossHold && m->BalanceResult==0)state=TEXT("YIELDING");
     DrawText(FString::Printf(TEXT("%s    %.2f s"),state,m->BalanceTick*.02),FLinearColor::White,42,66,nullptr,1.4);
     DrawText(FString::Printf(TEXT("Tilt %.2f deg    %s %.2f cm"),m->TiltDeg,body24 && m->BalanceTick>200?TEXT("Travel"):TEXT("Drift"),m->DriftCm),FLinearColor::White,42,98);
     DrawText(FString::Printf(TEXT("External push %.1f N"),m->PushN),accent,42,120);
@@ -758,13 +761,22 @@ void ANovaTask::BalanceStep(double dt){
  if(!FPaths::FileExists(path))return;
  TArray<uint8> raw;
  const bool body24=FParse::Param(FCommandLine::Get(),TEXT("Body24"));
- const int count=body24?68:54;
- double data[68]={};
+ const bool cross25=body24 && FParse::Param(FCommandLine::Get(),TEXT("Cross25"));
+ const int count=cross25?70:body24?68:54;
+ const int maxFrames=cross25?551:body24?400:200;
+ double data[70]={};
  if(!FFileHelper::LoadFileToArray(raw,*path)||raw.Num()!=int(count*sizeof(double))){stop();return;}
  FMemory::Memcpy(data,raw.GetData(),raw.Num());
  for(double x:data)if(!FMath::IsFinite(x)){stop();return;}
- if(data[0]!=BalanceTick+1 || data[0]>(body24?400:200) || data[1]<0 || data[2]<0 ||
-    (body24 ? !(data[4]==-1 || (data[4]==0 && data[0]<400) || (data[4]==1 && data[0]>200)) : !(data[4]==-1 || data[4]==(data[0]==200?1:0) || (data[0]==200 && data[4]==2)))){stop();return;}
+ if(data[0]!=BalanceTick+1 || data[0]>maxFrames || data[1]<0 || data[2]<0 ||
+    (body24 ? !(data[4]==-1 || (data[4]==0 && data[0]<maxFrames) || (data[4]==1 && data[0]>200)) : !(data[4]==-1 || data[4]==(data[0]==200?1:0) || (data[0]==200 && data[4]==2)))){stop();return;}
+ if(cross25){
+    if(!Barrier || !Brace || FMath::Abs(data[68])>10 || !(data[69]==0 || data[69]==1 || data[69]==2) ||
+       (data[4]==1 && data[69]!=2)){stop();return;}
+    CrossHold=data[69]==1;
+    Barrier->SetVisibility(data[69]>0 && FMath::Abs(data[68])<2.1);
+    Barrier->SetWorldLocation(FVector(-65,-100*data[68],52));
+ }
  for(int j=0;j<(body24?9:7);++j){
     const double* b=data+5+7*j;
     if(FVector(b[0],b[1],b[2]).Size()>3 || !FQuat(b[4],b[5],b[6],b[3]).IsNormalized()){stop();return;}
@@ -778,13 +790,20 @@ void ANovaTask::BalanceStep(double dt){
     const FVector dest((Unified?-192.:-161.)+100*b[0],-100*b[1],30+100*b[2]);
     const FQuat rotation(-b[4],b[5],-b[6],b[3]);
     const FVector pivot=j>=7?FVector(0,j==7?-27:27,148):FVector(0,j==0?0.:(j<=3?-11.7:11.7),j==0?111.:(j%3==1?111.:j%3==2?78.:38.));
-    if(i==0 && Brace)Brace->SetWorldLocationAndRotation(dest,rotation);
+    if(i==0 && Brace)Brace->SetWorldLocationAndRotation(cross25?dest+rotation.RotateVector(FVector(15,0,22)):dest,rotation);
     Parts[i]->SetWorldLocationAndRotation(dest-rotation.RotateVector(pivot),rotation);
  }
  BalanceClock-=.02;BalanceWait=0;BalanceTick++;
  TiltDeg=data[1];DriftCm=data[2];PushN=data[3];BalanceResult=int(data[4]);
  if(!IFileManager::Get().Delete(*path,true)){stop();return;}
  const bool lateral = FParse::Param(FCommandLine::Get(),TEXT("Stance23"));
+ if(cross25){
+    if(BalanceTick==55 || BalanceTick==68 || BalanceTick==200 || BalanceTick==275 || BalanceTick==360 || BalanceResult){
+        UE_LOG(LogTemp,Display,TEXT("CROSS25 frame=%d stage=%.0f obstacle=%.3f tilt=%.4f status=%d"),BalanceTick,data[69],data[68],TiltDeg,BalanceResult);
+        FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports")/FString::Printf(TEXT("cross25-%d.png"),BalanceTick),true,false);
+    }
+    return;
+ }
  if(body24){
     if(BalanceTick==55 || BalanceTick==68 || BalanceTick==200 || BalanceTick==312 || BalanceResult){
         UE_LOG(LogTemp,Display,TEXT("BODY24 frame=%d tilt=%.4f cm=%.4f force=%.3f status=%d"),BalanceTick,TiltDeg,DriftCm,PushN,BalanceResult);
