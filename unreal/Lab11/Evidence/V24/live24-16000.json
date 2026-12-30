@@ -1,0 +1,28 @@
+{
+  "balance": {
+    "seed": 16000,
+    "ticks": 200,
+    "duration": 5,
+    "context": 3,
+    "action": 7,
+    "force": 129.782,
+    "status": 1,
+    "peak": 16.779,
+    "tilt": 0.2499,
+    "drift": 0.02177
+  },
+  "gait": {
+    "arrived": true,
+    "x": 1.9185667822744172,
+    "y": -0.0037478165422456834,
+    "switches": 13,
+    "ticks": 194
+  },
+  "events": [
+    "frame=55 tilt=6.6575 cm=2.1153 force=129.782 status=0",
+    "frame=68 tilt=16.7645 cm=9.2429 force=0.000 status=0",
+    "frame=200 tilt=0.2499 cm=2.1768 force=0.000 status=0",
+    "frame=312 tilt=1.9642 cm=101.6310 force=0.000 status=0",
+    "frame=394 tilt=3.6889 cm=191.8570 force=0.000 status=1"
+  ]
+}

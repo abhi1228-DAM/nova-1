@@ -1,5 +1,7 @@
 # NOVA-1 · Humanoid robotics simulation
 
+**[V2.4 · Recover and walk](unreal/Lab11/V2.4.md)**
+
 **[V2.3 · Lateral standing recovery](unreal/Lab11/V2.3.md)**
 
 **[V2.2 · Adaptive walking recovery and verified sorting](unreal/Lab11/V2.2.md)**

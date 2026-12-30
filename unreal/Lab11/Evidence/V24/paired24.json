@@ -1,0 +1,3002 @@
+[
+  {
+    "base": {
+      "seed": 29000,
+      "ticks": 200,
+      "duration": 3,
+      "context": 1,
+      "action": 0,
+      "force": 79.265,
+      "status": 1,
+      "peak": 1.204,
+      "tilt": 0.2967,
+      "drift": 0.00315
+    },
+    "adaptive": {
+      "seed": 29000,
+      "ticks": 200,
+      "duration": 3,
+      "context": 1,
+      "action": 2,
+      "force": 79.265,
+      "status": 1,
+      "peak": 1.117,
+      "tilt": 0.2997,
+      "drift": 0.00093
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.9157013820505255,
+      "y": 0.035216786584584915,
+      "switches": 13,
+      "ticks": 193
+    }
+  },
+  {
+    "base": {
+      "seed": 29001,
+      "ticks": 200,
+      "duration": 4,
+      "context": 0,
+      "action": 0,
+      "force": 67.996,
+      "status": 1,
+      "peak": 3.789,
+      "tilt": 0.3037,
+      "drift": 0.00124
+    },
+    "adaptive": {
+      "seed": 29001,
+      "ticks": 200,
+      "duration": 4,
+      "context": 0,
+      "action": 2,
+      "force": 67.996,
+      "status": 1,
+      "peak": 3.746,
+      "tilt": 0.302,
+      "drift": 0.00061
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.9167354027250014,
+      "y": 0.008825907038829349,
+      "switches": 13,
+      "ticks": 194
+    }
+  },
+  {
+    "base": {
+      "seed": 29002,
+      "ticks": 200,
+      "duration": 5,
+      "context": 1,
+      "action": 0,
+      "force": 61.858,
+      "status": 1,
+      "peak": 2.049,
+      "tilt": 0.277,
+      "drift": 0.00612
+    },
+    "adaptive": {
+      "seed": 29002,
+      "ticks": 200,
+      "duration": 5,
+      "context": 1,
+      "action": 2,
+      "force": 61.858,
+      "status": 1,
+      "peak": 1.777,
+      "tilt": 0.2778,
+      "drift": 0.00474
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.9205572919680445,
+      "y": -0.008379553339151174,
+      "switches": 13,
+      "ticks": 199
+    }
+  },
+  {
+    "base": {
+      "seed": 29003,
+      "ticks": 79,
+      "duration": 6,
+      "context": 0,
+      "action": 0,
+      "force": 113.836,
+      "status": -1,
+      "peak": 30.016,
+      "tilt": 30.0158,
+      "drift": 0.39442
+    },
+    "adaptive": {
+      "seed": 29003,
+      "ticks": 79,
+      "duration": 6,
+      "context": 0,
+      "action": 2,
+      "force": 113.836,
+      "status": -1,
+      "peak": 29.691,
+      "tilt": 29.6908,
+      "drift": 0.38978
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29004,
+      "ticks": 74,
+      "duration": 7,
+      "context": 0,
+      "action": 0,
+      "force": 148.536,
+      "status": -1,
+      "peak": 29.484,
+      "tilt": 29.4838,
+      "drift": 0.39247
+    },
+    "adaptive": {
+      "seed": 29004,
+      "ticks": 74,
+      "duration": 7,
+      "context": 0,
+      "action": 2,
+      "force": 148.536,
+      "status": -1,
+      "peak": 29.198,
+      "tilt": 29.1979,
+      "drift": 0.39026
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29005,
+      "ticks": 103,
+      "duration": 3,
+      "context": 0,
+      "action": 0,
+      "force": 147.392,
+      "status": -1,
+      "peak": 29.28,
+      "tilt": 29.2804,
+      "drift": 0.38637
+    },
+    "adaptive": {
+      "seed": 29005,
+      "ticks": 103,
+      "duration": 3,
+      "context": 0,
+      "action": 2,
+      "force": 147.392,
+      "status": -1,
+      "peak": 28.713,
+      "tilt": 28.7125,
+      "drift": 0.37927
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29006,
+      "ticks": 200,
+      "duration": 4,
+      "context": 2,
+      "action": 0,
+      "force": 130.437,
+      "status": 2,
+      "peak": 9.574,
+      "tilt": 1.4156,
+      "drift": 0.02415
+    },
+    "adaptive": {
+      "seed": 29006,
+      "ticks": 169,
+      "duration": 4,
+      "context": 2,
+      "action": 2,
+      "force": 130.437,
+      "status": -1,
+      "peak": 29.208,
+      "tilt": 29.2085,
+      "drift": 0.39783
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29007,
+      "ticks": 200,
+      "duration": 5,
+      "context": 1,
+      "action": 0,
+      "force": 50.507,
+      "status": 1,
+      "peak": 0.552,
+      "tilt": 0.303,
+      "drift": 0.00865
+    },
+    "adaptive": {
+      "seed": 29007,
+      "ticks": 200,
+      "duration": 5,
+      "context": 1,
+      "action": 2,
+      "force": 50.507,
+      "status": 1,
+      "peak": 0.489,
+      "tilt": 0.3053,
+      "drift": 0.00612
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.9192390647268722,
+      "y": -0.013254466268691104,
+      "switches": 13,
+      "ticks": 197
+    }
+  },
+  {
+    "base": {
+      "seed": 29008,
+      "ticks": 84,
+      "duration": 6,
+      "context": 1,
+      "action": 0,
+      "force": 122.616,
+      "status": -1,
+      "peak": 29.396,
+      "tilt": 29.3959,
+      "drift": 0.406
+    },
+    "adaptive": {
+      "seed": 29008,
+      "ticks": 84,
+      "duration": 6,
+      "context": 1,
+      "action": 2,
+      "force": 122.616,
+      "status": -1,
+      "peak": 29.563,
+      "tilt": 29.563,
+      "drift": 0.40669
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29009,
+      "ticks": 73,
+      "duration": 7,
+      "context": 1,
+      "action": 0,
+      "force": 122.616,
+      "status": -1,
+      "peak": 29.122,
+      "tilt": 29.1217,
+      "drift": 0.38711
+    },
+    "adaptive": {
+      "seed": 29009,
+      "ticks": 74,
+      "duration": 7,
+      "context": 1,
+      "action": 2,
+      "force": 122.616,
+      "status": -1,
+      "peak": 30.102,
+      "tilt": 30.1019,
+      "drift": 0.40746
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29010,
+      "ticks": 200,
+      "duration": 3,
+      "context": 1,
+      "action": 0,
+      "force": 64.879,
+      "status": 1,
+      "peak": 0.529,
+      "tilt": 0.2925,
+      "drift": 0.0081
+    },
+    "adaptive": {
+      "seed": 29010,
+      "ticks": 200,
+      "duration": 3,
+      "context": 1,
+      "action": 2,
+      "force": 64.879,
+      "status": 1,
+      "peak": 0.486,
+      "tilt": 0.2962,
+      "drift": 0.00481
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.920622388491908,
+      "y": -0.011357076288563035,
+      "switches": 13,
+      "ticks": 200
+    }
+  },
+  {
+    "base": {
+      "seed": 29011,
+      "ticks": 200,
+      "duration": 4,
+      "context": 0,
+      "action": 0,
+      "force": 101.698,
+      "status": 1,
+      "peak": 8.205,
+      "tilt": 0.3245,
+      "drift": 0.00244
+    },
+    "adaptive": {
+      "seed": 29011,
+      "ticks": 200,
+      "duration": 4,
+      "context": 0,
+      "action": 2,
+      "force": 101.698,
+      "status": 1,
+      "peak": 8.271,
+      "tilt": 0.2471,
+      "drift": 0.00325
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.9119194539703084,
+      "y": 0.02592330188737005,
+      "switches": 13,
+      "ticks": 193
+    }
+  },
+  {
+    "base": {
+      "seed": 29012,
+      "ticks": 109,
+      "duration": 5,
+      "context": 3,
+      "action": 0,
+      "force": 124.543,
+      "status": -1,
+      "peak": 28.761,
+      "tilt": 28.7614,
+      "drift": 0.4631
+    },
+    "adaptive": {
+      "seed": 29012,
+      "ticks": 109,
+      "duration": 5,
+      "context": 3,
+      "action": 0,
+      "force": 124.543,
+      "status": -1,
+      "peak": 28.761,
+      "tilt": 28.7614,
+      "drift": 0.4631
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29013,
+      "ticks": 119,
+      "duration": 6,
+      "context": 1,
+      "action": 0,
+      "force": 91.465,
+      "status": -1,
+      "peak": 29.037,
+      "tilt": 29.0375,
+      "drift": 0.41555
+    },
+    "adaptive": {
+      "seed": 29013,
+      "ticks": 117,
+      "duration": 6,
+      "context": 1,
+      "action": 2,
+      "force": 91.465,
+      "status": -1,
+      "peak": 29.374,
+      "tilt": 29.3742,
+      "drift": 0.41377
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29014,
+      "ticks": 108,
+      "duration": 7,
+      "context": 0,
+      "action": 0,
+      "force": 58.274,
+      "status": -1,
+      "peak": 29.723,
+      "tilt": 29.7225,
+      "drift": 0.39452
+    },
+    "adaptive": {
+      "seed": 29014,
+      "ticks": 108,
+      "duration": 7,
+      "context": 0,
+      "action": 2,
+      "force": 58.274,
+      "status": -1,
+      "peak": 29.327,
+      "tilt": 29.3266,
+      "drift": 0.38921
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29015,
+      "ticks": 200,
+      "duration": 3,
+      "context": 0,
+      "action": 0,
+      "force": 123.729,
+      "status": 1,
+      "peak": 6.658,
+      "tilt": 0.1296,
+      "drift": 0.00643
+    },
+    "adaptive": {
+      "seed": 29015,
+      "ticks": 200,
+      "duration": 3,
+      "context": 0,
+      "action": 2,
+      "force": 123.729,
+      "status": 1,
+      "peak": 6.622,
+      "tilt": 0.1187,
+      "drift": 0.00635
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.9183872840656195,
+      "y": 0.11331355666853946,
+      "switches": 13,
+      "ticks": 196
+    }
+  },
+  {
+    "base": {
+      "seed": 29016,
+      "ticks": 200,
+      "duration": 4,
+      "context": 1,
+      "action": 0,
+      "force": 66.717,
+      "status": 1,
+      "peak": 2.413,
+      "tilt": 0.2717,
+      "drift": 0.00713
+    },
+    "adaptive": {
+      "seed": 29016,
+      "ticks": 200,
+      "duration": 4,
+      "context": 1,
+      "action": 2,
+      "force": 66.717,
+      "status": 1,
+      "peak": 2.256,
+      "tilt": 0.2742,
+      "drift": 0.00346
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.9213975796961968,
+      "y": -0.013459899605063894,
+      "switches": 13,
+      "ticks": 197
+    }
+  },
+  {
+    "base": {
+      "seed": 29017,
+      "ticks": 89,
+      "duration": 5,
+      "context": 0,
+      "action": 0,
+      "force": 114.891,
+      "status": -1,
+      "peak": 28.764,
+      "tilt": 28.7643,
+      "drift": 0.38506
+    },
+    "adaptive": {
+      "seed": 29017,
+      "ticks": 90,
+      "duration": 5,
+      "context": 0,
+      "action": 2,
+      "force": 114.891,
+      "status": -1,
+      "peak": 29.921,
+      "tilt": 29.9209,
+      "drift": 0.40003
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29018,
+      "ticks": 129,
+      "duration": 6,
+      "context": 0,
+      "action": 0,
+      "force": 81.576,
+      "status": -1,
+      "peak": 29.533,
+      "tilt": 29.5332,
+      "drift": 0.39597
+    },
+    "adaptive": {
+      "seed": 29018,
+      "ticks": 127,
+      "duration": 6,
+      "context": 0,
+      "action": 2,
+      "force": 81.576,
+      "status": -1,
+      "peak": 29.555,
+      "tilt": 29.5546,
+      "drift": 0.39475
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29019,
+      "ticks": 78,
+      "duration": 7,
+      "context": 3,
+      "action": 0,
+      "force": 145.656,
+      "status": -1,
+      "peak": 28.968,
+      "tilt": 28.9684,
+      "drift": 0.45354
+    },
+    "adaptive": {
+      "seed": 29019,
+      "ticks": 78,
+      "duration": 7,
+      "context": 3,
+      "action": 0,
+      "force": 145.656,
+      "status": -1,
+      "peak": 28.968,
+      "tilt": 28.9684,
+      "drift": 0.45354
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29020,
+      "ticks": 200,
+      "duration": 3,
+      "context": 1,
+      "action": 0,
+      "force": 59.132,
+      "status": 1,
+      "peak": 0.957,
+      "tilt": 0.2889,
+      "drift": 0.00296
+    },
+    "adaptive": {
+      "seed": 29020,
+      "ticks": 200,
+      "duration": 3,
+      "context": 1,
+      "action": 2,
+      "force": 59.132,
+      "status": 1,
+      "peak": 0.865,
+      "tilt": 0.2895,
+      "drift": 0.00265
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.9160364051605623,
+      "y": 0.03169222466980785,
+      "switches": 13,
+      "ticks": 193
+    }
+  },
+  {
+    "base": {
+      "seed": 29021,
+      "ticks": 108,
+      "duration": 4,
+      "context": 0,
+      "action": 0,
+      "force": 113.411,
+      "status": -1,
+      "peak": 29.571,
+      "tilt": 29.5712,
+      "drift": 0.3894
+    },
+    "adaptive": {
+      "seed": 29021,
+      "ticks": 108,
+      "duration": 4,
+      "context": 0,
+      "action": 2,
+      "force": 113.411,
+      "status": -1,
+      "peak": 29.097,
+      "tilt": 29.0973,
+      "drift": 0.38298
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29022,
+      "ticks": 200,
+      "duration": 5,
+      "context": 1,
+      "action": 0,
+      "force": 69.107,
+      "status": 1,
+      "peak": 2.458,
+      "tilt": 0.3408,
+      "drift": 0.01087
+    },
+    "adaptive": {
+      "seed": 29022,
+      "ticks": 200,
+      "duration": 5,
+      "context": 1,
+      "action": 2,
+      "force": 69.107,
+      "status": 1,
+      "peak": 2.318,
+      "tilt": 0.3376,
+      "drift": 0.01135
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.9195064814767813,
+      "y": 0.023542961047850315,
+      "switches": 13,
+      "ticks": 194
+    }
+  },
+  {
+    "base": {
+      "seed": 29023,
+      "ticks": 200,
+      "duration": 6,
+      "context": 1,
+      "action": 0,
+      "force": 70.396,
+      "status": 1,
+      "peak": 4.607,
+      "tilt": 0.4544,
+      "drift": 0.00595
+    },
+    "adaptive": {
+      "seed": 29023,
+      "ticks": 200,
+      "duration": 6,
+      "context": 1,
+      "action": 2,
+      "force": 70.396,
+      "status": 1,
+      "peak": 4.517,
+      "tilt": 0.4506,
+      "drift": 0.00351
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.9111836266220954,
+      "y": 0.03926573833628738,
+      "switches": 13,
+      "ticks": 194
+    }
+  },
+  {
+    "base": {
+      "seed": 29024,
+      "ticks": 200,
+      "duration": 7,
+      "context": 0,
+      "action": 0,
+      "force": 56.065,
+      "status": 1,
+      "peak": 5.217,
+      "tilt": 0.3175,
+      "drift": 0.00384
+    },
+    "adaptive": {
+      "seed": 29024,
+      "ticks": 200,
+      "duration": 7,
+      "context": 0,
+      "action": 2,
+      "force": 56.065,
+      "status": 1,
+      "peak": 5.144,
+      "tilt": 0.3152,
+      "drift": 0.00244
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.916761756626616,
+      "y": -0.011351394695891734,
+      "switches": 13,
+      "ticks": 197
+    }
+  },
+  {
+    "base": {
+      "seed": 29025,
+      "ticks": 200,
+      "duration": 3,
+      "context": 1,
+      "action": 0,
+      "force": 75.909,
+      "status": 1,
+      "peak": 0.53,
+      "tilt": 0.3057,
+      "drift": 0.0078
+    },
+    "adaptive": {
+      "seed": 29025,
+      "ticks": 200,
+      "duration": 3,
+      "context": 1,
+      "action": 2,
+      "force": 75.909,
+      "status": 1,
+      "peak": 0.479,
+      "tilt": 0.309,
+      "drift": 0.00497
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.9152382619224688,
+      "y": 0.03762605392718652,
+      "switches": 13,
+      "ticks": 194
+    }
+  },
+  {
+    "base": {
+      "seed": 29026,
+      "ticks": 200,
+      "duration": 4,
+      "context": 1,
+      "action": 0,
+      "force": 66.14,
+      "status": 1,
+      "peak": 2.437,
+      "tilt": 0.2904,
+      "drift": 0.0007
+    },
+    "adaptive": {
+      "seed": 29026,
+      "ticks": 200,
+      "duration": 4,
+      "context": 1,
+      "action": 2,
+      "force": 66.14,
+      "status": 1,
+      "peak": 2.347,
+      "tilt": 0.2909,
+      "drift": 0.00079
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.9179033545872208,
+      "y": 0.041012799734657476,
+      "switches": 13,
+      "ticks": 193
+    }
+  },
+  {
+    "base": {
+      "seed": 29027,
+      "ticks": 127,
+      "duration": 5,
+      "context": 0,
+      "action": 0,
+      "force": 84.304,
+      "status": -1,
+      "peak": 29.391,
+      "tilt": 29.3914,
+      "drift": 0.38771
+    },
+    "adaptive": {
+      "seed": 29027,
+      "ticks": 127,
+      "duration": 5,
+      "context": 0,
+      "action": 2,
+      "force": 84.304,
+      "status": -1,
+      "peak": 29.027,
+      "tilt": 29.0269,
+      "drift": 0.38275
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29028,
+      "ticks": 72,
+      "duration": 6,
+      "context": 0,
+      "action": 0,
+      "force": 139.665,
+      "status": -1,
+      "peak": 29.46,
+      "tilt": 29.4604,
+      "drift": 0.38393
+    },
+    "adaptive": {
+      "seed": 29028,
+      "ticks": 72,
+      "duration": 6,
+      "context": 0,
+      "action": 2,
+      "force": 139.665,
+      "status": -1,
+      "peak": 29.215,
+      "tilt": 29.2151,
+      "drift": 0.38004
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29029,
+      "ticks": 200,
+      "duration": 7,
+      "context": 1,
+      "action": 0,
+      "force": 63.451,
+      "status": 1,
+      "peak": 4.154,
+      "tilt": 0.3749,
+      "drift": 0.01144
+    },
+    "adaptive": {
+      "seed": 29029,
+      "ticks": 200,
+      "duration": 7,
+      "context": 1,
+      "action": 2,
+      "force": 63.451,
+      "status": 1,
+      "peak": 4.064,
+      "tilt": 0.3692,
+      "drift": 0.01135
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.9157684108724635,
+      "y": 0.05138257351144033,
+      "switches": 13,
+      "ticks": 192
+    }
+  },
+  {
+    "base": {
+      "seed": 29030,
+      "ticks": 200,
+      "duration": 3,
+      "context": 2,
+      "action": 0,
+      "force": 143.118,
+      "status": 1,
+      "peak": 4.912,
+      "tilt": 0.4428,
+      "drift": 0.01137
+    },
+    "adaptive": {
+      "seed": 29030,
+      "ticks": 200,
+      "duration": 3,
+      "context": 2,
+      "action": 2,
+      "force": 143.118,
+      "status": 1,
+      "peak": 4.93,
+      "tilt": 0.4334,
+      "drift": 0.00803
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.91369382499621,
+      "y": 0.011644054145177836,
+      "switches": 13,
+      "ticks": 197
+    }
+  },
+  {
+    "base": {
+      "seed": 29031,
+      "ticks": 200,
+      "duration": 4,
+      "context": 3,
+      "action": 0,
+      "force": 131.714,
+      "status": 1,
+      "peak": 9.482,
+      "tilt": 0.0791,
+      "drift": 0.0344
+    },
+    "adaptive": {
+      "seed": 29031,
+      "ticks": 200,
+      "duration": 4,
+      "context": 3,
+      "action": 5,
+      "force": 131.714,
+      "status": 2,
+      "peak": 15.514,
+      "tilt": 0.215,
+      "drift": 0.15368
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29032,
+      "ticks": 110,
+      "duration": 5,
+      "context": 2,
+      "action": 0,
+      "force": 137.715,
+      "status": -1,
+      "peak": 29.514,
+      "tilt": 29.5137,
+      "drift": 0.45344
+    },
+    "adaptive": {
+      "seed": 29032,
+      "ticks": 200,
+      "duration": 5,
+      "context": 2,
+      "action": 3,
+      "force": 137.715,
+      "status": 1,
+      "peak": 12.507,
+      "tilt": 0.2196,
+      "drift": 0.07289
+    },
+    "gait": {
+      "arrived": false,
+      "x": 1.4630613164267823,
+      "y": 0.3652009197962581,
+      "switches": 11,
+      "ticks": 161
+    }
+  },
+  {
+    "base": {
+      "seed": 29033,
+      "ticks": 87,
+      "duration": 6,
+      "context": 2,
+      "action": 0,
+      "force": 134.304,
+      "status": -1,
+      "peak": 28.869,
+      "tilt": 28.869,
+      "drift": 0.41114
+    },
+    "adaptive": {
+      "seed": 29033,
+      "ticks": 87,
+      "duration": 6,
+      "context": 2,
+      "action": 2,
+      "force": 134.304,
+      "status": -1,
+      "peak": 29.143,
+      "tilt": 29.1427,
+      "drift": 0.41172
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29034,
+      "ticks": 80,
+      "duration": 7,
+      "context": 0,
+      "action": 0,
+      "force": 122.269,
+      "status": -1,
+      "peak": 28.763,
+      "tilt": 28.7627,
+      "drift": 0.38959
+    },
+    "adaptive": {
+      "seed": 29034,
+      "ticks": 81,
+      "duration": 7,
+      "context": 0,
+      "action": 2,
+      "force": 122.269,
+      "status": -1,
+      "peak": 30.107,
+      "tilt": 30.1069,
+      "drift": 0.40757
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29035,
+      "ticks": 200,
+      "duration": 3,
+      "context": 1,
+      "action": 0,
+      "force": 67.045,
+      "status": 1,
+      "peak": 1.943,
+      "tilt": 0.2787,
+      "drift": 0.00182
+    },
+    "adaptive": {
+      "seed": 29035,
+      "ticks": 200,
+      "duration": 3,
+      "context": 1,
+      "action": 2,
+      "force": 67.045,
+      "status": 1,
+      "peak": 1.89,
+      "tilt": 0.2796,
+      "drift": 0.00148
+    },
+    "gait": {
+      "arrived": false,
+      "x": 1.861976806144046,
+      "y": -0.009932419776556829,
+      "switches": 13,
+      "ticks": 200
+    }
+  },
+  {
+    "base": {
+      "seed": 29036,
+      "ticks": 200,
+      "duration": 4,
+      "context": 1,
+      "action": 0,
+      "force": 58.08,
+      "status": 1,
+      "peak": 1.421,
+      "tilt": 0.2887,
+      "drift": 0.00992
+    },
+    "adaptive": {
+      "seed": 29036,
+      "ticks": 200,
+      "duration": 4,
+      "context": 1,
+      "action": 2,
+      "force": 58.08,
+      "status": 1,
+      "peak": 1.337,
+      "tilt": 0.2906,
+      "drift": 0.00734
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.9133354050933937,
+      "y": 0.01834089271408988,
+      "switches": 13,
+      "ticks": 193
+    }
+  },
+  {
+    "base": {
+      "seed": 29037,
+      "ticks": 93,
+      "duration": 5,
+      "context": 0,
+      "action": 0,
+      "force": 97.015,
+      "status": -1,
+      "peak": 29.669,
+      "tilt": 29.6688,
+      "drift": 0.39082
+    },
+    "adaptive": {
+      "seed": 29037,
+      "ticks": 93,
+      "duration": 5,
+      "context": 0,
+      "action": 2,
+      "force": 97.015,
+      "status": -1,
+      "peak": 29.367,
+      "tilt": 29.3669,
+      "drift": 0.38629
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29038,
+      "ticks": 79,
+      "duration": 6,
+      "context": 2,
+      "action": 0,
+      "force": 146.031,
+      "status": -1,
+      "peak": 29.118,
+      "tilt": 29.1182,
+      "drift": 0.41749
+    },
+    "adaptive": {
+      "seed": 29038,
+      "ticks": 79,
+      "duration": 6,
+      "context": 2,
+      "action": 2,
+      "force": 146.031,
+      "status": -1,
+      "peak": 28.951,
+      "tilt": 28.9506,
+      "drift": 0.41616
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29039,
+      "ticks": 79,
+      "duration": 7,
+      "context": 0,
+      "action": 0,
+      "force": 101.797,
+      "status": -1,
+      "peak": 29.885,
+      "tilt": 29.8848,
+      "drift": 0.39176
+    },
+    "adaptive": {
+      "seed": 29039,
+      "ticks": 79,
+      "duration": 7,
+      "context": 0,
+      "action": 2,
+      "force": 101.797,
+      "status": -1,
+      "peak": 29.446,
+      "tilt": 29.4463,
+      "drift": 0.38593
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29040,
+      "ticks": 200,
+      "duration": 3,
+      "context": 2,
+      "action": 0,
+      "force": 117.133,
+      "status": 1,
+      "peak": 2.389,
+      "tilt": 0.2805,
+      "drift": 0.01255
+    },
+    "adaptive": {
+      "seed": 29040,
+      "ticks": 200,
+      "duration": 3,
+      "context": 2,
+      "action": 3,
+      "force": 117.133,
+      "status": 1,
+      "peak": 9.198,
+      "tilt": 0.3143,
+      "drift": 0.07906
+    },
+    "gait": {
+      "arrived": false,
+      "x": 1.975587894252507,
+      "y": 0.28180370278359146,
+      "switches": 13,
+      "ticks": 199
+    }
+  },
+  {
+    "base": {
+      "seed": 29041,
+      "ticks": 113,
+      "duration": 4,
+      "context": 3,
+      "action": 0,
+      "force": 148.124,
+      "status": -1,
+      "peak": 27.552,
+      "tilt": 27.552,
+      "drift": 0.46248
+    },
+    "adaptive": {
+      "seed": 29041,
+      "ticks": 113,
+      "duration": 4,
+      "context": 3,
+      "action": 0,
+      "force": 148.124,
+      "status": -1,
+      "peak": 27.552,
+      "tilt": 27.552,
+      "drift": 0.46248
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29042,
+      "ticks": 92,
+      "duration": 5,
+      "context": 3,
+      "action": 0,
+      "force": 131.981,
+      "status": -1,
+      "peak": 28.631,
+      "tilt": 28.6313,
+      "drift": 0.45065
+    },
+    "adaptive": {
+      "seed": 29042,
+      "ticks": 200,
+      "duration": 5,
+      "context": 3,
+      "action": 3,
+      "force": 131.981,
+      "status": 1,
+      "peak": 13.922,
+      "tilt": 0.2482,
+      "drift": 0.05285
+    },
+    "gait": {
+      "arrived": false,
+      "x": 1.7738997342964584,
+      "y": 0.08099326570850768,
+      "switches": 13,
+      "ticks": 200
+    }
+  },
+  {
+    "base": {
+      "seed": 29043,
+      "ticks": 200,
+      "duration": 6,
+      "context": 0,
+      "action": 0,
+      "force": 65.936,
+      "status": 1,
+      "peak": 6.847,
+      "tilt": 0.6523,
+      "drift": 0.0051
+    },
+    "adaptive": {
+      "seed": 29043,
+      "ticks": 200,
+      "duration": 6,
+      "context": 0,
+      "action": 2,
+      "force": 65.936,
+      "status": 1,
+      "peak": 6.88,
+      "tilt": 0.6788,
+      "drift": 0.00514
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.9181779100066738,
+      "y": 0.0877883530579119,
+      "switches": 12,
+      "ticks": 191
+    }
+  },
+  {
+    "base": {
+      "seed": 29044,
+      "ticks": 80,
+      "duration": 7,
+      "context": 3,
+      "action": 0,
+      "force": 120.695,
+      "status": -1,
+      "peak": 29.049,
+      "tilt": 29.0489,
+      "drift": 0.44892
+    },
+    "adaptive": {
+      "seed": 29044,
+      "ticks": 87,
+      "duration": 7,
+      "context": 3,
+      "action": 3,
+      "force": 120.695,
+      "status": -1,
+      "peak": 26.166,
+      "tilt": 26.1663,
+      "drift": 0.46088
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29045,
+      "ticks": 113,
+      "duration": 3,
+      "context": 0,
+      "action": 0,
+      "force": 139.372,
+      "status": -1,
+      "peak": 29.748,
+      "tilt": 29.7476,
+      "drift": 0.39221
+    },
+    "adaptive": {
+      "seed": 29045,
+      "ticks": 113,
+      "duration": 3,
+      "context": 0,
+      "action": 2,
+      "force": 139.372,
+      "status": -1,
+      "peak": 29.449,
+      "tilt": 29.4494,
+      "drift": 0.38819
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29046,
+      "ticks": 200,
+      "duration": 4,
+      "context": 3,
+      "action": 0,
+      "force": 129.65,
+      "status": 1,
+      "peak": 10.224,
+      "tilt": 0.5122,
+      "drift": 0.04215
+    },
+    "adaptive": {
+      "seed": 29046,
+      "ticks": 200,
+      "duration": 4,
+      "context": 3,
+      "action": 0,
+      "force": 129.65,
+      "status": 1,
+      "peak": 10.224,
+      "tilt": 0.5122,
+      "drift": 0.04215
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.9104107788271847,
+      "y": -0.10573824875268258,
+      "switches": 12,
+      "ticks": 199
+    }
+  },
+  {
+    "base": {
+      "seed": 29047,
+      "ticks": 200,
+      "duration": 5,
+      "context": 1,
+      "action": 0,
+      "force": 59.657,
+      "status": 1,
+      "peak": 1.626,
+      "tilt": 0.2924,
+      "drift": 0.0075
+    },
+    "adaptive": {
+      "seed": 29047,
+      "ticks": 200,
+      "duration": 5,
+      "context": 1,
+      "action": 2,
+      "force": 59.657,
+      "status": 1,
+      "peak": 1.374,
+      "tilt": 0.294,
+      "drift": 0.00745
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.9110088766966444,
+      "y": -0.015443513427014548,
+      "switches": 13,
+      "ticks": 195
+    }
+  },
+  {
+    "base": {
+      "seed": 29048,
+      "ticks": 79,
+      "duration": 6,
+      "context": 3,
+      "action": 0,
+      "force": 144.33,
+      "status": -1,
+      "peak": 29.308,
+      "tilt": 29.3081,
+      "drift": 0.43881
+    },
+    "adaptive": {
+      "seed": 29048,
+      "ticks": 84,
+      "duration": 6,
+      "context": 3,
+      "action": 7,
+      "force": 144.33,
+      "status": -1,
+      "peak": 28.707,
+      "tilt": 28.7068,
+      "drift": 0.2436
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29049,
+      "ticks": 98,
+      "duration": 7,
+      "context": 1,
+      "action": 0,
+      "force": 101.185,
+      "status": -1,
+      "peak": 29.779,
+      "tilt": 29.7789,
+      "drift": 0.43348
+    },
+    "adaptive": {
+      "seed": 29049,
+      "ticks": 97,
+      "duration": 7,
+      "context": 1,
+      "action": 2,
+      "force": 101.185,
+      "status": -1,
+      "peak": 28.977,
+      "tilt": 28.9767,
+      "drift": 0.4207
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29050,
+      "ticks": 200,
+      "duration": 3,
+      "context": 0,
+      "action": 0,
+      "force": 100.522,
+      "status": 1,
+      "peak": 4.197,
+      "tilt": 0.4533,
+      "drift": 0.00205
+    },
+    "adaptive": {
+      "seed": 29050,
+      "ticks": 200,
+      "duration": 3,
+      "context": 0,
+      "action": 2,
+      "force": 100.522,
+      "status": 1,
+      "peak": 4.161,
+      "tilt": 0.4548,
+      "drift": 0.00171
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.9192647611194171,
+      "y": 0.05074870515835738,
+      "switches": 13,
+      "ticks": 192
+    }
+  },
+  {
+    "base": {
+      "seed": 29051,
+      "ticks": 200,
+      "duration": 4,
+      "context": 1,
+      "action": 0,
+      "force": 66.723,
+      "status": 1,
+      "peak": 1.562,
+      "tilt": 0.2806,
+      "drift": 0.01004
+    },
+    "adaptive": {
+      "seed": 29051,
+      "ticks": 200,
+      "duration": 4,
+      "context": 1,
+      "action": 2,
+      "force": 66.723,
+      "status": 1,
+      "peak": 1.321,
+      "tilt": 0.2798,
+      "drift": 0.01005
+    },
+    "gait": {
+      "arrived": false,
+      "x": 1.8986342401561893,
+      "y": -0.023553342410100084,
+      "switches": 13,
+      "ticks": 200
+    }
+  },
+  {
+    "base": {
+      "seed": 29052,
+      "ticks": 200,
+      "duration": 5,
+      "context": 1,
+      "action": 0,
+      "force": 91.667,
+      "status": 1,
+      "peak": 5.296,
+      "tilt": 0.1392,
+      "drift": 0.00168
+    },
+    "adaptive": {
+      "seed": 29052,
+      "ticks": 200,
+      "duration": 5,
+      "context": 1,
+      "action": 2,
+      "force": 91.667,
+      "status": 1,
+      "peak": 5.14,
+      "tilt": 0.1541,
+      "drift": 0.00157
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.915792370484899,
+      "y": 0.006015445805456801,
+      "switches": 13,
+      "ticks": 197
+    }
+  },
+  {
+    "base": {
+      "seed": 29053,
+      "ticks": 87,
+      "duration": 6,
+      "context": 0,
+      "action": 0,
+      "force": 101.765,
+      "status": -1,
+      "peak": 28.722,
+      "tilt": 28.7215,
+      "drift": 0.38162
+    },
+    "adaptive": {
+      "seed": 29053,
+      "ticks": 88,
+      "duration": 6,
+      "context": 0,
+      "action": 2,
+      "force": 101.765,
+      "status": -1,
+      "peak": 29.838,
+      "tilt": 29.8385,
+      "drift": 0.39646
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29054,
+      "ticks": 122,
+      "duration": 7,
+      "context": 1,
+      "action": 0,
+      "force": 94.285,
+      "status": -1,
+      "peak": 29.659,
+      "tilt": 29.659,
+      "drift": 0.40735
+    },
+    "adaptive": {
+      "seed": 29054,
+      "ticks": 119,
+      "duration": 7,
+      "context": 1,
+      "action": 2,
+      "force": 94.285,
+      "status": -1,
+      "peak": 28.742,
+      "tilt": 28.7424,
+      "drift": 0.38964
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29055,
+      "ticks": 93,
+      "duration": 3,
+      "context": 0,
+      "action": 0,
+      "force": 148.518,
+      "status": -1,
+      "peak": 29.624,
+      "tilt": 29.6243,
+      "drift": 0.39199
+    },
+    "adaptive": {
+      "seed": 29055,
+      "ticks": 93,
+      "duration": 3,
+      "context": 0,
+      "action": 2,
+      "force": 148.518,
+      "status": -1,
+      "peak": 29.158,
+      "tilt": 29.1578,
+      "drift": 0.38625
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29056,
+      "ticks": 82,
+      "duration": 4,
+      "context": 0,
+      "action": 0,
+      "force": 142.087,
+      "status": -1,
+      "peak": 29.853,
+      "tilt": 29.8531,
+      "drift": 0.39333
+    },
+    "adaptive": {
+      "seed": 29056,
+      "ticks": 82,
+      "duration": 4,
+      "context": 0,
+      "action": 2,
+      "force": 142.087,
+      "status": -1,
+      "peak": 29.311,
+      "tilt": 29.3106,
+      "drift": 0.38925
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29057,
+      "ticks": 109,
+      "duration": 5,
+      "context": 3,
+      "action": 0,
+      "force": 130.573,
+      "status": -1,
+      "peak": 29.692,
+      "tilt": 29.6919,
+      "drift": 0.44421
+    },
+    "adaptive": {
+      "seed": 29057,
+      "ticks": 200,
+      "duration": 5,
+      "context": 3,
+      "action": 7,
+      "force": 130.573,
+      "status": 1,
+      "peak": 17.885,
+      "tilt": 0.2654,
+      "drift": 0.05597
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.916079946386041,
+      "y": 0.06752145933156897,
+      "switches": 13,
+      "ticks": 197
+    }
+  },
+  {
+    "base": {
+      "seed": 29058,
+      "ticks": 117,
+      "duration": 6,
+      "context": 0,
+      "action": 0,
+      "force": 83.986,
+      "status": -1,
+      "peak": 29.098,
+      "tilt": 29.0984,
+      "drift": 0.38941
+    },
+    "adaptive": {
+      "seed": 29058,
+      "ticks": 116,
+      "duration": 6,
+      "context": 0,
+      "action": 2,
+      "force": 83.986,
+      "status": -1,
+      "peak": 28.814,
+      "tilt": 28.8138,
+      "drift": 0.38403
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29059,
+      "ticks": 108,
+      "duration": 7,
+      "context": 2,
+      "action": 0,
+      "force": 104.562,
+      "status": -1,
+      "peak": 28.375,
+      "tilt": 28.3754,
+      "drift": 0.45585
+    },
+    "adaptive": {
+      "seed": 29059,
+      "ticks": 106,
+      "duration": 7,
+      "context": 2,
+      "action": 2,
+      "force": 104.562,
+      "status": -1,
+      "peak": 27.891,
+      "tilt": 27.8912,
+      "drift": 0.45281
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29060,
+      "ticks": 200,
+      "duration": 3,
+      "context": 1,
+      "action": 0,
+      "force": 120.522,
+      "status": 1,
+      "peak": 8.176,
+      "tilt": 0.7088,
+      "drift": 0.00513
+    },
+    "adaptive": {
+      "seed": 29060,
+      "ticks": 200,
+      "duration": 3,
+      "context": 1,
+      "action": 2,
+      "force": 120.522,
+      "status": 1,
+      "peak": 8.162,
+      "tilt": 0.6998,
+      "drift": 0.005
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.912130576686286,
+      "y": 0.026111702916771118,
+      "switches": 13,
+      "ticks": 191
+    }
+  },
+  {
+    "base": {
+      "seed": 29061,
+      "ticks": 87,
+      "duration": 4,
+      "context": 1,
+      "action": 0,
+      "force": 137.214,
+      "status": -1,
+      "peak": 29.581,
+      "tilt": 29.5811,
+      "drift": 0.38532
+    },
+    "adaptive": {
+      "seed": 29061,
+      "ticks": 87,
+      "duration": 4,
+      "context": 1,
+      "action": 2,
+      "force": 137.214,
+      "status": -1,
+      "peak": 29.218,
+      "tilt": 29.2184,
+      "drift": 0.38277
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29062,
+      "ticks": 200,
+      "duration": 5,
+      "context": 2,
+      "action": 0,
+      "force": 117.747,
+      "status": 1,
+      "peak": 9.058,
+      "tilt": 0.811,
+      "drift": 0.01006
+    },
+    "adaptive": {
+      "seed": 29062,
+      "ticks": 200,
+      "duration": 5,
+      "context": 2,
+      "action": 0,
+      "force": 117.747,
+      "status": 1,
+      "peak": 9.058,
+      "tilt": 0.811,
+      "drift": 0.01006
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.9160193772669927,
+      "y": 0.07232464154815951,
+      "switches": 13,
+      "ticks": 196
+    }
+  },
+  {
+    "base": {
+      "seed": 29063,
+      "ticks": 200,
+      "duration": 6,
+      "context": 1,
+      "action": 0,
+      "force": 77.391,
+      "status": 1,
+      "peak": 5.195,
+      "tilt": 0.3994,
+      "drift": 0.01823
+    },
+    "adaptive": {
+      "seed": 29063,
+      "ticks": 200,
+      "duration": 6,
+      "context": 1,
+      "action": 2,
+      "force": 77.391,
+      "status": 1,
+      "peak": 5.06,
+      "tilt": 0.387,
+      "drift": 0.02062
+    },
+    "gait": {
+      "arrived": false,
+      "x": 1.9071807740274846,
+      "y": -0.07803647470096893,
+      "switches": 13,
+      "ticks": 200
+    }
+  },
+  {
+    "base": {
+      "seed": 29064,
+      "ticks": 83,
+      "duration": 7,
+      "context": 2,
+      "action": 0,
+      "force": 118.147,
+      "status": -1,
+      "peak": 28.804,
+      "tilt": 28.8039,
+      "drift": 0.43955
+    },
+    "adaptive": {
+      "seed": 29064,
+      "ticks": 83,
+      "duration": 7,
+      "context": 2,
+      "action": 0,
+      "force": 118.147,
+      "status": -1,
+      "peak": 28.804,
+      "tilt": 28.8039,
+      "drift": 0.43955
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29065,
+      "ticks": 200,
+      "duration": 3,
+      "context": 1,
+      "action": 0,
+      "force": 107.902,
+      "status": 1,
+      "peak": 4.377,
+      "tilt": 0.2666,
+      "drift": 0.00716
+    },
+    "adaptive": {
+      "seed": 29065,
+      "ticks": 200,
+      "duration": 3,
+      "context": 1,
+      "action": 2,
+      "force": 107.902,
+      "status": 1,
+      "peak": 4.347,
+      "tilt": 0.2689,
+      "drift": 0.00483
+    },
+    "gait": {
+      "arrived": false,
+      "x": 1.88740247067569,
+      "y": -0.051236343454664345,
+      "switches": 13,
+      "ticks": 200
+    }
+  },
+  {
+    "base": {
+      "seed": 29066,
+      "ticks": 200,
+      "duration": 4,
+      "context": 0,
+      "action": 0,
+      "force": 99.869,
+      "status": 1,
+      "peak": 5.853,
+      "tilt": 0.1697,
+      "drift": 0.00407
+    },
+    "adaptive": {
+      "seed": 29066,
+      "ticks": 200,
+      "duration": 4,
+      "context": 0,
+      "action": 2,
+      "force": 99.869,
+      "status": 1,
+      "peak": 5.881,
+      "tilt": 0.1482,
+      "drift": 0.00404
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.9123808546392245,
+      "y": 0.06063762492313257,
+      "switches": 13,
+      "ticks": 195
+    }
+  },
+  {
+    "base": {
+      "seed": 29067,
+      "ticks": 82,
+      "duration": 5,
+      "context": 0,
+      "action": 0,
+      "force": 139.871,
+      "status": -1,
+      "peak": 29.368,
+      "tilt": 29.3679,
+      "drift": 0.38378
+    },
+    "adaptive": {
+      "seed": 29067,
+      "ticks": 82,
+      "duration": 5,
+      "context": 0,
+      "action": 2,
+      "force": 139.871,
+      "status": -1,
+      "peak": 29.17,
+      "tilt": 29.1702,
+      "drift": 0.37995
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29068,
+      "ticks": 86,
+      "duration": 6,
+      "context": 0,
+      "action": 0,
+      "force": 97.565,
+      "status": -1,
+      "peak": 29.239,
+      "tilt": 29.2394,
+      "drift": 0.38444
+    },
+    "adaptive": {
+      "seed": 29068,
+      "ticks": 86,
+      "duration": 6,
+      "context": 0,
+      "action": 2,
+      "force": 97.565,
+      "status": -1,
+      "peak": 28.978,
+      "tilt": 28.9778,
+      "drift": 0.38059
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29069,
+      "ticks": 102,
+      "duration": 7,
+      "context": 1,
+      "action": 0,
+      "force": 93.76,
+      "status": -1,
+      "peak": 29.276,
+      "tilt": 29.2764,
+      "drift": 0.41225
+    },
+    "adaptive": {
+      "seed": 29069,
+      "ticks": 100,
+      "duration": 7,
+      "context": 1,
+      "action": 2,
+      "force": 93.76,
+      "status": -1,
+      "peak": 29.365,
+      "tilt": 29.3653,
+      "drift": 0.40131
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29070,
+      "ticks": 200,
+      "duration": 3,
+      "context": 1,
+      "action": 0,
+      "force": 89.274,
+      "status": 1,
+      "peak": 2.392,
+      "tilt": 0.2956,
+      "drift": 0.00227
+    },
+    "adaptive": {
+      "seed": 29070,
+      "ticks": 200,
+      "duration": 3,
+      "context": 1,
+      "action": 2,
+      "force": 89.274,
+      "status": 1,
+      "peak": 2.348,
+      "tilt": 0.2962,
+      "drift": 0.00224
+    },
+    "gait": {
+      "arrived": false,
+      "x": 1.909551791131929,
+      "y": -0.02471865547956527,
+      "switches": 13,
+      "ticks": 200
+    }
+  },
+  {
+    "base": {
+      "seed": 29071,
+      "ticks": 200,
+      "duration": 4,
+      "context": 1,
+      "action": 0,
+      "force": 90.687,
+      "status": 1,
+      "peak": 3.405,
+      "tilt": 0.3479,
+      "drift": 0.01038
+    },
+    "adaptive": {
+      "seed": 29071,
+      "ticks": 200,
+      "duration": 4,
+      "context": 1,
+      "action": 2,
+      "force": 90.687,
+      "status": 1,
+      "peak": 3.34,
+      "tilt": 0.35,
+      "drift": 0.00808
+    },
+    "gait": {
+      "arrived": false,
+      "x": 1.8535388666346533,
+      "y": 0.03470793348521394,
+      "switches": 13,
+      "ticks": 200
+    }
+  },
+  {
+    "base": {
+      "seed": 29072,
+      "ticks": 86,
+      "duration": 5,
+      "context": 0,
+      "action": 0,
+      "force": 113.696,
+      "status": -1,
+      "peak": 29.367,
+      "tilt": 29.3668,
+      "drift": 0.38646
+    },
+    "adaptive": {
+      "seed": 29072,
+      "ticks": 86,
+      "duration": 5,
+      "context": 0,
+      "action": 2,
+      "force": 113.696,
+      "status": -1,
+      "peak": 29.093,
+      "tilt": 29.0929,
+      "drift": 0.38246
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29073,
+      "ticks": 74,
+      "duration": 6,
+      "context": 1,
+      "action": 0,
+      "force": 136.077,
+      "status": -1,
+      "peak": 29.721,
+      "tilt": 29.721,
+      "drift": 0.40019
+    },
+    "adaptive": {
+      "seed": 29073,
+      "ticks": 74,
+      "duration": 6,
+      "context": 1,
+      "action": 2,
+      "force": 136.077,
+      "status": -1,
+      "peak": 29.177,
+      "tilt": 29.1773,
+      "drift": 0.39787
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29074,
+      "ticks": 112,
+      "duration": 7,
+      "context": 0,
+      "action": 0,
+      "force": 56.392,
+      "status": -1,
+      "peak": 28.963,
+      "tilt": 28.9631,
+      "drift": 0.38266
+    },
+    "adaptive": {
+      "seed": 29074,
+      "ticks": 113,
+      "duration": 7,
+      "context": 0,
+      "action": 2,
+      "force": 56.392,
+      "status": -1,
+      "peak": 29.214,
+      "tilt": 29.2136,
+      "drift": 0.386
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29075,
+      "ticks": 200,
+      "duration": 3,
+      "context": 1,
+      "action": 0,
+      "force": 112.106,
+      "status": 1,
+      "peak": 5.6,
+      "tilt": 0.155,
+      "drift": 0.00219
+    },
+    "adaptive": {
+      "seed": 29075,
+      "ticks": 200,
+      "duration": 3,
+      "context": 1,
+      "action": 2,
+      "force": 112.106,
+      "status": 1,
+      "peak": 5.527,
+      "tilt": 0.1632,
+      "drift": 0.0021
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.9138194729637994,
+      "y": 0.01246079984939407,
+      "switches": 13,
+      "ticks": 195
+    }
+  },
+  {
+    "base": {
+      "seed": 29076,
+      "ticks": 153,
+      "duration": 4,
+      "context": 3,
+      "action": 0,
+      "force": 128.324,
+      "status": -1,
+      "peak": 29.665,
+      "tilt": 29.6645,
+      "drift": 0.4441
+    },
+    "adaptive": {
+      "seed": 29076,
+      "ticks": 200,
+      "duration": 4,
+      "context": 3,
+      "action": 3,
+      "force": 128.324,
+      "status": 1,
+      "peak": 11.623,
+      "tilt": 0.336,
+      "drift": 0.07262
+    },
+    "gait": {
+      "arrived": false,
+      "x": 1.8795756800129093,
+      "y": -0.07679231151320981,
+      "switches": 13,
+      "ticks": 200
+    }
+  },
+  {
+    "base": {
+      "seed": 29077,
+      "ticks": 121,
+      "duration": 5,
+      "context": 0,
+      "action": 0,
+      "force": 72.604,
+      "status": -1,
+      "peak": 28.998,
+      "tilt": 28.9984,
+      "drift": 0.38401
+    },
+    "adaptive": {
+      "seed": 29077,
+      "ticks": 122,
+      "duration": 5,
+      "context": 0,
+      "action": 2,
+      "force": 72.604,
+      "status": -1,
+      "peak": 29.315,
+      "tilt": 29.3148,
+      "drift": 0.3882
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29078,
+      "ticks": 103,
+      "duration": 6,
+      "context": 2,
+      "action": 0,
+      "force": 102.589,
+      "status": -1,
+      "peak": 28.52,
+      "tilt": 28.5203,
+      "drift": 0.45651
+    },
+    "adaptive": {
+      "seed": 29078,
+      "ticks": 102,
+      "duration": 6,
+      "context": 2,
+      "action": 2,
+      "force": 102.589,
+      "status": -1,
+      "peak": 28.46,
+      "tilt": 28.4605,
+      "drift": 0.45226
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29079,
+      "ticks": 83,
+      "duration": 7,
+      "context": 0,
+      "action": 0,
+      "force": 98.267,
+      "status": -1,
+      "peak": 29.325,
+      "tilt": 29.3248,
+      "drift": 0.38981
+    },
+    "adaptive": {
+      "seed": 29079,
+      "ticks": 83,
+      "duration": 7,
+      "context": 0,
+      "action": 2,
+      "force": 98.267,
+      "status": -1,
+      "peak": 29.073,
+      "tilt": 29.0731,
+      "drift": 0.38627
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29080,
+      "ticks": 200,
+      "duration": 3,
+      "context": 0,
+      "action": 0,
+      "force": 71.828,
+      "status": 1,
+      "peak": 1.72,
+      "tilt": 0.3498,
+      "drift": 0.00237
+    },
+    "adaptive": {
+      "seed": 29080,
+      "ticks": 200,
+      "duration": 3,
+      "context": 0,
+      "action": 2,
+      "force": 71.828,
+      "status": 1,
+      "peak": 1.687,
+      "tilt": 0.3487,
+      "drift": 0.0023
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.9195990835200791,
+      "y": 0.0612187557519816,
+      "switches": 13,
+      "ticks": 194
+    }
+  },
+  {
+    "base": {
+      "seed": 29081,
+      "ticks": 200,
+      "duration": 4,
+      "context": 0,
+      "action": 0,
+      "force": 86.934,
+      "status": 1,
+      "peak": 7.716,
+      "tilt": 0.0636,
+      "drift": 0.00401
+    },
+    "adaptive": {
+      "seed": 29081,
+      "ticks": 200,
+      "duration": 4,
+      "context": 0,
+      "action": 2,
+      "force": 86.934,
+      "status": 1,
+      "peak": 7.577,
+      "tilt": 0.0972,
+      "drift": 0.00471
+    },
+    "gait": {
+      "arrived": false,
+      "x": 1.8955636596065395,
+      "y": -0.009956315310720689,
+      "switches": 12,
+      "ticks": 200
+    }
+  },
+  {
+    "base": {
+      "seed": 29082,
+      "ticks": 200,
+      "duration": 5,
+      "context": 2,
+      "action": 0,
+      "force": 58.204,
+      "status": 1,
+      "peak": 2.0,
+      "tilt": 0.37,
+      "drift": 0.00136
+    },
+    "adaptive": {
+      "seed": 29082,
+      "ticks": 200,
+      "duration": 5,
+      "context": 2,
+      "action": 2,
+      "force": 58.204,
+      "status": 1,
+      "peak": 1.894,
+      "tilt": 0.3724,
+      "drift": 0.00109
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.915825415040525,
+      "y": 0.0848879238463372,
+      "switches": 13,
+      "ticks": 192
+    }
+  },
+  {
+    "base": {
+      "seed": 29083,
+      "ticks": 86,
+      "duration": 6,
+      "context": 2,
+      "action": 0,
+      "force": 119.265,
+      "status": -1,
+      "peak": 29.161,
+      "tilt": 29.1608,
+      "drift": 0.4313
+    },
+    "adaptive": {
+      "seed": 29083,
+      "ticks": 86,
+      "duration": 6,
+      "context": 2,
+      "action": 2,
+      "force": 119.265,
+      "status": -1,
+      "peak": 29.536,
+      "tilt": 29.5359,
+      "drift": 0.43101
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29084,
+      "ticks": 98,
+      "duration": 7,
+      "context": 2,
+      "action": 0,
+      "force": 97.817,
+      "status": -1,
+      "peak": 28.84,
+      "tilt": 28.8397,
+      "drift": 0.43308
+    },
+    "adaptive": {
+      "seed": 29084,
+      "ticks": 98,
+      "duration": 7,
+      "context": 2,
+      "action": 2,
+      "force": 97.817,
+      "status": -1,
+      "peak": 29.604,
+      "tilt": 29.6041,
+      "drift": 0.44254
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29085,
+      "ticks": 200,
+      "duration": 3,
+      "context": 0,
+      "action": 0,
+      "force": 90.364,
+      "status": 1,
+      "peak": 4.472,
+      "tilt": 0.2325,
+      "drift": 0.00106
+    },
+    "adaptive": {
+      "seed": 29085,
+      "ticks": 200,
+      "duration": 3,
+      "context": 0,
+      "action": 2,
+      "force": 90.364,
+      "status": 1,
+      "peak": 4.433,
+      "tilt": 0.2325,
+      "drift": 0.00116
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.9113874578519428,
+      "y": 0.03625140908446427,
+      "switches": 13,
+      "ticks": 192
+    }
+  },
+  {
+    "base": {
+      "seed": 29086,
+      "ticks": 82,
+      "duration": 4,
+      "context": 0,
+      "action": 0,
+      "force": 138.068,
+      "status": -1,
+      "peak": 29.589,
+      "tilt": 29.5888,
+      "drift": 0.3902
+    },
+    "adaptive": {
+      "seed": 29086,
+      "ticks": 82,
+      "duration": 4,
+      "context": 0,
+      "action": 2,
+      "force": 138.068,
+      "status": -1,
+      "peak": 29.251,
+      "tilt": 29.2506,
+      "drift": 0.38509
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29087,
+      "ticks": 128,
+      "duration": 5,
+      "context": 0,
+      "action": 0,
+      "force": 81.816,
+      "status": -1,
+      "peak": 29.178,
+      "tilt": 29.1783,
+      "drift": 0.38445
+    },
+    "adaptive": {
+      "seed": 29087,
+      "ticks": 128,
+      "duration": 5,
+      "context": 0,
+      "action": 2,
+      "force": 81.816,
+      "status": -1,
+      "peak": 28.687,
+      "tilt": 28.6869,
+      "drift": 0.37775
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29088,
+      "ticks": 92,
+      "duration": 6,
+      "context": 2,
+      "action": 0,
+      "force": 131.415,
+      "status": -1,
+      "peak": 29.284,
+      "tilt": 29.2843,
+      "drift": 0.40182
+    },
+    "adaptive": {
+      "seed": 29088,
+      "ticks": 91,
+      "duration": 6,
+      "context": 2,
+      "action": 2,
+      "force": 131.415,
+      "status": -1,
+      "peak": 29.179,
+      "tilt": 29.1789,
+      "drift": 0.39234
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29089,
+      "ticks": 200,
+      "duration": 7,
+      "context": 1,
+      "action": 0,
+      "force": 68.264,
+      "status": 1,
+      "peak": 6.864,
+      "tilt": 0.2388,
+      "drift": 0.00772
+    },
+    "adaptive": {
+      "seed": 29089,
+      "ticks": 200,
+      "duration": 7,
+      "context": 1,
+      "action": 2,
+      "force": 68.264,
+      "status": 1,
+      "peak": 6.839,
+      "tilt": 0.2141,
+      "drift": 0.00795
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.9102492895236678,
+      "y": 0.05208765242135811,
+      "switches": 13,
+      "ticks": 192
+    }
+  },
+  {
+    "base": {
+      "seed": 29090,
+      "ticks": 200,
+      "duration": 3,
+      "context": 1,
+      "action": 0,
+      "force": 102.377,
+      "status": 1,
+      "peak": 2.533,
+      "tilt": 0.3785,
+      "drift": 0.00303
+    },
+    "adaptive": {
+      "seed": 29090,
+      "ticks": 200,
+      "duration": 3,
+      "context": 1,
+      "action": 2,
+      "force": 102.377,
+      "status": 1,
+      "peak": 2.449,
+      "tilt": 0.3782,
+      "drift": 0.00287
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.9123342142328092,
+      "y": 0.05917521916318055,
+      "switches": 13,
+      "ticks": 192
+    }
+  },
+  {
+    "base": {
+      "seed": 29091,
+      "ticks": 200,
+      "duration": 4,
+      "context": 1,
+      "action": 0,
+      "force": 63.94,
+      "status": 1,
+      "peak": 1.857,
+      "tilt": 0.2766,
+      "drift": 0.00595
+    },
+    "adaptive": {
+      "seed": 29091,
+      "ticks": 200,
+      "duration": 4,
+      "context": 1,
+      "action": 2,
+      "force": 63.94,
+      "status": 1,
+      "peak": 1.671,
+      "tilt": 0.2799,
+      "drift": 0.00446
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.917594843980733,
+      "y": 0.043023217373057594,
+      "switches": 13,
+      "ticks": 192
+    }
+  },
+  {
+    "base": {
+      "seed": 29092,
+      "ticks": 200,
+      "duration": 5,
+      "context": 0,
+      "action": 0,
+      "force": 66.634,
+      "status": 1,
+      "peak": 5.98,
+      "tilt": 0.3995,
+      "drift": 0.00209
+    },
+    "adaptive": {
+      "seed": 29092,
+      "ticks": 200,
+      "duration": 5,
+      "context": 0,
+      "action": 2,
+      "force": 66.634,
+      "status": 1,
+      "peak": 5.934,
+      "tilt": 0.3977,
+      "drift": 0.00209
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.913485123223801,
+      "y": 0.0034236664143459947,
+      "switches": 13,
+      "ticks": 192
+    }
+  },
+  {
+    "base": {
+      "seed": 29093,
+      "ticks": 200,
+      "duration": 6,
+      "context": 0,
+      "action": 0,
+      "force": 68.29,
+      "status": 1,
+      "peak": 8.374,
+      "tilt": 0.1328,
+      "drift": 0.00324
+    },
+    "adaptive": {
+      "seed": 29093,
+      "ticks": 200,
+      "duration": 6,
+      "context": 0,
+      "action": 2,
+      "force": 68.29,
+      "status": 1,
+      "peak": 8.446,
+      "tilt": 0.0295,
+      "drift": 0.00475
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.914080349224911,
+      "y": -0.0020210527917949844,
+      "switches": 13,
+      "ticks": 196
+    }
+  },
+  {
+    "base": {
+      "seed": 29094,
+      "ticks": 118,
+      "duration": 7,
+      "context": 2,
+      "action": 0,
+      "force": 82.042,
+      "status": -1,
+      "peak": 29.331,
+      "tilt": 29.3313,
+      "drift": 0.43964
+    },
+    "adaptive": {
+      "seed": 29094,
+      "ticks": 200,
+      "duration": 7,
+      "context": 2,
+      "action": 5,
+      "force": 82.042,
+      "status": 1,
+      "peak": 18.351,
+      "tilt": 0.2932,
+      "drift": 0.0344
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.9155548293081377,
+      "y": -0.02691275356562824,
+      "switches": 13,
+      "ticks": 194
+    }
+  },
+  {
+    "base": {
+      "seed": 29095,
+      "ticks": 200,
+      "duration": 3,
+      "context": 0,
+      "action": 0,
+      "force": 106.659,
+      "status": 1,
+      "peak": 4.172,
+      "tilt": 0.4566,
+      "drift": 0.00141
+    },
+    "adaptive": {
+      "seed": 29095,
+      "ticks": 200,
+      "duration": 3,
+      "context": 0,
+      "action": 2,
+      "force": 106.659,
+      "status": 1,
+      "peak": 4.127,
+      "tilt": 0.4516,
+      "drift": 0.00148
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.9153010750866437,
+      "y": -0.017443003389627135,
+      "switches": 13,
+      "ticks": 196
+    }
+  },
+  {
+    "base": {
+      "seed": 29096,
+      "ticks": 200,
+      "duration": 4,
+      "context": 1,
+      "action": 0,
+      "force": 75.903,
+      "status": 1,
+      "peak": 2.735,
+      "tilt": 0.2702,
+      "drift": 0.00062
+    },
+    "adaptive": {
+      "seed": 29096,
+      "ticks": 200,
+      "duration": 4,
+      "context": 1,
+      "action": 2,
+      "force": 75.903,
+      "status": 1,
+      "peak": 2.625,
+      "tilt": 0.2714,
+      "drift": 0.00057
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.9122441266455366,
+      "y": 0.04270332139036174,
+      "switches": 13,
+      "ticks": 197
+    }
+  },
+  {
+    "base": {
+      "seed": 29097,
+      "ticks": 102,
+      "duration": 5,
+      "context": 0,
+      "action": 0,
+      "force": 88.656,
+      "status": -1,
+      "peak": 29.346,
+      "tilt": 29.3462,
+      "drift": 0.38509
+    },
+    "adaptive": {
+      "seed": 29097,
+      "ticks": 102,
+      "duration": 5,
+      "context": 0,
+      "action": 2,
+      "force": 88.656,
+      "status": -1,
+      "peak": 29.139,
+      "tilt": 29.1386,
+      "drift": 0.38221
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29098,
+      "ticks": 92,
+      "duration": 6,
+      "context": 1,
+      "action": 0,
+      "force": 120.771,
+      "status": -1,
+      "peak": 29.618,
+      "tilt": 29.6177,
+      "drift": 0.41209
+    },
+    "adaptive": {
+      "seed": 29098,
+      "ticks": 91,
+      "duration": 6,
+      "context": 1,
+      "action": 2,
+      "force": 120.771,
+      "status": -1,
+      "peak": 28.932,
+      "tilt": 28.9323,
+      "drift": 0.39888
+    },
+    "gait": null
+  },
+  {
+    "base": {
+      "seed": 29099,
+      "ticks": 200,
+      "duration": 7,
+      "context": 1,
+      "action": 0,
+      "force": 59.226,
+      "status": 1,
+      "peak": 5.574,
+      "tilt": 0.2118,
+      "drift": 0.01149
+    },
+    "adaptive": {
+      "seed": 29099,
+      "ticks": 200,
+      "duration": 7,
+      "context": 1,
+      "action": 2,
+      "force": 59.226,
+      "status": 1,
+      "peak": 5.519,
+      "tilt": 0.2079,
+      "drift": 0.01012
+    },
+    "gait": {
+      "arrived": true,
+      "x": 1.91120130580675,
+      "y": 0.06253225456956896,
+      "switches": 12,
+      "ticks": 191
+    }
+  }
+]
