@@ -1,0 +1,81 @@
+{
+  "layout": "021",
+  "case": "normal",
+  "balance": {
+    "seed": 16000,
+    "steps": 200,
+    "status": 1,
+    "force_N": 64.891,
+    "peak_deg": 3.5944,
+    "final_deg": 0.2728,
+    "drift_cm": 0.5379
+  },
+  "trace": [
+    {
+      "step": 11,
+      "centres_m": {
+        "0": [
+          0.18,
+          0.14
+        ],
+        "1": [
+          0.18,
+          -0.14
+        ],
+        "2": [
+          0.18,
+          0.0
+        ]
+      }
+    },
+    {
+      "step": 257,
+      "centres_m": {
+        "0": [
+          0.32,
+          0.14
+        ],
+        "1": [
+          0.18,
+          -0.14
+        ],
+        "2": [
+          0.18,
+          0.0
+        ]
+      }
+    },
+    {
+      "item": 0,
+      "arm": -1,
+      "lift_m": 0.12974890245363402,
+      "error_m": 0.0
+    },
+    {
+      "step": 533,
+      "centres_m": {
+        "0": [
+          0.32,
+          0.14
+        ],
+        "1": [
+          0.32,
+          -0.14
+        ],
+        "2": [
+          0.18,
+          0.0
+        ]
+      }
+    },
+    {
+      "item": 1,
+      "arm": 1,
+      "lift_m": 0.1296986496553334,
+      "error_m": 0.0
+    }
+  ],
+  "events": "Display: V20 START layout=021\nDisplay: BALANCE frame=55 tilt=1.2252 drift=1.4985 force=64.89 status=0\nDisplay: BALANCE frame=200 tilt=0.2728 drift=0.5379 force=0.00 status=1\nDisplay: V20 RECOVERED\nDisplay: V20 HOLD walk=2.010\nDisplay: V20 RESUME walk=2.010\nDisplay: LAB11 ARRIVED\nDisplay: V20 AT TABLE\nDisplay: CELL END phase=8 scans=3 steps=534",
+  "seconds": 44.71,
+  "result": "two placements verified"
+}

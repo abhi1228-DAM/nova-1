@@ -1,5 +1,17 @@
 # NOVA-1 · Humanoid robotics simulation
 
+**[V2.0 · Unified Unreal mission](unreal/Lab11/V2.0.md)**
+
+Recover from a push, wait for a moving barrier, walk to the workbench and sort two objects in one Unreal session. The HUD shows the current stage and camera scan count.
+
+![NOVA-1 during a safety hold](unreal/Lab11/Evidence/V20/hold20.png)
+
+On the configured Mac, run this command from the repository root.
+
+    bash unreal/Lab11/Run20.command demo
+
+[Mission evidence](unreal/Lab11/Evidence/V20/) · [Controller and simulation limits](unreal/Lab11/V2.0.md#boundaries)
+
 **[V1.19 · RGB workcell and wider balance variant](unreal/Lab11/V1.19.md)** — Run two contact-based placements in Unreal or reproduce the original 129.78 N push with a wider pelvis. On the configured Mac run `bash unreal/Lab11/Run19.command all` from the repository root.
 
 **[V1.16 · Live Unreal balance](unreal/Lab11/V1.16.md)** — An eight-joint MuJoCo biped drives the Unreal robot during a push. Includes paired tests, measured recoveries and a recorded failure.
@@ -22,7 +34,7 @@
 
 ![NOVA-1 approaching the workcell along the raised walkway](unreal/Lab11/Evidence/walk32.png)
 
-[Run the Unreal project](unreal/Lab11/) · [Browser demo guide](Browser-Demo.md) · [Mission events](unreal/Lab11/Evidence/fetch.log)
+[Run the Unreal project](unreal/Lab11/) · [Mission events](unreal/Lab11/Evidence/fetch.log)
 
 ## What changed when the barrier moved?
 
@@ -45,10 +57,6 @@ python3 Tools/verify_fetch.py Evidence/fetch.log
 
 The overhead depth camera sees selected props. The detector uses known heights and a calibrated pickup area. The planner picks from preset offsets after one scan. Walking and grasping are kinematic. These three cases do not establish dynamic balance, collision safety or real-world performance.
 
-## Future Unreal experiment · Dynamic obstacles
+## Dynamic obstacle follow-up
 
-Move the barrier **after** the first step. Compare the existing single scan with repeated depth checks. Record stopping distance, minimum clearance, missed stops and unnecessary stops. Start with stop-and-wait before adding replanning.
-
-## Browser simulation
-
-The independent [browser demo](index.html) explores tabletop commands, rule-based risk checks and fault injection. Open the file locally or follow the [browser guide](Browser-Demo.md). No hardware is required.
+V2.0 uses repeated depth checks and pauses at the scripted gate. Future tests should measure clearance, missed stops and unnecessary stops on unfamiliar trajectories.

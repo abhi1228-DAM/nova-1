@@ -49,6 +49,9 @@ private:
  double WalkTime=0;
  bool Walking=true,Recording=false;
  TArray<int32> Demo;
+ bool Unified=false,GateFault=false;
+ int Stage20=0;
+ void MissionStep(double dt);
  FString CellToken,CellLabel=TEXT("INITIALISING");
  UStaticMeshComponent* Jaws[2]={};
  UStaticMeshComponent* Brace=nullptr;

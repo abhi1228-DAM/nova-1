@@ -197,6 +197,22 @@ void ANovaTask::BeginPlay(){
  }
  if(FParse::Param(FCommandLine::Get(),TEXT("WideBrace")))Brace=block(FVector(-161,0,111),FVector(13,41,9),metal);
  ResetTask();
+ Unified=FParse::Param(FCommandLine::Get(),TEXT("Unified"));
+ if(Unified){
+    GateFault=FParse::Param(FCommandLine::Get(),TEXT("JamGate"));
+    FString layout;
+    FParse::Value(FCommandLine::Get(),TEXT("Layout="),layout);
+    if(CellToken!=BalanceToken || CellToken.Len()!=24 || layout.Len()!=3 ||
+       !layout.Contains(TEXT("0")) || !layout.Contains(TEXT("1")) || !layout.Contains(TEXT("2")) ||
+       !LabCam || !Barrier || !Sensor || Brace){
+        UE_LOG(LogTemp,Warning,TEXT("V20 INVALID CONFIG"));
+        FPlatformMisc::RequestExit(false);return;
+    }
+    for(int i=0;i<3;i++)Objects[layout[i]-'0']->SetWorldLocation(FVector(18,(i-1)*14,117));
+    for(auto* jaw:Jaws)jaw->SetVisibility(false);
+    ViewPos=LabCam->GetActorLocation();ViewRot=LabCam->GetActorQuat();
+    UE_LOG(LogTemp,Display,TEXT("V20 START layout=%s"),*layout);
+ }
 }
 void ANovaTask::ResetTask(){
  for(int i=0;i<3;i++){AtGoal[i]=false;Objects[i]->SetWorldLocation(Station(i,0));}
@@ -236,6 +252,7 @@ FVector ANovaTask::Arm(int side,FVector goal,double grip){
 }
 void ANovaTask::Tick(float dt){
  Super::Tick(dt);
+ if(Unified){MissionStep(dt);return;}
  if(!CellToken.IsEmpty()){CellStep(dt);return;}
  if(!BalanceToken.IsEmpty()){BalanceStep(dt);return;}
  if(!Objects[2])return;
@@ -509,6 +526,21 @@ void ANovaTask::Tick(float dt){
 void ANovaHUD::DrawHUD(){
  Super::DrawHUD();
  auto* m=GetWorld()->GetAuthGameMode<ANovaTask>();if(!m||!Canvas)return;
+ if(m->Unified){
+    const TCHAR* stageNames[]={TEXT("01    STABILISE"),TEXT("02    WALK"),TEXT("03    SORT"),TEXT("STOPPED")};
+    const bool warning=m->Waiting || m->Stage20==3 || m->BalanceResult<0;
+    const FLinearColor accent=warning?FLinearColor(1,.4,.1):FLinearColor(.12,.93,.78);
+    DrawRect(FLinearColor(.006,.015,.026,.95),24,24,357,126);
+    DrawRect(accent,24,24,4,126);
+    DrawText(TEXT("NOVA-1    /    V2.0     +     MISSION"),accent,43,36,nullptr,1.15);
+    DrawText(stageNames[m->Stage20],FLinearColor::White,43,62,nullptr,1.35);
+    FString detail=m->CellLabel;
+    if(m->Stage20==0)detail=FString::Printf(TEXT("Tilt %.2f deg    Push %.1f N"),m->TiltDeg,m->PushN);
+    if(m->Stage20==1)detail=m->Waiting?TEXT("AEGIS   /   HOLD"):TEXT("DEPTH   /   CLEAR");
+    DrawText(detail,accent,43,91,nullptr,1.1);
+    DrawText(FString::Printf(TEXT("Balance %d/200    RGB scans %d"),m->BalanceTick,m->CellScan),FLinearColor::White,43,118);
+    return;
+ }
  if(!m->CellToken.IsEmpty()){
     DrawRect(FLinearColor(.006,.017,.032,.94),22,22,360,103);
     DrawText(TEXT("NOVA 1.19   /   RGB WORKCELL"),FLinearColor(.1,.94,.78),38,35,nullptr,1.15);
@@ -651,7 +683,7 @@ bool ANovaTask::Scan(bool monitor){
  ox/=barriers;oy/=barriers;
  if(FMath::Abs(ox+96)>1)return false;
  if(monitor && FMath::Abs(Route-oy)<34)return false;
- if(monitor && Mission==4)return true;
+ if(monitor && (Mission==4 || Unified))return true;
  for(int j=0;j<112;){
     if(!columns[j].Count){j++;continue;}
     FShape obj;
@@ -709,7 +741,7 @@ void ANovaTask::BalanceStep(double dt){
  if(!BalanceTick && LabCam){
     if(Barrier)Barrier->SetVisibility(false);
     FVector eye(225,-296,177);
-    LabCam->SetActorLocationAndRotation(eye,(FVector(-161,0,104)-eye).Rotation());
+    LabCam->SetActorLocationAndRotation(eye,(FVector(Unified?-192.:-161.,0,104)-eye).Rotation());
  }
  BalanceClock=FMath::Min(.04,BalanceClock+dt);
  if(BalanceClock<.02)return;
@@ -731,7 +763,7 @@ void ANovaTask::BalanceStep(double dt){
     int j=i<10?0:i-9;
     const double* b=data+5+7*j;
     // Reflect the lateral axis between MuJoCo and Unreal, metres to cm.
-    const FVector dest(-161+100*b[0],-100*b[1],30+100*b[2]);
+    const FVector dest((Unified?-192.:-161.)+100*b[0],-100*b[1],30+100*b[2]);
     const FQuat rotation(-b[4],b[5],-b[6],b[3]);
     const FVector pivot(0,j==0?0.:(j<=3?-11.7:11.7),j==0?111.:(j%3==1?111.:j%3==2?78.:38.));
     if(i==0 && Brace)Brace->SetWorldLocationAndRotation(dest,rotation);
@@ -804,4 +836,60 @@ void ANovaTask::CellStep(double dt){
  }
  if(!IFileManager::Get().Delete(*path,true)){stop();return;}
  CellFrame++;CellTime-=.02;CellWait=0;
+}
+
+// Unified mission: keep one world and one clock for stage transitions.
+void ANovaTask::MissionStep(double dt){
+ auto halt=[&](const TCHAR* reason){
+    Stage20=3;CellLabel=reason;CellWait=0;
+    UE_LOG(LogTemp,Warning,TEXT("V20 STOP %s"),reason);
+ };
+ if(Stage20==3){CellWait+=dt;if(CellWait>1.5)FPlatformMisc::RequestExit(false);return;}
+ if(Stage20==0){
+    if(!BalanceResult){BalanceStep(dt);return;}
+    if(BalanceResult!=1 || BalanceTick!=200){halt(TEXT("BALANCE"));return;}
+    BalanceWait+=dt;
+    if(BalanceWait<.6)return;
+    Stage20=1;Mission=2;WalkTime=0;Checking=0;GateTime=0;HoldSeconds=0;Waiting=false;
+    Barrier->SetVisibility(true);
+    Sensor->CaptureSource=ESceneCaptureSource::SCS_SceneDepth;
+    Sensor->OrthoWidth=256;
+    Sensor->SetWorldLocation(FVector(-48,0,260));
+    Route=-24;
+    UE_LOG(LogTemp,Display,TEXT("V20 RECOVERED"));
+    return;
+ }
+ if(Stage20==1){
+    const double step=FMath::Min(.06,dt);
+    if(WalkTime>=2.)GateTime+=step;
+    auto gate=[&](double t){return 15.*(1.-Ease(t/.45)+(GateFault?0.:Ease((t-2.)/.45)));};
+    Barrier->SetWorldLocation(FVector(-96,gate(GateTime),43));
+    Checking-=step;
+    if(Checking<=0){
+        Checking=.1;
+        bool clear=Scan(true);
+        if(clear && GateTime>0){
+            for(int i=1;i<=20;++i){
+                if(FMath::Abs(Route-gate(GateTime+.02*i))<34){clear=false;break;}
+            }
+        }
+        if(Waiting==clear){
+            UE_LOG(LogTemp,Display,TEXT("V20 %s walk=%.3f"),clear?TEXT("RESUME"):TEXT("HOLD"),WalkTime);
+            if(!clear)FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports/hold20.png"),true,false);
+        }
+        Waiting=!clear;
+    }
+    if(Waiting){HoldSeconds+=step;if(HoldSeconds>4.)halt(TEXT("ROUTE"));return;}
+    HoldSeconds=0;Walk(step);
+    if(Mission==3){
+        Stage20=2;
+        Sensor->CaptureSource=ESceneCaptureSource::SCS_SceneColorHDR;
+        Sensor->OrthoWidth=64;
+        Sensor->SetWorldLocation(FVector(25,0,260));
+        for(auto* jaw:Jaws)jaw->SetVisibility(true);
+        UE_LOG(LogTemp,Display,TEXT("V20 AT TABLE"));
+    }
+    return;
+ }
+ CellStep(dt);
 }
