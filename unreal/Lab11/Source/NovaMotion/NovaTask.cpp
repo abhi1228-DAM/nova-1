@@ -199,6 +199,7 @@ void ANovaTask::BeginPlay(){
  ResetTask();
  Unified=FParse::Param(FCommandLine::Get(),TEXT("Unified"));
  if(Unified){
+    Adaptive22=FParse::Param(FCommandLine::Get(),TEXT("Adaptive22"));
     Learned21=FParse::Param(FCommandLine::Get(),TEXT("Learned21"));
     GateFault=FParse::Param(FCommandLine::Get(),TEXT("JamGate"));
     FString layout;
@@ -533,12 +534,16 @@ void ANovaHUD::DrawHUD(){
     const FLinearColor accent=warning?FLinearColor(1,.4,.1):FLinearColor(.12,.93,.78);
     DrawRect(FLinearColor(.006,.015,.026,.95),24,24,357,126);
     DrawRect(accent,24,24,4,126);
-    DrawText(m->Learned21?TEXT("NOVA-1   /   V2.1   LEARNED GAIT"):TEXT("NOVA-1    /    V2.0     +     MISSION"),accent,43,36,nullptr,1.15);
+    DrawText(m->Adaptive22?TEXT("NOVA-1   /   V2.2   RECOVERY"):m->Learned21?TEXT("NOVA-1   /   V2.1   LEARNED GAIT"):TEXT("NOVA-1    /    V2.0     +     MISSION"),accent,43,36,nullptr,1.15);
     DrawText(stageNames[m->Stage20],FLinearColor::White,43,62,nullptr,1.35);
     FString detail=m->CellLabel;
     if(m->Stage20==0)detail=FString::Printf(TEXT("Tilt %.2f deg    Push %.1f N"),m->TiltDeg,m->PushN);
     if(m->Stage20==1)detail=m->Waiting?TEXT("AEGIS   /   HOLD"):TEXT("DEPTH   /   CLEAR");
     if(m->Learned21 && m->Stage20==1 && !m->Waiting)detail=FString::Printf(TEXT("GAIT   /   %.2f m"),m->WalkTime);
+    if(m->Adaptive22 && m->Stage20==1 && !m->Waiting){
+        if(m->Force22>0.)detail=FString::Printf(TEXT("PUSH   /   %.1f N"),m->Force22);
+        else if(m->Correcting22)detail=FString::Printf(TEXT("ADAPTING   /   %.2f m"),m->WalkTime);
+    }
     DrawText(detail,accent,43,91,nullptr,1.1);
     DrawText(FString::Printf(TEXT("Balance %d/200    RGB scans %d"),m->BalanceTick,m->CellScan),FLinearColor::White,43,118);
     return;
@@ -787,7 +792,8 @@ void ANovaTask::CellStep(double dt){
     UE_LOG(LogTemp,Warning,TEXT("CELL STOP frame=%d"),CellFrame);
     CellLabel=TEXT("STOPPED");CellDone=true;CellWait=0;
  };
- if(CellWait>15 || CellToken.Len()!=24 || !Sensor || !Jaws[0]){stop();return;}
+ const double waitLimit = (Adaptive22 && CellLabel==TEXT("SCAN / RGB")) ? 60. : 15.;
+ if(CellWait>waitLimit || CellToken.Len()!=24 || !Sensor || !Jaws[0]){stop();return;}
  for(int i=0;i<24;++i)if(!FChar::IsHexDigit(CellToken[i])){stop();return;}
  CellTime=FMath::Min(.04,CellTime+dt);
  if(CellTime<.02 || (CellFrame==0 && CellWait<1.5))return;
@@ -918,9 +924,10 @@ bool ANovaTask::Advance21(double dt){
  const FString file=FPaths::ProjectDir()/TEXT("Reports")/(BalanceToken+TEXT(".stride"));
  if(!FPaths::FileExists(file))return true;
  TArray<uint8> bytes;
- double d[53];
- if(!FFileHelper::LoadFileToArray(bytes,*file)||bytes.Num()!=sizeof(d))return false;
- FMemory::Memcpy(d,bytes.GetData(),sizeof(d));
+ double d[57]={};
+ const int32 expectedBytes=(Adaptive22?57:53)*int32(sizeof(double));
+ if(!FFileHelper::LoadFileToArray(bytes,*file)||bytes.Num()!=expectedBytes)return false;
+ FMemory::Memcpy(d,bytes.GetData(),expectedBytes);
  for(double x:d)if(!FMath::IsFinite(x))return false;
  if(d[0]!=Frame21+1||d[0]>200||d[1]<-.12||d[1]>1.97||FMath::Abs(d[2])>.36||
     (d[3]!=0 && d[3]!=1) || d[1]!=d[4] || d[2]!=d[5])return false;
@@ -936,6 +943,18 @@ bool ANovaTask::Advance21(double dt){
     FQuat rotation(-b[4],b[5],-b[6],b[3]);
     FVector pivot(0,j==0?0.:(j<=3?-11.7:11.7),j==0?111.:(j%3==1?111.:j%3==2?78.:38.));
     Parts[i]->SetWorldLocationAndRotation(dest-rotation.RotateVector(pivot),rotation);
+ }
+ if(Adaptive22){
+    if(d[53]<0 || d[53]>56. || FMath::Abs(d[54])>.081 || FMath::Abs(d[55])>.101 || FMath::Abs(d[56])>.181)return false;
+    if(!Force22 && d[53]>0.){
+        UE_LOG(LogTemp,Display,TEXT("V22 PUSH frame=%d N=%.3f"),Frame21+1,d[53]);
+        FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports/push22.png"),true,false);
+    }
+    Force22=d[53];
+    if(!Correcting22 && (d[54]!=0. || d[55]!=0. || d[56]!=0.)){
+        Correcting22=true;
+        UE_LOG(LogTemp,Display,TEXT("V22 ADAPT frame=%d hip=%.3f roll=%.3f phase=%.3f"),Frame21+1,d[54],d[55],d[56]);
+    }
  }
  WalkTime=d[1];Frame21++;BalanceClock-=.02;Age21=0;
  const double mix=Ease((WalkTime-1.35)/.56);

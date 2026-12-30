@@ -42,6 +42,12 @@ def validate(record):
             if 'instruction' in record:
                 from intent21 import order_for
                 g=record['gait']
+                if record.get('adaptive'):
+                    force=np.linalg.norm(g['force_N'])
+                    push=f"V22 PUSH frame={g['onset']+1} N={force:.3f}"
+                    hip,roll,phase=g['correction']
+                    adjust=f"V22 ADAPT frame={g['ready']+1} hip={hip:.3f} roll={roll:.3f} phase={phase:.3f}"
+                    require(text.index(push)<text.index(adjust)<text.index('V21 GAIT'),'Missing recovery evidence')
                 require(g['arrived'] and g['switches']>=8 and 1.91<=g['x']<=1.97 and abs(g['y'])<=.12,'Bad gait')
                 receipt=f"V21 GAIT frames={g['steps']} x={g['x']:.4f} y={g['y']:.4f}"
                 require(text.index('V20 RESUME')<text.index(receipt)<text.index('V20 AT TABLE'),'Unverified gait')
@@ -53,7 +59,7 @@ def validate(record):
     return 'stopped at '+('balance' if case=='push' else 'route')
 
 
-def run(layout,case,instruction=None):
+def run(layout,case,instruction=None,adaptive=False):
     gait=None
     confirmations=[]
     grounded=[]
@@ -71,6 +77,10 @@ def run(layout,case,instruction=None):
         cmd.append('-JamGate')
     if instruction is not None:
         cmd.append('-Learned21')
+    if adaptive:
+        from recovery22 import approach
+        walk=approach
+        cmd.append('-Adaptive22')
     actor=policy(33)
     env=Biped(case=='push')
     proc=subprocess.Popen(cmd,cwd=ROOT)
@@ -118,12 +128,14 @@ def run(layout,case,instruction=None):
         require(code==0,'Unreal exited with error')
         lines=log.read_text(errors='replace').splitlines()
         events='\n'.join(line.split('LogTemp: ')[-1] for line in lines
-                         if re.search(r'LogTemp: (?:Display|Warning|Error): (V21 |V20 |BALANCE |CELL |LAB11 ARRIVED)',line))
+                         if re.search(r'LogTemp: (?:Display|Warning|Error): (V22 |V21 |V20 |BALANCE |CELL |LAB11 ARRIVED)',line))
         record=dict(layout=layout,case=case,balance=balance,trace=trace,events=events,seconds=round(time.monotonic()-start,2))
         if instruction is not None:
             record.update(instruction=instruction,gait=gait,confirmations=confirmations,grounded=grounded)
+        if adaptive:
+            record['adaptive']=True
         record['result']=validate(record)
-        output=REPORT/('v21' if instruction is not None else 'v20')
+        output=REPORT/('v22' if adaptive else 'v21' if instruction is not None else 'v20')
         output.mkdir(exist_ok=True)
         suffix='-'+('red','blue')[priority[0]] if instruction is not None else ''
         (output/f'{case}-{layout}{suffix}.json').write_text(json.dumps(record,indent=2)+'\n')
@@ -135,13 +147,16 @@ def run(layout,case,instruction=None):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
+    parser.add_argument('--adaptive',action='store_true')
     parser.add_argument('--instruction')
     parser.add_argument('--layout',default='021')
     parser.add_argument('--case',choices=['normal','push','jam','blind'],default='normal')
     args=parser.parse_args()
+    if args.adaptive and not args.instruction:
+        parser.error('Adaptive mode requires an English instruction')
     if sorted(args.layout)!=list('012'):
         parser.error('Use one permutation of 012')
     REPORT.mkdir(exist_ok=True)
     with (REPORT/'queue.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        run(args.layout,args.case,args.instruction)
+        run(args.layout,args.case,args.instruction,args.adaptive)

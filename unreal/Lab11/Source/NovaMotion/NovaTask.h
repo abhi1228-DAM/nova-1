@@ -52,6 +52,8 @@ private:
  bool Unified=false,GateFault=false;
  int Stage20=0;
  bool Learned21=false;
+ bool Adaptive22=false,Correcting22=false;
+ double Force22=0;
  int Frame21=0;
  double Age21=0,Blend21=0;
  bool Advance21(double dt);

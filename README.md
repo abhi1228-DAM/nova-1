@@ -1,5 +1,7 @@
 # NOVA-1 · Humanoid robotics simulation
 
+**[V2.2 · Adaptive walking recovery and verified sorting](unreal/Lab11/V2.2.md)**
+
 **[V2.1 · Learned walking and English-directed sorting](unreal/Lab11/V2.1.md)**
 
 ![Live biped approach in Unreal](unreal/Lab11/Evidence/V21/stride21.png)

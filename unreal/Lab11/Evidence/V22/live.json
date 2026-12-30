@@ -1,0 +1,122 @@
+{
+  "layout": "021",
+  "case": "normal",
+  "balance": {
+    "seed": 16000,
+    "steps": 200,
+    "status": 1,
+    "force_N": 64.891,
+    "peak_deg": 3.5944,
+    "final_deg": 0.2728,
+    "drift_cm": 0.5379
+  },
+  "trace": [
+    {
+      "step": 11,
+      "centres_m": {
+        "0": [
+          0.18,
+          0.14
+        ],
+        "1": [
+          0.18,
+          -0.14
+        ],
+        "2": [
+          0.18,
+          0.0
+        ]
+      }
+    },
+    {
+      "step": 287,
+      "centres_m": {
+        "0": [
+          0.18,
+          0.14
+        ],
+        "1": [
+          0.32,
+          -0.14
+        ],
+        "2": [
+          0.18,
+          0.0
+        ]
+      }
+    },
+    {
+      "item": 1,
+      "arm": 1,
+      "lift_m": 0.129698660231097,
+      "error_m": 0.0
+    },
+    {
+      "step": 563,
+      "centres_m": {
+        "0": [
+          0.32,
+          0.14
+        ],
+        "1": [
+          0.32,
+          -0.14
+        ],
+        "2": [
+          0.18,
+          0.0
+        ]
+      }
+    },
+    {
+      "item": 0,
+      "arm": -1,
+      "lift_m": 0.12974887015706993,
+      "error_m": 0.0
+    }
+  ],
+  "events": "Display: V20 START layout=021\nDisplay: BALANCE frame=55 tilt=1.2252 drift=1.4985 force=64.89 status=0\nDisplay: BALANCE frame=200 tilt=0.2728 drift=0.5379 force=0.00 status=1\nDisplay: V20 RECOVERED\nDisplay: V20 HOLD walk=0.000\nDisplay: V20 RESUME walk=0.000\nDisplay: V22 PUSH frame=76 N=34.923\nDisplay: V22 ADAPT frame=82 hip=0.000 roll=0.100 phase=0.180\nDisplay: V21 GAIT frames=193 x=1.9101 y=-0.1049\nDisplay: V20 AT TABLE\nDisplay: CELL END phase=8 scans=3 steps=564",
+  "seconds": 61.29,
+  "instruction": "Move the blue cylinder then the red cube",
+  "gait": {
+    "steps": 193,
+    "forward_m": 1.9154469784854689,
+    "x": 1.9100961075080651,
+    "y": -0.10490187280967525,
+    "switches": 12,
+    "arrived": true,
+    "force_N": [
+      6.822937573978432,
+      -34.249772621367555
+    ],
+    "onset": 75,
+    "detected": 75,
+    "ready": 81,
+    "duration": 5,
+    "correction": [
+      0.0,
+      0.1,
+      0.18
+    ],
+    "peak_deg": 6.590373532067919
+  },
+  "confirmations": [
+    [
+      "square",
+      "circle"
+    ],
+    [
+      "square",
+      "circle"
+    ],
+    [
+      "square",
+      "circle"
+    ]
+  ],
+  "grounded": [
+    "blue"
+  ],
+  "adaptive": true,
+  "result": "two placements verified"
+}
