@@ -174,6 +174,28 @@ void ANovaTask::BeginPlay(){
    c->PostProcessSettings.DepthOfFieldFstop=16;
   }
  }
+ FParse::Value(FCommandLine::Get(),TEXT("CellSession="),CellToken);
+ if(!CellToken.IsEmpty()){
+    Barrier->SetVisibility(false);
+    for(const auto& child:Objects[1]->GetAttachChildren())child->SetVisibility(false);
+    const FLinearColor colors[]={FLinearColor(.95,.015,.01),FLinearColor(.01,.06,.98),FLinearColor(.02,.88,.025)};
+    for(int i=0;i<3;++i){
+        auto* mat=UMaterialInstanceDynamic::Create(LoadObject<UMaterialInterface>(nullptr,TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial")),this);
+        mat->SetVectorParameterValue(TEXT("Color"),colors[i]);
+        Objects[i]->SetMaterial(0,mat);
+        Objects[i]->SetWorldScale3D(FVector(.08));
+        Objects[i]->SetWorldLocation(FVector(18,(i-1)*14,117));
+    }
+    for(int i=0;i<2;i++)Jaws[i]=block(FVector(10+16*i,-14,133),FVector(1,5,5),metal);
+    sensor->CaptureSource=ESceneCaptureSource::SCS_SceneColorHDR;
+    sensor->OrthoWidth=64;
+    sensor->SetWorldLocation(FVector(25,0,260));
+    if(LabCam){
+        FVector eye(270,-164,230);
+        LabCam->SetActorLocationAndRotation(eye,(FVector(8,0,135)-eye).Rotation());
+    }
+ }
+ if(FParse::Param(FCommandLine::Get(),TEXT("WideBrace")))Brace=block(FVector(-161,0,111),FVector(13,41,9),metal);
  ResetTask();
 }
 void ANovaTask::ResetTask(){
@@ -214,6 +236,7 @@ FVector ANovaTask::Arm(int side,FVector goal,double grip){
 }
 void ANovaTask::Tick(float dt){
  Super::Tick(dt);
+ if(!CellToken.IsEmpty()){CellStep(dt);return;}
  if(!BalanceToken.IsEmpty()){BalanceStep(dt);return;}
  if(!Objects[2])return;
  auto* pc=GetWorld()->GetFirstPlayerController();
@@ -486,11 +509,18 @@ void ANovaTask::Tick(float dt){
 void ANovaHUD::DrawHUD(){
  Super::DrawHUD();
  auto* m=GetWorld()->GetAuthGameMode<ANovaTask>();if(!m||!Canvas)return;
+ if(!m->CellToken.IsEmpty()){
+    DrawRect(FLinearColor(.006,.017,.032,.94),22,22,360,103);
+    DrawText(TEXT("NOVA 1.19   /   RGB WORKCELL"),FLinearColor(.1,.94,.78),38,35,nullptr,1.15);
+    DrawText(m->CellLabel,FLinearColor::White,38,65,nullptr,1.25);
+    DrawText(FString::Printf(TEXT("Camera scans %d   /   Step %d"),m->CellScan,m->CellFrame),FLinearColor::White,38,96);
+    return;
+ }
  if(!m->BalanceToken.IsEmpty()){
     const FLinearColor accent=m->BalanceResult<0?FLinearColor(1,.3,.1):FLinearColor(.1,.95,.78);
     DrawRect(FLinearColor(.01,.02,.04,.93),24,24,365,134);
     DrawRect(accent,24,24,4,134);
-    DrawText(TEXT("NOVA 1.16   /   PPO + PD   /   LIVE"),accent,42,37,nullptr,1.2);
+    DrawText(m->Brace?TEXT("NOVA 1.19   /   WIDE   /   PPO + PD"):TEXT("NOVA 1.16   /   PPO + PD   /   LIVE"),accent,42,37,nullptr,1.2);
     const TCHAR* state=m->BalanceResult<0?TEXT("FAILED"):m->BalanceResult==1?TEXT("RECOVERED"):m->BalanceResult==2?TEXT("HELD ONLY"):m->BalanceTick==0?TEXT("CONNECTING"):m->PushN>0?TEXT("PUSH"):m->BalanceTick<=50?TEXT("STANDING"):TEXT("STABILISING");
     DrawText(FString::Printf(TEXT("%s    %.2f s"),state,m->BalanceTick*.02),FLinearColor::White,42,66,nullptr,1.4);
     DrawText(FString::Printf(TEXT("Tilt %.2f deg    Drift %.2f cm"),m->TiltDeg,m->DriftCm),FLinearColor::White,42,98);
@@ -704,6 +734,7 @@ void ANovaTask::BalanceStep(double dt){
     const FVector dest(-161+100*b[0],-100*b[1],30+100*b[2]);
     const FQuat rotation(-b[4],b[5],-b[6],b[3]);
     const FVector pivot(0,j==0?0.:(j<=3?-11.7:11.7),j==0?111.:(j%3==1?111.:j%3==2?78.:38.));
+    if(i==0 && Brace)Brace->SetWorldLocationAndRotation(dest,rotation);
     Parts[i]->SetWorldLocationAndRotation(dest-rotation.RotateVector(pivot),rotation);
  }
  BalanceClock-=.02;BalanceWait=0;BalanceTick++;
@@ -713,4 +744,64 @@ void ANovaTask::BalanceStep(double dt){
     UE_LOG(LogTemp,Display,TEXT("BALANCE frame=%d tilt=%.4f drift=%.4f force=%.2f status=%d"),BalanceTick,TiltDeg,DriftCm,PushN,BalanceResult);
     FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports")/(BalanceResult?TEXT("settled16.png"):TEXT("push16.png")),true,false);
  }
+}
+
+void ANovaTask::CellStep(double dt){
+ CellWait+=dt;
+ if(CellDone){if(CellWait>2.)FPlatformMisc::RequestExit(false);return;}
+ auto stop=[&](){
+    UE_LOG(LogTemp,Warning,TEXT("CELL STOP frame=%d"),CellFrame);
+    CellLabel=TEXT("STOPPED");CellDone=true;CellWait=0;
+ };
+ if(CellWait>15 || CellToken.Len()!=24 || !Sensor || !Jaws[0]){stop();return;}
+ for(int i=0;i<24;++i)if(!FChar::IsHexDigit(CellToken[i])){stop();return;}
+ CellTime=FMath::Min(.04,CellTime+dt);
+ if(CellTime<.02 || (CellFrame==0 && CellWait<1.5))return;
+ const FString base=FPaths::ProjectDir()/TEXT("Reports")/CellToken;
+ const FString path=base+TEXT(".step");
+ if(!FPaths::FileExists(path))return;
+ TArray<uint8> raw;
+ double d[29];
+ if(!FFileHelper::LoadFileToArray(raw,*path)||raw.Num()!=sizeof(d)){stop();return;}
+ FMemory::Memcpy(d,raw.GetData(),sizeof(d));
+ for(double v:d)if(!FMath::IsFinite(v)||FMath::Abs(v)>10000){stop();return;}
+ // Sequence, phase, arm, jaw centre XYZ and half opening, bilateral contact, three poses.
+ if(d[0]!=CellFrame+1 || d[1]<0 || d[1]>9 || int(d[1])!=d[1] || FMath::Abs(d[2])!=1 || d[6]<3 || d[6]>9){stop();return;}
+ int phase=int(d[1]),side=int(d[2]);
+ const TCHAR* labels[]={TEXT("SCAN / RGB"),TEXT("APPROACH"),TEXT("CLOSE JAWS"),TEXT("LIFT / CONTACT"),TEXT("TRANSFER"),TEXT("LOWER"),TEXT("RELEASE"),TEXT("RETRACT"),TEXT("VERIFIED"),TEXT("UNKNOWN / HOLD")};
+ CellLabel=labels[phase];
+ FVector center(d[3],d[4],d[5]);
+ if((phase>=3 && phase<=5 && d[7]!=1) || FVector::Dist(Arm(side,center,phase>=2&&phase<=5?1:0),center)>.5){stop();return;}
+ Arm(-side,FVector(0,-side*30.4,89),0);
+ for(int i=0;i<2;++i)Jaws[i]->SetWorldLocation(center+FVector((2*i-1)*d[6],0,0));
+ for(int i=0;i<3;++i){
+    double* b=d+8+7*i;
+    FQuat q(-b[4],b[5],-b[6],b[3]);
+    if(!q.IsNormalized()||b[2]<110||b[2]>150){stop();return;}
+    Objects[i]->SetWorldLocationAndRotation(FVector(b[0],b[1],b[2]),q);
+ }
+ if(phase==0){
+    Sensor->CaptureScene();
+    TArray<FFloat16Color> img;
+    if(!Sensor->TextureTarget->GameThread_GetRenderTargetResource()->ReadFloat16Pixels(img)||img.Num()!=512*512){stop();return;}
+    TArray<uint8> rgb;rgb.Reserve(512*512*3);
+    for(auto& px:img){
+        FLinearColor c(px.R.GetFloat(),px.G.GetFloat(),px.B.GetFloat());
+        const float scale=255.f/FMath::Max(.1f,FMath::Max3(c.R,c.G,c.B));
+        for(float v:{c.R,c.G,c.B})rgb.Add(uint8(FMath::Clamp(v*scale,0.f,255.f)));
+    }
+    if(!FFileHelper::SaveArrayToFile(rgb,*(base+TEXT(".rgb")))){stop();return;}
+    ++CellScan;
+ }
+ if(phase==4 && CellScan==1 && !CellShot){
+    CellShot=true;
+    FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports/lift19.png"),true,false);
+ }
+ if(phase==8||phase==9){
+    CellDone=true;
+    UE_LOG(LogTemp,Display,TEXT("CELL END phase=%d scans=%d steps=%d"),phase,CellScan,CellFrame+1);
+    FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports/result19.png"),true,false);
+ }
+ if(!IFileManager::Get().Delete(*path,true)){stop();return;}
+ CellFrame++;CellTime-=.02;CellWait=0;
 }

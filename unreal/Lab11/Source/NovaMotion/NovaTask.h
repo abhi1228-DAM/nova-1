@@ -49,6 +49,13 @@ private:
  double WalkTime=0;
  bool Walking=true,Recording=false;
  TArray<int32> Demo;
+ FString CellToken,CellLabel=TEXT("INITIALISING");
+ UStaticMeshComponent* Jaws[2]={};
+ UStaticMeshComponent* Brace=nullptr;
+ int CellFrame=0,CellScan=0;
+ double CellWait=0,CellTime=0;
+ bool CellDone=false,CellShot=false;
+ void CellStep(double dt);
  FString BalanceToken;
  int BalanceTick=0,BalanceResult=0;
  double BalanceWait=0,BalanceClock=0,TiltDeg=0,DriftCm=0,PushN=0;

@@ -56,13 +56,13 @@ def benchmark(actor):
     (REPORT/'benchmark16.json').write_text(json.dumps(results,indent=2))
 
 
-def live(env,seed,actor):
+def live(env,seed,actor,wide=False):
     token=secrets.token_hex(12)
     path=REPORT/(token+'.pose')
     tmp=path.with_suffix('.tmp')
     with (REPORT/'queue.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        proc=subprocess.Popen(['bash','Preview.command','-BalanceSession='+token],cwd=ROOT)
+        proc=subprocess.Popen(['bash','Preview.command','-BalanceSession='+token]+(["-WideBrace"] if wide else []),cwd=ROOT)
         def send(packet):
             tmp.write_bytes(packet.tobytes())
             tmp.replace(path)
