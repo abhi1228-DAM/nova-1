@@ -30,6 +30,7 @@ class Body(Stance):
             ET.SubElement(arm,'joint',name=name,axis='1 0 0',range='-1.5 1.5')
             ET.SubElement(arm,'geom',type='capsule',fromto='0 0 0 0 0 -.55',size='.04',mass='.65',contype='1',conaffinity='1')
             ET.SubElement(xml.find('actuator'),'motor',joint=name,ctrlrange='-18 18')
+        self.extend_model(xml)
         self.m=mj.MjModel.from_xml_string(ET.tostring(xml.getroot(),encoding='unicode'))
         self.d=mj.MjData(self.m)
         self.idx=self.m.jnt_qposadr[self.m.actuator_trnid[:,0]]
@@ -37,6 +38,9 @@ class Body(Stance):
         self.inertia=self.m.body_inertia.copy()
         self.kp=np.array([520,550,500,300]*2+[650,650,65,65])
         self.kd=np.array([24,20,18,12]*2+[30,30,5,5])
+
+    def extend_model(self,xml):
+        pass
 
     def drive(self,ref,force):
         d=self.d

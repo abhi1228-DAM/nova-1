@@ -7,12 +7,13 @@ def walk(e,net,send=None):
     d=e.d
     origin=d.qpos[:2].copy()
     last=switches=0
+    left,right=(int(e.m.body_geomadr[i]) for i in (4,7))
     for i in range(200):
         ref=np.r_[net(i*.0204,d),0.,0.,.08,-.08]
         ref[3:8:4]+=.01
         e.drive(ref,0)
         feet=d.contact.geom
-        support=int(np.any(feet==5))-int(np.any(feet==8))
+        support=int(np.any(feet==left))-int(np.any(feet==right))
         if support:
             switches+=int(last!=0 and support!=last)
             last=support

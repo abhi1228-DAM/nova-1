@@ -1,0 +1,1156 @@
+[
+  {
+    "balance": {
+      "seed": 16000,
+      "ticks": 99,
+      "duration": 5,
+      "context": 3,
+      "action": 2,
+      "force": 129.782,
+      "status": -1,
+      "peak": 29.619,
+      "tilt": 29.6186,
+      "drift": 0.45534
+    },
+    "walk": null,
+    "held": true,
+    "success": false,
+    "lifts": 0
+  },
+  {
+    "balance": {
+      "seed": 29094,
+      "ticks": 121,
+      "duration": 7,
+      "context": 2,
+      "action": 2,
+      "force": 82.042,
+      "status": -1,
+      "peak": 29.24,
+      "tilt": 29.2395,
+      "drift": 0.43844
+    },
+    "walk": null,
+    "held": true,
+    "success": false,
+    "lifts": 0
+  },
+  {
+    "balance": {
+      "seed": 39000,
+      "ticks": 200,
+      "duration": 3,
+      "context": 2,
+      "action": 2,
+      "force": 118.827,
+      "status": 1,
+      "peak": 3.014,
+      "tilt": 0.1789,
+      "drift": 0.00353
+    },
+    "walk": {
+      "arrived": true,
+      "x": 1.9172239010461325,
+      "y": 0.06189945532578692,
+      "switches": 13,
+      "ticks": 193
+    },
+    "held": true,
+    "success": true,
+    "lifts": 31,
+    "baseline": false
+  },
+  {
+    "balance": {
+      "seed": 39001,
+      "ticks": 98,
+      "duration": 4,
+      "context": 4,
+      "action": 2,
+      "force": 136.822,
+      "status": -1,
+      "peak": 29.346,
+      "tilt": 29.3463,
+      "drift": 0.43676
+    },
+    "walk": null,
+    "held": true,
+    "success": false,
+    "lifts": 0,
+    "baseline": false
+  },
+  {
+    "balance": {
+      "seed": 39002,
+      "ticks": 103,
+      "duration": 5,
+      "context": 0,
+      "action": 2,
+      "force": 87.937,
+      "status": -1,
+      "peak": 28.736,
+      "tilt": 28.7364,
+      "drift": 0.3797
+    },
+    "walk": null,
+    "held": true,
+    "success": false,
+    "lifts": 0,
+    "baseline": false
+  },
+  {
+    "balance": {
+      "seed": 39003,
+      "ticks": 200,
+      "duration": 6,
+      "context": 0,
+      "action": 2,
+      "force": 52.157,
+      "status": 1,
+      "peak": 3.889,
+      "tilt": 0.2338,
+      "drift": 0.00341
+    },
+    "walk": {
+      "arrived": true,
+      "x": 1.9108663183557386,
+      "y": -0.017585140791187864,
+      "switches": 13,
+      "ticks": 196
+    },
+    "held": true,
+    "success": true,
+    "lifts": 33,
+    "baseline": true
+  },
+  {
+    "balance": {
+      "seed": 39004,
+      "ticks": 87,
+      "duration": 7,
+      "context": 1,
+      "action": 2,
+      "force": 112.848,
+      "status": -1,
+      "peak": 29.211,
+      "tilt": 29.2112,
+      "drift": 0.41914
+    },
+    "walk": null,
+    "held": true,
+    "success": false,
+    "lifts": 0,
+    "baseline": false
+  },
+  {
+    "balance": {
+      "seed": 39005,
+      "ticks": 200,
+      "duration": 3,
+      "context": 2,
+      "action": 2,
+      "force": 128.756,
+      "status": 1,
+      "peak": 5.179,
+      "tilt": 0.0229,
+      "drift": 0.01161
+    },
+    "walk": {
+      "arrived": true,
+      "x": 1.9170585572476813,
+      "y": -0.003564554033996287,
+      "switches": 13,
+      "ticks": 195
+    },
+    "held": true,
+    "success": true,
+    "lifts": 34,
+    "baseline": true
+  },
+  {
+    "balance": {
+      "seed": 39006,
+      "ticks": 112,
+      "duration": 4,
+      "context": 3,
+      "action": 0,
+      "force": 134.534,
+      "status": -1,
+      "peak": 29.207,
+      "tilt": 29.2066,
+      "drift": 0.40249
+    },
+    "walk": null,
+    "held": true,
+    "success": false,
+    "lifts": 0,
+    "baseline": false
+  },
+  {
+    "balance": {
+      "seed": 39007,
+      "ticks": 105,
+      "duration": 5,
+      "context": 3,
+      "action": 2,
+      "force": 107.097,
+      "status": -1,
+      "peak": 29.262,
+      "tilt": 29.262,
+      "drift": 0.43745
+    },
+    "walk": null,
+    "held": true,
+    "success": false,
+    "lifts": 0,
+    "baseline": false
+  },
+  {
+    "balance": {
+      "seed": 39008,
+      "ticks": 200,
+      "duration": 6,
+      "context": 1,
+      "action": 2,
+      "force": 74.672,
+      "status": 1,
+      "peak": 4.33,
+      "tilt": 0.2141,
+      "drift": 0.01048
+    },
+    "walk": {
+      "arrived": true,
+      "x": 1.9192812464320574,
+      "y": -0.007219012992987275,
+      "switches": 13,
+      "ticks": 197
+    },
+    "held": true,
+    "success": true,
+    "lifts": 32,
+    "baseline": true
+  },
+  {
+    "balance": {
+      "seed": 39009,
+      "ticks": 75,
+      "duration": 7,
+      "context": 0,
+      "action": 0,
+      "force": 111.002,
+      "status": -1,
+      "peak": 29.132,
+      "tilt": 29.1321,
+      "drift": 0.37861
+    },
+    "walk": null,
+    "held": true,
+    "success": false,
+    "lifts": 0,
+    "baseline": false
+  },
+  {
+    "balance": {
+      "seed": 39010,
+      "ticks": 200,
+      "duration": 3,
+      "context": 1,
+      "action": 2,
+      "force": 131.392,
+      "status": 1,
+      "peak": 5.93,
+      "tilt": 0.1037,
+      "drift": 0.00205
+    },
+    "walk": {
+      "arrived": true,
+      "x": 1.914742719193213,
+      "y": 0.035785718879024,
+      "switches": 13,
+      "ticks": 198
+    },
+    "held": true,
+    "success": true,
+    "lifts": 34,
+    "baseline": true
+  },
+  {
+    "balance": {
+      "seed": 39011,
+      "ticks": 200,
+      "duration": 4,
+      "context": 2,
+      "action": 2,
+      "force": 73.155,
+      "status": 1,
+      "peak": 1.924,
+      "tilt": 0.1251,
+      "drift": 0.00991
+    },
+    "walk": {
+      "arrived": true,
+      "x": 1.9111368142150715,
+      "y": -0.06322159582457836,
+      "switches": 13,
+      "ticks": 197
+    },
+    "held": true,
+    "success": true,
+    "lifts": 35,
+    "baseline": true
+  },
+  {
+    "balance": {
+      "seed": 39012,
+      "ticks": 89,
+      "duration": 5,
+      "context": 0,
+      "action": 2,
+      "force": 121.182,
+      "status": -1,
+      "peak": 29.555,
+      "tilt": 29.555,
+      "drift": 0.389
+    },
+    "walk": null,
+    "held": true,
+    "success": false,
+    "lifts": 0,
+    "baseline": false
+  },
+  {
+    "balance": {
+      "seed": 39013,
+      "ticks": 200,
+      "duration": 6,
+      "context": 1,
+      "action": 2,
+      "force": 71.106,
+      "status": 1,
+      "peak": 4.854,
+      "tilt": 0.1998,
+      "drift": 0.00869
+    },
+    "walk": {
+      "arrived": true,
+      "x": 1.9102694263836533,
+      "y": -0.006886078536453646,
+      "switches": 13,
+      "ticks": 193
+    },
+    "held": true,
+    "success": true,
+    "lifts": 32,
+    "baseline": false
+  },
+  {
+    "balance": {
+      "seed": 39014,
+      "ticks": 80,
+      "duration": 7,
+      "context": 0,
+      "action": 2,
+      "force": 98.335,
+      "status": -1,
+      "peak": 29.328,
+      "tilt": 29.3284,
+      "drift": 0.38713
+    },
+    "walk": null,
+    "held": true,
+    "success": false,
+    "lifts": 0,
+    "baseline": false
+  },
+  {
+    "balance": {
+      "seed": 39015,
+      "ticks": 200,
+      "duration": 3,
+      "context": 1,
+      "action": 2,
+      "force": 87.407,
+      "status": 1,
+      "peak": 1.498,
+      "tilt": 0.0818,
+      "drift": 0.01111
+    },
+    "walk": {
+      "arrived": true,
+      "x": 1.9169481662105807,
+      "y": 0.01523658893692329,
+      "switches": 13,
+      "ticks": 199
+    },
+    "held": false,
+    "success": false,
+    "lifts": 33,
+    "baseline": true
+  },
+  {
+    "balance": {
+      "seed": 39016,
+      "ticks": 200,
+      "duration": 4,
+      "context": 2,
+      "action": 2,
+      "force": 90.277,
+      "status": 1,
+      "peak": 2.273,
+      "tilt": 0.0511,
+      "drift": 0.01233
+    },
+    "walk": {
+      "arrived": true,
+      "x": 1.919061687943714,
+      "y": 0.007333698801564587,
+      "switches": 13,
+      "ticks": 199
+    },
+    "held": false,
+    "success": false,
+    "lifts": 32,
+    "baseline": true
+  },
+  {
+    "balance": {
+      "seed": 39017,
+      "ticks": 102,
+      "duration": 5,
+      "context": 0,
+      "action": 0,
+      "force": 90.316,
+      "status": -1,
+      "peak": 28.89,
+      "tilt": 28.89,
+      "drift": 0.37893
+    },
+    "walk": null,
+    "held": true,
+    "success": false,
+    "lifts": 0,
+    "baseline": false
+  },
+  {
+    "balance": {
+      "seed": 39018,
+      "ticks": 200,
+      "duration": 6,
+      "context": 1,
+      "action": 2,
+      "force": 89.034,
+      "status": 1,
+      "peak": 5.399,
+      "tilt": 0.0059,
+      "drift": 0.0116
+    },
+    "walk": {
+      "arrived": false,
+      "x": 1.8155497031672965,
+      "y": 0.14012430615868268,
+      "switches": 13,
+      "ticks": 200
+    },
+    "held": true,
+    "success": false,
+    "lifts": 35,
+    "baseline": false
+  },
+  {
+    "balance": {
+      "seed": 39019,
+      "ticks": 71,
+      "duration": 7,
+      "context": 2,
+      "action": 0,
+      "force": 138.485,
+      "status": -1,
+      "peak": 29.778,
+      "tilt": 29.7784,
+      "drift": 0.39842
+    },
+    "walk": null,
+    "held": true,
+    "success": false,
+    "lifts": 0,
+    "baseline": false
+  },
+  {
+    "balance": {
+      "seed": 39020,
+      "ticks": 200,
+      "duration": 3,
+      "context": 0,
+      "action": 2,
+      "force": 72.999,
+      "status": 1,
+      "peak": 2.837,
+      "tilt": 0.0839,
+      "drift": 0.00227
+    },
+    "walk": {
+      "arrived": true,
+      "x": 1.913871219831416,
+      "y": -0.007228683686180421,
+      "switches": 13,
+      "ticks": 194
+    },
+    "held": true,
+    "success": true,
+    "lifts": 33,
+    "baseline": false
+  },
+  {
+    "balance": {
+      "seed": 39021,
+      "ticks": 200,
+      "duration": 4,
+      "context": 1,
+      "action": 2,
+      "force": 65.31,
+      "status": 1,
+      "peak": 1.828,
+      "tilt": 0.1695,
+      "drift": 0.00297
+    },
+    "walk": {
+      "arrived": false,
+      "x": 1.905932637395013,
+      "y": -0.038548820233144446,
+      "switches": 13,
+      "ticks": 200
+    },
+    "held": false,
+    "success": false,
+    "lifts": 38,
+    "baseline": true
+  },
+  {
+    "balance": {
+      "seed": 39022,
+      "ticks": 200,
+      "duration": 5,
+      "context": 2,
+      "action": 2,
+      "force": 100.579,
+      "status": 1,
+      "peak": 7.721,
+      "tilt": 0.0459,
+      "drift": 0.02567
+    },
+    "walk": {
+      "arrived": true,
+      "x": 1.9150328481317107,
+      "y": 0.09769219315484912,
+      "switches": 13,
+      "ticks": 194
+    },
+    "held": true,
+    "success": true,
+    "lifts": 32,
+    "baseline": false
+  },
+  {
+    "balance": {
+      "seed": 39023,
+      "ticks": 86,
+      "duration": 6,
+      "context": 3,
+      "action": 2,
+      "force": 123.829,
+      "status": -1,
+      "peak": 28.82,
+      "tilt": 28.8202,
+      "drift": 0.43065
+    },
+    "walk": null,
+    "held": true,
+    "success": false,
+    "lifts": 0,
+    "baseline": false
+  },
+  {
+    "balance": {
+      "seed": 39024,
+      "ticks": 79,
+      "duration": 7,
+      "context": 2,
+      "action": 0,
+      "force": 128.633,
+      "status": -1,
+      "peak": 29.132,
+      "tilt": 29.1322,
+      "drift": 0.40957
+    },
+    "walk": null,
+    "held": true,
+    "success": false,
+    "lifts": 0,
+    "baseline": false
+  },
+  {
+    "balance": {
+      "seed": 39025,
+      "ticks": 200,
+      "duration": 3,
+      "context": 2,
+      "action": 2,
+      "force": 107.299,
+      "status": 1,
+      "peak": 1.45,
+      "tilt": 0.1309,
+      "drift": 0.01086
+    },
+    "walk": {
+      "arrived": false,
+      "x": 1.8105694978718798,
+      "y": 0.1450083367028644,
+      "switches": 13,
+      "ticks": 200
+    },
+    "held": false,
+    "success": false,
+    "lifts": 36,
+    "baseline": false
+  },
+  {
+    "balance": {
+      "seed": 39026,
+      "ticks": 200,
+      "duration": 4,
+      "context": 2,
+      "action": 2,
+      "force": 113.661,
+      "status": 1,
+      "peak": 6.502,
+      "tilt": 0.0284,
+      "drift": 0.01561
+    },
+    "walk": {
+      "arrived": true,
+      "x": 1.91894906358503,
+      "y": -0.06229766018091457,
+      "switches": 13,
+      "ticks": 200
+    },
+    "held": true,
+    "success": true,
+    "lifts": 38,
+    "baseline": false
+  },
+  {
+    "balance": {
+      "seed": 39027,
+      "ticks": 92,
+      "duration": 5,
+      "context": 0,
+      "action": 0,
+      "force": 105.288,
+      "status": -1,
+      "peak": 29.251,
+      "tilt": 29.2505,
+      "drift": 0.38587
+    },
+    "walk": null,
+    "held": true,
+    "success": false,
+    "lifts": 0,
+    "baseline": false
+  },
+  {
+    "balance": {
+      "seed": 39028,
+      "ticks": 88,
+      "duration": 6,
+      "context": 0,
+      "action": 2,
+      "force": 90.004,
+      "status": -1,
+      "peak": 29.908,
+      "tilt": 29.9084,
+      "drift": 0.39065
+    },
+    "walk": null,
+    "held": false,
+    "success": false,
+    "lifts": 0,
+    "baseline": false
+  },
+  {
+    "balance": {
+      "seed": 39029,
+      "ticks": 200,
+      "duration": 7,
+      "context": 1,
+      "action": 2,
+      "force": 65.35,
+      "status": 1,
+      "peak": 5.357,
+      "tilt": 0.0727,
+      "drift": 0.01257
+    },
+    "walk": {
+      "arrived": true,
+      "x": 1.9168751201388894,
+      "y": 0.00017425857677695958,
+      "switches": 13,
+      "ticks": 194
+    },
+    "held": true,
+    "success": true,
+    "lifts": 33,
+    "baseline": false
+  },
+  {
+    "balance": {
+      "seed": 39030,
+      "ticks": 200,
+      "duration": 3,
+      "context": 2,
+      "action": 0,
+      "force": 131.27,
+      "status": 1,
+      "peak": 5.522,
+      "tilt": 0.2642,
+      "drift": 0.00903
+    },
+    "walk": {
+      "arrived": true,
+      "x": 1.9116157309781177,
+      "y": -0.053518030074453785,
+      "switches": 13,
+      "ticks": 197
+    },
+    "held": true,
+    "success": true,
+    "lifts": 33,
+    "baseline": true
+  },
+  {
+    "balance": {
+      "seed": 39031,
+      "ticks": 200,
+      "duration": 4,
+      "context": 2,
+      "action": 2,
+      "force": 93.705,
+      "status": 1,
+      "peak": 4.692,
+      "tilt": 0.086,
+      "drift": 0.00862
+    },
+    "walk": {
+      "arrived": false,
+      "x": 1.8884046167808533,
+      "y": 0.14198944105078792,
+      "switches": 13,
+      "ticks": 200
+    },
+    "held": false,
+    "success": false,
+    "lifts": 34,
+    "baseline": false
+  },
+  {
+    "balance": {
+      "seed": 39032,
+      "ticks": 200,
+      "duration": 5,
+      "context": 0,
+      "action": 0,
+      "force": 63.039,
+      "status": 1,
+      "peak": 4.883,
+      "tilt": 0.2057,
+      "drift": 0.00239
+    },
+    "walk": {
+      "arrived": true,
+      "x": 1.91842157425849,
+      "y": -0.08231846615921692,
+      "switches": 13,
+      "ticks": 198
+    },
+    "held": true,
+    "success": true,
+    "lifts": 35,
+    "baseline": true
+  },
+  {
+    "balance": {
+      "seed": 39033,
+      "ticks": 86,
+      "duration": 6,
+      "context": 1,
+      "action": 2,
+      "force": 140.96,
+      "status": -1,
+      "peak": 29.21,
+      "tilt": 29.2102,
+      "drift": 0.4212
+    },
+    "walk": null,
+    "held": true,
+    "success": false,
+    "lifts": 0,
+    "baseline": false
+  },
+  {
+    "balance": {
+      "seed": 39034,
+      "ticks": 200,
+      "duration": 7,
+      "context": 1,
+      "action": 2,
+      "force": 64.119,
+      "status": 1,
+      "peak": 4.889,
+      "tilt": 0.0873,
+      "drift": 0.01153
+    },
+    "walk": {
+      "arrived": true,
+      "x": 1.915041971666029,
+      "y": 0.07928379362457665,
+      "switches": 13,
+      "ticks": 198
+    },
+    "held": true,
+    "success": true,
+    "lifts": 32,
+    "baseline": false
+  },
+  {
+    "balance": {
+      "seed": 39035,
+      "ticks": 200,
+      "duration": 3,
+      "context": 3,
+      "action": 2,
+      "force": 132.393,
+      "status": 1,
+      "peak": 4.755,
+      "tilt": 0.1458,
+      "drift": 0.01008
+    },
+    "walk": {
+      "arrived": false,
+      "x": 1.804668093181022,
+      "y": 0.16963525197908338,
+      "switches": 13,
+      "ticks": 200
+    },
+    "held": true,
+    "success": false,
+    "lifts": 36,
+    "baseline": false
+  },
+  {
+    "balance": {
+      "seed": 39036,
+      "ticks": 124,
+      "duration": 4,
+      "context": 1,
+      "action": 0,
+      "force": 108.744,
+      "status": -1,
+      "peak": 28.99,
+      "tilt": 28.9896,
+      "drift": 0.38263
+    },
+    "walk": null,
+    "held": true,
+    "success": false,
+    "lifts": 0,
+    "baseline": false
+  },
+  {
+    "balance": {
+      "seed": 39037,
+      "ticks": 112,
+      "duration": 5,
+      "context": 3,
+      "action": 2,
+      "force": 126.228,
+      "status": -1,
+      "peak": 29.576,
+      "tilt": 29.5761,
+      "drift": 0.44394
+    },
+    "walk": null,
+    "held": true,
+    "success": false,
+    "lifts": 0,
+    "baseline": false
+  },
+  {
+    "balance": {
+      "seed": 39038,
+      "ticks": 200,
+      "duration": 6,
+      "context": 1,
+      "action": 2,
+      "force": 89.229,
+      "status": 1,
+      "peak": 6.316,
+      "tilt": 0.1115,
+      "drift": 0.01974
+    },
+    "walk": {
+      "arrived": false,
+      "x": 1.90442845099288,
+      "y": 0.07719237593011631,
+      "switches": 13,
+      "ticks": 200
+    },
+    "held": true,
+    "success": false,
+    "lifts": 33,
+    "baseline": false
+  },
+  {
+    "balance": {
+      "seed": 39039,
+      "ticks": 88,
+      "duration": 7,
+      "context": 2,
+      "action": 2,
+      "force": 125.263,
+      "status": -1,
+      "peak": 29.57,
+      "tilt": 29.5696,
+      "drift": 0.45781
+    },
+    "walk": null,
+    "held": true,
+    "success": false,
+    "lifts": 0,
+    "baseline": false
+  },
+  {
+    "balance": {
+      "seed": 39040,
+      "ticks": 200,
+      "duration": 3,
+      "context": 2,
+      "action": 2,
+      "force": 103.364,
+      "status": 1,
+      "peak": 1.479,
+      "tilt": 0.1212,
+      "drift": 0.00675
+    },
+    "walk": {
+      "arrived": false,
+      "x": 1.8978190048869026,
+      "y": 0.09892025139890681,
+      "switches": 13,
+      "ticks": 200
+    },
+    "held": true,
+    "success": false,
+    "lifts": 31,
+    "baseline": false
+  },
+  {
+    "balance": {
+      "seed": 39041,
+      "ticks": 200,
+      "duration": 4,
+      "context": 1,
+      "action": 2,
+      "force": 62.296,
+      "status": 1,
+      "peak": 2.015,
+      "tilt": 0.1054,
+      "drift": 0.00385
+    },
+    "walk": {
+      "arrived": true,
+      "x": 1.9203449726355994,
+      "y": -0.05081054502477159,
+      "switches": 13,
+      "ticks": 196
+    },
+    "held": true,
+    "success": true,
+    "lifts": 35,
+    "baseline": true
+  },
+  {
+    "balance": {
+      "seed": 39042,
+      "ticks": 105,
+      "duration": 5,
+      "context": 2,
+      "action": 0,
+      "force": 131.148,
+      "status": -1,
+      "peak": 28.685,
+      "tilt": 28.6849,
+      "drift": 0.38288
+    },
+    "walk": null,
+    "held": true,
+    "success": false,
+    "lifts": 0,
+    "baseline": false
+  },
+  {
+    "balance": {
+      "seed": 39043,
+      "ticks": 125,
+      "duration": 6,
+      "context": 0,
+      "action": 0,
+      "force": 72.068,
+      "status": -1,
+      "peak": 29.193,
+      "tilt": 29.1934,
+      "drift": 0.38782
+    },
+    "walk": null,
+    "held": true,
+    "success": false,
+    "lifts": 0,
+    "baseline": false
+  },
+  {
+    "balance": {
+      "seed": 39044,
+      "ticks": 83,
+      "duration": 7,
+      "context": 3,
+      "action": 2,
+      "force": 121.836,
+      "status": -1,
+      "peak": 29.66,
+      "tilt": 29.6599,
+      "drift": 0.44279
+    },
+    "walk": null,
+    "held": true,
+    "success": false,
+    "lifts": 0,
+    "baseline": false
+  },
+  {
+    "balance": {
+      "seed": 39045,
+      "ticks": 200,
+      "duration": 3,
+      "context": 3,
+      "action": 0,
+      "force": 138.959,
+      "status": 1,
+      "peak": 5.298,
+      "tilt": 0.2171,
+      "drift": 0.01832
+    },
+    "walk": {
+      "arrived": false,
+      "x": 1.8953300273954075,
+      "y": 0.021859896111646376,
+      "switches": 13,
+      "ticks": 200
+    },
+    "held": true,
+    "success": false,
+    "lifts": 33,
+    "baseline": false
+  },
+  {
+    "balance": {
+      "seed": 39046,
+      "ticks": 200,
+      "duration": 4,
+      "context": 3,
+      "action": 2,
+      "force": 106.441,
+      "status": 1,
+      "peak": 5.178,
+      "tilt": 0.1576,
+      "drift": 0.01144
+    },
+    "walk": {
+      "arrived": true,
+      "x": 1.9145113463910355,
+      "y": -0.01667491080197063,
+      "switches": 13,
+      "ticks": 194
+    },
+    "held": true,
+    "success": true,
+    "lifts": 33,
+    "baseline": true
+  },
+  {
+    "balance": {
+      "seed": 39047,
+      "ticks": 200,
+      "duration": 5,
+      "context": 0,
+      "action": 0,
+      "force": 53.671,
+      "status": 1,
+      "peak": 3.686,
+      "tilt": 0.2395,
+      "drift": 0.002
+    },
+    "walk": {
+      "arrived": true,
+      "x": 1.9130174456735287,
+      "y": -0.031345622655852834,
+      "switches": 13,
+      "ticks": 196
+    },
+    "held": true,
+    "success": true,
+    "lifts": 33,
+    "baseline": true
+  },
+  {
+    "balance": {
+      "seed": 39048,
+      "ticks": 200,
+      "duration": 6,
+      "context": 2,
+      "action": 2,
+      "force": 94.738,
+      "status": 1,
+      "peak": 10.496,
+      "tilt": 0.4416,
+      "drift": 0.0865
+    },
+    "walk": {
+      "arrived": false,
+      "x": 1.2797867486486585,
+      "y": 0.3612079506888154,
+      "switches": 9,
+      "ticks": 140
+    },
+    "held": true,
+    "success": false,
+    "lifts": 35,
+    "baseline": true
+  },
+  {
+    "balance": {
+      "seed": 39049,
+      "ticks": 77,
+      "duration": 7,
+      "context": 3,
+      "action": 2,
+      "force": 143.277,
+      "status": -1,
+      "peak": 28.968,
+      "tilt": 28.9683,
+      "drift": 0.43397
+    },
+    "walk": null,
+    "held": true,
+    "success": false,
+    "lifts": 0,
+    "baseline": false
+  }
+]

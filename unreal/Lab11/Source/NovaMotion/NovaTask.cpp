@@ -92,11 +92,12 @@ void ANovaTask::BeginPlay(){
  for(int i=0;i<16;i++){UE_LOG(LogTemp,Display,TEXT("NOVA link %d triangles %d"),i,Counts[i]);}
  if(!Counts[0]||!Counts[2]||!Counts[3])return;
  Src->SetVisibility(false);Src->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+ bool hideStation26=false;
  auto block=[&](FVector loc,FVector size,const TCHAR* path){
  auto* m=NewObject<UStaticMeshComponent>(Rig);m->SetMobility(EComponentMobility::Movable);
  m->SetStaticMesh(LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Cube.Cube")));
  m->SetMaterial(0,LoadObject<UMaterialInterface>(nullptr,path));m->SetCollisionEnabled(ECollisionEnabled::NoCollision);
- m->RegisterComponent();m->SetWorldLocation(loc);m->SetWorldScale3D(size/100);return m;};
+ m->RegisterComponent();m->SetWorldLocation(loc);m->SetWorldScale3D(size/100);if(hideStation26)m->SetVisibility(false);return m;};
 
  for(TActorIterator<AStaticMeshActor> floorIt(GetWorld());floorIt;++floorIt){
  auto* mesh=floorIt->GetStaticMeshComponent();
@@ -122,6 +123,7 @@ void ANovaTask::BeginPlay(){
  block(FVector(-81,sign*59,9),FVector(274,2,18),metal);
  for(int k=0;k<8;k++)block(FVector(-186+32*k,sign*59,18.3),FVector(24,1.4,.6),mats[1]);
  }
+ hideStation26=FParse::Param(FCommandLine::Get(),TEXT("NovaReplay26"));
  block(FVector(27,0,110),FVector(26,84,4),dark);
  block(FVector(27,0,107),FVector(24,82,2),metal);
  for(int side:{-1,1}){
@@ -148,6 +150,7 @@ void ANovaTask::BeginPlay(){
  if(i<2)b->SetMaterial(0,red);
  b->AttachToComponent(Objects[1],FAttachmentTransformRules::KeepWorldTransform);
  }
+ hideStation26=false;
  Barrier=block(FVector(-96,15,43),FVector(16,16,44),mats[0]);
  auto* sensor=NewObject<USceneCaptureComponent2D>(Rig);
  Sensor=sensor;
@@ -197,6 +200,22 @@ void ANovaTask::BeginPlay(){
  }
  if(FParse::Param(FCommandLine::Get(),TEXT("Cross25")))Brace=block(FVector(-161,0,132),FVector(7,21,14),mats[1]);
  if(FParse::Param(FCommandLine::Get(),TEXT("WideBrace")))Brace=block(FVector(-161,0,111),FVector(13,41,9),metal);
+ if(FParse::Param(FCommandLine::Get(),TEXT("NovaReplay26"))){
+    TArray<uint8> bytes;
+    const FString tracePath=FPaths::ProjectDir()/TEXT("Reports/show26.bin");
+    if(LabCam && FFileHelper::LoadFileToArray(bytes,*tracePath) && bytes.Num()>0 && bytes.Num()%832==0){
+        Trace26.SetNumUninitialized(bytes.Num()/8);
+        FMemory::Memcpy(Trace26.GetData(),bytes.GetData(),bytes.Num());
+        for(double v:Trace26)if(!FMath::IsFinite(v)){Trace26.Reset();return;}
+        Barrier->SetVisibility(false);
+        Brace=block(FVector::ZeroVector,FVector(7),mats[0]);
+        for(int j=0;j<2;j++)Jaws[j]=block(FVector::ZeroVector,FVector(1.2,6.4,6.6),metal);
+        block(FVector(-61,0,21.1),FVector(60,116,.2),metal);
+        UE_LOG(LogTemp,Display,TEXT("NOVA26 loaded %d frames"),Trace26.Num()/104);
+        return;
+    }
+    UE_LOG(LogTemp,Error,TEXT("NOVA26 missing camera or trace"));
+ }
  ResetTask();
  Unified=FParse::Param(FCommandLine::Get(),TEXT("Unified"));
  if(Unified){
@@ -255,6 +274,7 @@ FVector ANovaTask::Arm(int side,FVector goal,double grip){
 }
 void ANovaTask::Tick(float dt){
  Super::Tick(dt);
+ if(!Trace26.IsEmpty()){Replay26(dt);return;}
  if(Unified){MissionStep(dt);return;}
  if(!CellToken.IsEmpty()){CellStep(dt);return;}
  if(!BalanceToken.IsEmpty()){BalanceStep(dt);return;}
@@ -529,6 +549,21 @@ void ANovaTask::Tick(float dt){
 void ANovaHUD::DrawHUD(){
  Super::DrawHUD();
  auto* m=GetWorld()->GetAuthGameMode<ANovaTask>();if(!m||!Canvas)return;
+ if(!m->Trace26.IsEmpty()){
+    const double* d=m->Trace26.GetData()+104*m->Frame26;
+    const bool fail=d[5]<0 || d[4]<2;
+    const FLinearColor accent=fail?FLinearColor(1,.36,.1):FLinearColor(.1,.95,.78);
+    const TCHAR* label=d[5]<0?TEXT("BALANCE / ROUTE FAILED"):d[4]<2?TEXT("GRIP LOST"):d[1]>200?(d[5]>0?TEXT("ARRIVED"):TEXT("CARRY")):d[2]>0?TEXT("PUSH"):d[1]>50?TEXT("RECOVER"):TEXT("GRIP");
+    DrawRect(FLinearColor(.01,.02,.04,.93),20,20,340,123);
+    DrawRect(accent,20,20,4,123);
+    DrawText(FString::Printf(TEXT("NOVA 2.6    /    REPLAY    /    %s"),m->Freeze26?TEXT("PAUSED"):m->Slow26?TEXT("0.25x"):TEXT("0.5x")),accent,36,30);
+    DrawText(label,FLinearColor::White,36,50,nullptr,1.25);
+    DrawText(FString::Printf(TEXT("Trial %.0f    Frame %.0f    Tilt %.1f deg"),d[0],d[1],d[3]),FLinearColor::White,36,78);
+    DrawText(FString::Printf(TEXT("%.1f N    Jaw contacts %.0f / 2"),d[2],d[4]),accent,36,96);
+    DrawText(TEXT("Space pause    Arrows step    S slow    R restart"),FLinearColor::White,36,116);
+    DrawRect(accent,20,143,340.f*(m->Frame26+1)/(m->Trace26.Num()/104),3);
+    return;
+ }
  if(m->Unified){
     const TCHAR* stageNames[]={TEXT("01    STABILISE"),TEXT("02    WALK"),TEXT("03    SORT"),TEXT("STOPPED")};
     const bool warning=m->Waiting || m->Stage20==3 || m->BalanceResult<0;
@@ -1002,4 +1037,61 @@ bool ANovaTask::Advance21(double dt){
     UE_LOG(LogTemp,Display,TEXT("V21 GAIT frames=%d x=%.4f y=%.4f"),Frame21,d[1],d[2]);
  }
  return IFileManager::Get().Delete(*file,true);
+}
+
+void ANovaTask::Replay26(float dt){
+ auto* pc=GetWorld()->GetFirstPlayerController();
+ if(!pc || !LabCam)return;
+ const int total=Trace26.Num()/104;
+ if(pc->WasInputKeyJustPressed(EKeys::SpaceBar))Freeze26=!Freeze26;
+ if(pc->WasInputKeyJustPressed(EKeys::S))Slow26=!Slow26;
+ if(pc->WasInputKeyJustPressed(EKeys::R)){Frame26=0;Acc26=0;}
+ for(int sign:{-1,1})if(pc->WasInputKeyJustPressed(sign<0?EKeys::Left:EKeys::Right)){
+    Freeze26=true;Frame26=(Frame26+total+sign)%total;Acc26=0;
+ }
+ if(!Freeze26){
+    Acc26+=dt;
+    const double* now=Trace26.GetData()+104*Frame26;
+    const double interval=(now[1]==1 || Frame26+1==total || now[105]==1)?1.2:(Slow26?.08:.04);
+    if(Acc26>=interval){
+        Acc26=FMath::Min(.035,Acc26-interval);
+        Frame26++;
+        if(Frame26==total){
+            Frame26=0;
+            UE_LOG(LogTemp,Display,TEXT("NOVA26 loop %d frames=%d"),++Laps26,total);
+        }
+        if(Laps26==0 && Frame26%300==0 && FParse::Param(FCommandLine::Get(),TEXT("NovaShots"))){
+            FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports")/FString::Printf(TEXT("editor26-%d.png"),Frame26),true,false);
+        }
+    }
+ }
+ const double* d=Trace26.GetData()+104*Frame26;
+ auto pos=[&](int body){
+    auto* b=d+6+7*(body-1);
+    return FVector(-161+100*b[0],-100*b[1],21+100*b[2]);
+ };
+ auto rot=[&](int body){
+    auto* b=d+6+7*(body-1);
+    return FQuat(-b[4],b[5],-b[6],b[3]).GetNormalized();
+ };
+ for(int i=0;i<16;i++){
+    int body=1;
+    FVector pivot(0,0,111);
+    if(i>=10){
+        body=i-8;
+        pivot=FVector(0,i<13?-11.7:11.7,((i-10)%3==0)?111.:((i-10)%3==1)?78.:38.);
+    }else if(i>=2){
+        bool left=i<7,upper=i==2 || i==7;
+        body=(left?8:12)+(upper?0:1);
+        pivot=FVector(0,(left?-1:1)*(upper?25:29),upper?152:127.5);
+    }
+    auto q=rot(body);
+    Parts[i]->SetWorldLocationAndRotation(pos(body)-q.RotateVector(pivot),q);
+ }
+ for(int j=0;j<2;j++)Jaws[j]->SetWorldLocationAndRotation(pos(10+j),rot(10+j));
+ Brace->SetWorldLocationAndRotation(pos(14),rot(14));
+ FVector focus(-161+100*d[6],0,116);
+ FVector eye=focus+FVector(253,-329,68);
+ LabCam->SetActorLocationAndRotation(eye,(focus-eye).Rotation());
+ if(pc->GetViewTarget()!=LabCam)pc->SetViewTarget(LabCam);
 }

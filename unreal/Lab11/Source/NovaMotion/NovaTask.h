@@ -66,6 +66,11 @@ private:
  bool CellDone=false,CellShot=false;
  void CellStep(double dt);
  FString BalanceToken;
+ TArray<double> Trace26;
+ int Frame26=0,Laps26=0;
+ bool Freeze26=false,Slow26=false;
+ double Acc26=0;
+ void Replay26(float dt);
  bool CrossHold=false;
  int BalanceTick=0,BalanceResult=0;
  double BalanceWait=0,BalanceClock=0,TiltDeg=0,DriftCm=0,PushN=0;

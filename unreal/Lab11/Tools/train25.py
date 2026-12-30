@@ -5,16 +5,16 @@ from torch.distributions import Categorical
 from autonomy25 import Autonomous,WEIGHTS,policy,run,json,REPORT,np
 
 
-def train():
+def train(factory=Autonomous,weights=WEIGHTS,first=31000,batches=32,report="training25.json"):
     torch.set_num_threads(1)
     torch.manual_seed(25)
     actor=nn.Sequential(nn.Linear(6,32),nn.Tanh(),nn.Linear(32,8))
     critic=nn.Sequential(nn.Linear(6,32),nn.Tanh(),nn.Linear(32,1))
     opt=torch.optim.Adam(list(actor.parameters())+list(critic.parameters()),lr=.004)
-    e=Autonomous()
+    e=factory()
     legs=policy(33)
     log=[]
-    for batch in range(32):
+    for batch in range(batches):
         samples=[]
         def decide(x):
             with torch.no_grad():
@@ -25,7 +25,7 @@ def train():
                 return int(act)
         rewards=[]
         for j in range(64):
-            seed=31000+64*batch+j
+            seed=first+64*batch+j
             r=run(e,legs,seed,decide)
             if e.features is not None:
                 rewards.append({1:1.,2:.2,-1:-1.}[r['status']]-.003*r['peak'])
@@ -44,8 +44,8 @@ def train():
             opt.step()
         log.append(dict(batch=batch,count=len(samples),mean=float(returns.mean())))
         print(log[-1],flush=True)
-    WEIGHTS.write_text(json.dumps([p.detach().tolist() for p in actor.parameters()]))
-    (REPORT/'training25.json').write_text(json.dumps(log,indent=2))
+    weights.write_text(json.dumps([p.detach().tolist() for p in actor.parameters()]))
+    (REPORT/report).write_text(json.dumps(log,indent=2))
 
 
 if __name__=='__main__':
