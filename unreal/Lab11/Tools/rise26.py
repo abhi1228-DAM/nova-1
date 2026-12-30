@@ -6,9 +6,9 @@ from mujoco import rollout
 from carry26 import Carry,REPORT
 
 
-def prone():
+def prone(seed=40000,side=False):
     e=Carry()
-    e.reset(seed=40000)
+    e.reset(seed=seed)
     d,m=e.d,e.m
     # Floor only. The cube rests away from the robot.
     m.geom_contype[1:]=m.body_contype[1:]=1
@@ -16,6 +16,8 @@ def prone():
     m.geom_contype[0]=m.body_contype[0]=2
     d.qpos[2]=.38
     d.qpos[3:7]=[2**-.5,0,2**-.5,0]
+    if side:
+        d.qpos[3:7]=[2**-.5,np.sign(side)*2**-.5,0,0]
     d.qpos[7:25]=0
     d.qpos[25:28]=[0,3,.05]
     mj.mj_forward(m,d)

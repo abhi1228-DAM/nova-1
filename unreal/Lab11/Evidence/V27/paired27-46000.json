@@ -1,0 +1,2002 @@
+[
+  {
+    "seed": 46000,
+    "duration": 6,
+    "adaptive": {
+      "previous": -1,
+      "current": 1,
+      "force": 73.016,
+      "steps": 200,
+      "tilt": 0.39469067604476193,
+      "drift": 0.08564516793289816
+    },
+    "loaded": {
+      "previous": -1,
+      "current": 1,
+      "force": 73.016,
+      "steps": 200,
+      "tilt": 0.5111021771462259,
+      "drift": 0.08914570951792147
+    }
+  },
+  {
+    "seed": 46001,
+    "duration": 6,
+    "adaptive": {
+      "previous": -1,
+      "current": -1,
+      "force": 111.606,
+      "steps": 111,
+      "tilt": 28.61148704603283,
+      "drift": 0.45025978267452393
+    },
+    "loaded": {
+      "previous": -1,
+      "current": -1,
+      "force": 111.606,
+      "steps": 104,
+      "tilt": 29.029226926189686,
+      "drift": 0.27534263413344884
+    }
+  },
+  {
+    "seed": 46002,
+    "duration": 7,
+    "adaptive": {
+      "previous": -1,
+      "current": 1,
+      "force": 82.241,
+      "steps": 200,
+      "tilt": 0.09099646472925511,
+      "drift": 0.05056721924191761
+    },
+    "loaded": {
+      "previous": -1,
+      "current": 1,
+      "force": 82.241,
+      "steps": 200,
+      "tilt": 1.1452151602271252,
+      "drift": 0.042511173876878
+    }
+  },
+  {
+    "seed": 46003,
+    "duration": 7,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 66.766,
+      "steps": 200,
+      "tilt": 0.22564762460080803,
+      "drift": 0.03665974507444929
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 66.766,
+      "steps": 200,
+      "tilt": 0.1652144114550239,
+      "drift": 0.013162991614106856
+    }
+  },
+  {
+    "seed": 46004,
+    "duration": 6,
+    "adaptive": {
+      "previous": -1,
+      "current": 1,
+      "force": 103.443,
+      "steps": 200,
+      "tilt": 0.0587644094087685,
+      "drift": 0.026253630713562973
+    },
+    "loaded": {
+      "previous": -1,
+      "current": 1,
+      "force": 103.443,
+      "steps": 200,
+      "tilt": 0.19367713355394814,
+      "drift": 0.024334668849518716
+    }
+  },
+  {
+    "seed": 46005,
+    "duration": 4,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 84.795,
+      "steps": 200,
+      "tilt": 0.2879761127567995,
+      "drift": 0.010134023865130293
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 84.795,
+      "steps": 200,
+      "tilt": 0.2892189120638558,
+      "drift": 0.010611329750386398
+    }
+  },
+  {
+    "seed": 46006,
+    "duration": 3,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 70.398,
+      "steps": 200,
+      "tilt": 0.29120950448944655,
+      "drift": 0.0029793053519341175
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 70.398,
+      "steps": 200,
+      "tilt": 0.2898590628805495,
+      "drift": 0.000829634514199274
+    }
+  },
+  {
+    "seed": 46007,
+    "duration": 3,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 77.536,
+      "steps": 200,
+      "tilt": 0.282464661947191,
+      "drift": 0.009659929917585049
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 77.536,
+      "steps": 200,
+      "tilt": 0.2779807792379907,
+      "drift": 0.009608977198802998
+    }
+  },
+  {
+    "seed": 46008,
+    "duration": 3,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 77.675,
+      "steps": 200,
+      "tilt": 0.3267783271230271,
+      "drift": 0.0017895125390280002
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 77.675,
+      "steps": 200,
+      "tilt": 0.3418188873928812,
+      "drift": 0.0016585450300990504
+    }
+  },
+  {
+    "seed": 46009,
+    "duration": 7,
+    "adaptive": {
+      "previous": -1,
+      "current": 1,
+      "force": 114.584,
+      "steps": 200,
+      "tilt": 1.0022575421396216,
+      "drift": 0.00804847694371688
+    },
+    "loaded": {
+      "previous": -1,
+      "current": 1,
+      "force": 114.584,
+      "steps": 200,
+      "tilt": 0.7579918301460842,
+      "drift": 0.0243554214926652
+    }
+  },
+  {
+    "seed": 46010,
+    "duration": 5,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 107.855,
+      "steps": 200,
+      "tilt": 0.6113035702192027,
+      "drift": 0.012484980876226634
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 107.855,
+      "steps": 200,
+      "tilt": 0.39289893774666834,
+      "drift": 0.01984596933107452
+    }
+  },
+  {
+    "seed": 46011,
+    "duration": 4,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 57.838,
+      "steps": 200,
+      "tilt": 0.27542620764778547,
+      "drift": 0.0017772499282522622
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 57.838,
+      "steps": 200,
+      "tilt": 0.2736119494221925,
+      "drift": 0.0017646957657054957
+    }
+  },
+  {
+    "seed": 46012,
+    "duration": 3,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 74.052,
+      "steps": 200,
+      "tilt": 0.28042228157922355,
+      "drift": 0.006223187447076481
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 74.052,
+      "steps": 200,
+      "tilt": 0.2819286211427606,
+      "drift": 0.005843018943917379
+    }
+  },
+  {
+    "seed": 46013,
+    "duration": 4,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 59.418,
+      "steps": 200,
+      "tilt": 0.2727094391571067,
+      "drift": 0.0023970252489764737
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 59.418,
+      "steps": 200,
+      "tilt": 0.2812186686844757,
+      "drift": 0.00233625329667657
+    }
+  },
+  {
+    "seed": 46014,
+    "duration": 4,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 66.704,
+      "steps": 200,
+      "tilt": 0.2687072497713174,
+      "drift": 0.011008406265699011
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 66.704,
+      "steps": 200,
+      "tilt": 0.2677341872540461,
+      "drift": 0.010491139827737774
+    }
+  },
+  {
+    "seed": 46015,
+    "duration": 3,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 50.031,
+      "steps": 200,
+      "tilt": 0.29690665108600117,
+      "drift": 0.007383131240004048
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 50.031,
+      "steps": 200,
+      "tilt": 0.2980291086455312,
+      "drift": 0.0069577900190289305
+    }
+  },
+  {
+    "seed": 46016,
+    "duration": 3,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 91.984,
+      "steps": 200,
+      "tilt": 0.3189880526106174,
+      "drift": 0.009013264028909987
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 91.984,
+      "steps": 200,
+      "tilt": 0.32047079209735524,
+      "drift": 0.007812363330835337
+    }
+  },
+  {
+    "seed": 46017,
+    "duration": 7,
+    "adaptive": {
+      "previous": -1,
+      "current": -1,
+      "force": 149.594,
+      "steps": 77,
+      "tilt": 17.572567434210328,
+      "drift": 0.45503636413026355
+    },
+    "loaded": {
+      "previous": -1,
+      "current": -1,
+      "force": 149.594,
+      "steps": 74,
+      "tilt": 16.528271943238444,
+      "drift": 0.45020611120207843
+    }
+  },
+  {
+    "seed": 46018,
+    "duration": 6,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 94.792,
+      "steps": 200,
+      "tilt": 0.18660921932938834,
+      "drift": 0.021250066365200472
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 94.792,
+      "steps": 200,
+      "tilt": 0.27373156574790125,
+      "drift": 0.013386281586288995
+    }
+  },
+  {
+    "seed": 46019,
+    "duration": 5,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 57.208,
+      "steps": 200,
+      "tilt": 0.3221569310005088,
+      "drift": 0.008496659693041145
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 57.208,
+      "steps": 200,
+      "tilt": 0.31744569626262437,
+      "drift": 0.008140709365183222
+    }
+  },
+  {
+    "seed": 46020,
+    "duration": 5,
+    "adaptive": {
+      "previous": -1,
+      "current": 1,
+      "force": 127.923,
+      "steps": 200,
+      "tilt": 0.4099307616920928,
+      "drift": 0.05071618562858077
+    },
+    "loaded": {
+      "previous": -1,
+      "current": 1,
+      "force": 127.923,
+      "steps": 200,
+      "tilt": 0.37888768564864483,
+      "drift": 0.08280756716046404
+    }
+  },
+  {
+    "seed": 46021,
+    "duration": 3,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 116.016,
+      "steps": 200,
+      "tilt": 0.28073168058422826,
+      "drift": 0.00973078486630906
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 116.016,
+      "steps": 200,
+      "tilt": 0.28096747284737694,
+      "drift": 0.009751273953531411
+    }
+  },
+  {
+    "seed": 46022,
+    "duration": 6,
+    "adaptive": {
+      "previous": -1,
+      "current": 1,
+      "force": 112.092,
+      "steps": 200,
+      "tilt": 0.013292017069270903,
+      "drift": 0.041929550615286554
+    },
+    "loaded": {
+      "previous": -1,
+      "current": 1,
+      "force": 112.092,
+      "steps": 200,
+      "tilt": 0.3834349148647334,
+      "drift": 0.07745679395310483
+    }
+  },
+  {
+    "seed": 46023,
+    "duration": 4,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 79.191,
+      "steps": 200,
+      "tilt": 0.2807370333788917,
+      "drift": 0.07851184366090314
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 79.191,
+      "steps": 200,
+      "tilt": 0.2940072848319983,
+      "drift": 0.013439858573888658
+    }
+  },
+  {
+    "seed": 46024,
+    "duration": 4,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 58.444,
+      "steps": 200,
+      "tilt": 0.27705827299797947,
+      "drift": 0.0022880679295071062
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 58.444,
+      "steps": 200,
+      "tilt": 0.2759087629076041,
+      "drift": 0.0023259945805110026
+    }
+  },
+  {
+    "seed": 46025,
+    "duration": 6,
+    "adaptive": {
+      "previous": -1,
+      "current": 1,
+      "force": 127.949,
+      "steps": 200,
+      "tilt": 0.7350240724251822,
+      "drift": 0.08243315622151598
+    },
+    "loaded": {
+      "previous": -1,
+      "current": 1,
+      "force": 127.949,
+      "steps": 200,
+      "tilt": 0.5423923112531425,
+      "drift": 0.02393822119976359
+    }
+  },
+  {
+    "seed": 46026,
+    "duration": 4,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 55.215,
+      "steps": 200,
+      "tilt": 0.3107587404417518,
+      "drift": 0.0018228005523763721
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 55.215,
+      "steps": 200,
+      "tilt": 0.3250758748586144,
+      "drift": 0.0016968105487343206
+    }
+  },
+  {
+    "seed": 46027,
+    "duration": 5,
+    "adaptive": {
+      "previous": -1,
+      "current": 1,
+      "force": 82.504,
+      "steps": 200,
+      "tilt": 0.20547651628916438,
+      "drift": 0.013831204553741802
+    },
+    "loaded": {
+      "previous": -1,
+      "current": 1,
+      "force": 82.504,
+      "steps": 200,
+      "tilt": 0.1261335509538375,
+      "drift": 0.024357481827829437
+    }
+  },
+  {
+    "seed": 46028,
+    "duration": 3,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 116.106,
+      "steps": 200,
+      "tilt": 0.3441257210116096,
+      "drift": 0.0032259555233563938
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 116.106,
+      "steps": 200,
+      "tilt": 0.35705149937660635,
+      "drift": 0.003000816879795448
+    }
+  },
+  {
+    "seed": 46029,
+    "duration": 7,
+    "adaptive": {
+      "previous": -1,
+      "current": 1,
+      "force": 117.04,
+      "steps": 200,
+      "tilt": 1.001783900742142,
+      "drift": 0.09218366039951459
+    },
+    "loaded": {
+      "previous": -1,
+      "current": 2,
+      "force": 117.04,
+      "steps": 200,
+      "tilt": 1.4772921958166285,
+      "drift": 0.08371661970094683
+    }
+  },
+  {
+    "seed": 46030,
+    "duration": 7,
+    "adaptive": {
+      "previous": -1,
+      "current": 1,
+      "force": 144.274,
+      "steps": 200,
+      "tilt": 1.178121548380042,
+      "drift": 0.07261291231524193
+    },
+    "loaded": {
+      "previous": -1,
+      "current": -1,
+      "force": 144.274,
+      "steps": 68,
+      "tilt": 29.613426598183526,
+      "drift": 0.16817563052819326
+    }
+  },
+  {
+    "seed": 46031,
+    "duration": 4,
+    "adaptive": {
+      "previous": -1,
+      "current": 1,
+      "force": 116.414,
+      "steps": 200,
+      "tilt": 0.5337639615705163,
+      "drift": 0.02717847006135838
+    },
+    "loaded": {
+      "previous": -1,
+      "current": 1,
+      "force": 116.414,
+      "steps": 200,
+      "tilt": 0.20945854627282992,
+      "drift": 0.026087348349336462
+    }
+  },
+  {
+    "seed": 46032,
+    "duration": 5,
+    "adaptive": {
+      "previous": -1,
+      "current": 1,
+      "force": 136.09,
+      "steps": 200,
+      "tilt": 0.8270364755747285,
+      "drift": 0.058955660539946574
+    },
+    "loaded": {
+      "previous": -1,
+      "current": 1,
+      "force": 136.09,
+      "steps": 200,
+      "tilt": 0.6642718116103216,
+      "drift": 0.07180281993889488
+    }
+  },
+  {
+    "seed": 46033,
+    "duration": 7,
+    "adaptive": {
+      "previous": -1,
+      "current": 1,
+      "force": 114.709,
+      "steps": 200,
+      "tilt": 0.28014578853796634,
+      "drift": 0.002362050727684723
+    },
+    "loaded": {
+      "previous": -1,
+      "current": 1,
+      "force": 114.709,
+      "steps": 200,
+      "tilt": 0.15440784121281179,
+      "drift": 0.09727085133255797
+    }
+  },
+  {
+    "seed": 46034,
+    "duration": 3,
+    "adaptive": {
+      "previous": -1,
+      "current": 1,
+      "force": 122.324,
+      "steps": 200,
+      "tilt": 0.10772784739560462,
+      "drift": 0.07877811645886797
+    },
+    "loaded": {
+      "previous": -1,
+      "current": 1,
+      "force": 122.324,
+      "steps": 200,
+      "tilt": 0.4107970242936864,
+      "drift": 0.04041078769122346
+    }
+  },
+  {
+    "seed": 46035,
+    "duration": 7,
+    "adaptive": {
+      "previous": -1,
+      "current": -1,
+      "force": 147.394,
+      "steps": 64,
+      "tilt": 29.417657468017424,
+      "drift": 0.15285430829741
+    },
+    "loaded": {
+      "previous": -1,
+      "current": -1,
+      "force": 147.394,
+      "steps": 90,
+      "tilt": 2.6129475694109727,
+      "drift": 0.45101244085351033
+    }
+  },
+  {
+    "seed": 46036,
+    "duration": 3,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 127.981,
+      "steps": 200,
+      "tilt": 0.13773782494860276,
+      "drift": 0.012542526417671604
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 127.981,
+      "steps": 200,
+      "tilt": 0.1670240455683461,
+      "drift": 0.005078114648560882
+    }
+  },
+  {
+    "seed": 46037,
+    "duration": 5,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 93.619,
+      "steps": 200,
+      "tilt": 0.41591066741868227,
+      "drift": 0.01231330444464116
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 93.619,
+      "steps": 200,
+      "tilt": 0.3963833318001761,
+      "drift": 0.013864926473427195
+    }
+  },
+  {
+    "seed": 46038,
+    "duration": 3,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 113.231,
+      "steps": 200,
+      "tilt": 0.2746400856860631,
+      "drift": 0.002285867659216392
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 113.231,
+      "steps": 200,
+      "tilt": 0.1591736374071209,
+      "drift": 0.01038573863759649
+    }
+  },
+  {
+    "seed": 46039,
+    "duration": 6,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 50.513,
+      "steps": 200,
+      "tilt": 0.2603790524360889,
+      "drift": 0.004327080849048349
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 50.513,
+      "steps": 200,
+      "tilt": 0.26361999268681785,
+      "drift": 0.0040004297271005115
+    }
+  },
+  {
+    "seed": 46040,
+    "duration": 4,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 69.119,
+      "steps": 200,
+      "tilt": 0.2974931080609173,
+      "drift": 0.0009043771133244426
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 69.119,
+      "steps": 200,
+      "tilt": 0.2875455980368105,
+      "drift": 0.0009725368917816998
+    }
+  },
+  {
+    "seed": 46041,
+    "duration": 7,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 84.969,
+      "steps": 200,
+      "tilt": 0.5309017628141766,
+      "drift": 0.02231798769136287
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 84.969,
+      "steps": 200,
+      "tilt": 0.9076997313087356,
+      "drift": 0.03320661312681373
+    }
+  },
+  {
+    "seed": 46042,
+    "duration": 7,
+    "adaptive": {
+      "previous": -1,
+      "current": 1,
+      "force": 109.019,
+      "steps": 200,
+      "tilt": 0.09877644710350678,
+      "drift": 0.04192302895225837
+    },
+    "loaded": {
+      "previous": -1,
+      "current": 1,
+      "force": 109.019,
+      "steps": 200,
+      "tilt": 0.37528476240363834,
+      "drift": 0.01766124342672047
+    }
+  },
+  {
+    "seed": 46043,
+    "duration": 7,
+    "adaptive": {
+      "previous": -1,
+      "current": 1,
+      "force": 101.933,
+      "steps": 200,
+      "tilt": 1.832016187384642,
+      "drift": 0.028268538239415057
+    },
+    "loaded": {
+      "previous": -1,
+      "current": 1,
+      "force": 101.933,
+      "steps": 200,
+      "tilt": 0.3633110481389416,
+      "drift": 0.038627926315179674
+    }
+  },
+  {
+    "seed": 46044,
+    "duration": 7,
+    "adaptive": {
+      "previous": -1,
+      "current": -1,
+      "force": 134.564,
+      "steps": 70,
+      "tilt": 29.25672350036654,
+      "drift": 0.29170774265618904
+    },
+    "loaded": {
+      "previous": -1,
+      "current": 1,
+      "force": 134.564,
+      "steps": 200,
+      "tilt": 0.17225636325696686,
+      "drift": 0.05302900979543404
+    }
+  },
+  {
+    "seed": 46045,
+    "duration": 5,
+    "adaptive": {
+      "previous": -1,
+      "current": 1,
+      "force": 109.44,
+      "steps": 200,
+      "tilt": 0.04417064425624804,
+      "drift": 0.046515210443225756
+    },
+    "loaded": {
+      "previous": -1,
+      "current": 1,
+      "force": 109.44,
+      "steps": 200,
+      "tilt": 0.5416893949305627,
+      "drift": 0.06699383899873454
+    }
+  },
+  {
+    "seed": 46046,
+    "duration": 6,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 62.542,
+      "steps": 200,
+      "tilt": 0.385426536523917,
+      "drift": 0.02203598710562007
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 62.542,
+      "steps": 200,
+      "tilt": 0.3667888391090386,
+      "drift": 0.02094799561385266
+    }
+  },
+  {
+    "seed": 46047,
+    "duration": 7,
+    "adaptive": {
+      "previous": -1,
+      "current": 1,
+      "force": 97.155,
+      "steps": 200,
+      "tilt": 0.380719784105238,
+      "drift": 0.024754447988996946
+    },
+    "loaded": {
+      "previous": -1,
+      "current": 2,
+      "force": 97.155,
+      "steps": 200,
+      "tilt": 2.2503053609178854,
+      "drift": 0.10253961313097167
+    }
+  },
+  {
+    "seed": 46048,
+    "duration": 7,
+    "adaptive": {
+      "previous": -1,
+      "current": -1,
+      "force": 148.806,
+      "steps": 64,
+      "tilt": 32.116259700260244,
+      "drift": 0.18039771029144233
+    },
+    "loaded": {
+      "previous": -1,
+      "current": -1,
+      "force": 148.806,
+      "steps": 78,
+      "tilt": 28.08597702537055,
+      "drift": 0.46524568841712033
+    }
+  },
+  {
+    "seed": 46049,
+    "duration": 7,
+    "adaptive": {
+      "previous": 2,
+      "current": 1,
+      "force": 99.367,
+      "steps": 200,
+      "tilt": 0.3068935899564071,
+      "drift": 0.03201319698590067
+    },
+    "loaded": {
+      "previous": 2,
+      "current": -1,
+      "force": 99.367,
+      "steps": 89,
+      "tilt": 28.799008785228168,
+      "drift": 0.3655684453091931
+    }
+  },
+  {
+    "seed": 46050,
+    "duration": 3,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 81.751,
+      "steps": 200,
+      "tilt": 0.37380277497584824,
+      "drift": 0.001905945914485392
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 81.751,
+      "steps": 200,
+      "tilt": 0.38745158368796373,
+      "drift": 0.0019125737820486195
+    }
+  },
+  {
+    "seed": 46051,
+    "duration": 4,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 129.259,
+      "steps": 200,
+      "tilt": 0.06575161159954589,
+      "drift": 0.011949704062101399
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 129.259,
+      "steps": 200,
+      "tilt": 0.06914811923141495,
+      "drift": 0.010793288268168033
+    }
+  },
+  {
+    "seed": 46052,
+    "duration": 7,
+    "adaptive": {
+      "previous": -1,
+      "current": 1,
+      "force": 107.074,
+      "steps": 200,
+      "tilt": 0.2851756762397746,
+      "drift": 0.049439598159897284
+    },
+    "loaded": {
+      "previous": -1,
+      "current": 1,
+      "force": 107.074,
+      "steps": 200,
+      "tilt": 0.2155626686343538,
+      "drift": 0.0174083205992939
+    }
+  },
+  {
+    "seed": 46053,
+    "duration": 5,
+    "adaptive": {
+      "previous": -1,
+      "current": 1,
+      "force": 143.771,
+      "steps": 200,
+      "tilt": 1.1447940805422665,
+      "drift": 0.07049937904284187
+    },
+    "loaded": {
+      "previous": -1,
+      "current": 2,
+      "force": 143.771,
+      "steps": 200,
+      "tilt": 0.31346220914118234,
+      "drift": 0.18105646071901577
+    }
+  },
+  {
+    "seed": 46054,
+    "duration": 7,
+    "adaptive": {
+      "previous": -1,
+      "current": 1,
+      "force": 89.222,
+      "steps": 200,
+      "tilt": 0.8667335136592026,
+      "drift": 0.05533741387795002
+    },
+    "loaded": {
+      "previous": 2,
+      "current": 1,
+      "force": 89.222,
+      "steps": 200,
+      "tilt": 1.0708423504057147,
+      "drift": 0.02476768279126285
+    }
+  },
+  {
+    "seed": 46055,
+    "duration": 6,
+    "adaptive": {
+      "previous": -1,
+      "current": 2,
+      "force": 106.531,
+      "steps": 200,
+      "tilt": 2.5222312712739168,
+      "drift": 0.16297010141010468
+    },
+    "loaded": {
+      "previous": -1,
+      "current": 1,
+      "force": 106.531,
+      "steps": 200,
+      "tilt": 1.015866717961801,
+      "drift": 0.09828027826534999
+    }
+  },
+  {
+    "seed": 46056,
+    "duration": 6,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 74.446,
+      "steps": 200,
+      "tilt": 0.3960956497325094,
+      "drift": 0.017094966279598327
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 74.446,
+      "steps": 200,
+      "tilt": 0.4666304155036113,
+      "drift": 0.007613056548873395
+    }
+  },
+  {
+    "seed": 46057,
+    "duration": 3,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 105.04,
+      "steps": 200,
+      "tilt": 0.3281239995756705,
+      "drift": 0.008743549578471916
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 105.04,
+      "steps": 200,
+      "tilt": 0.3332562708026888,
+      "drift": 0.009055265927555843
+    }
+  },
+  {
+    "seed": 46058,
+    "duration": 5,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 67.841,
+      "steps": 200,
+      "tilt": 0.2778522521512432,
+      "drift": 0.007643786008301893
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 67.841,
+      "steps": 200,
+      "tilt": 0.28843671688176714,
+      "drift": 0.006604778036569872
+    }
+  },
+  {
+    "seed": 46059,
+    "duration": 5,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 74.988,
+      "steps": 200,
+      "tilt": 0.3626501903596265,
+      "drift": 0.019337723304308635
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 74.988,
+      "steps": 200,
+      "tilt": 0.3587125541712757,
+      "drift": 0.017396160890133378
+    }
+  },
+  {
+    "seed": 46060,
+    "duration": 3,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 114.961,
+      "steps": 200,
+      "tilt": 0.28289450590407844,
+      "drift": 0.003982913522895617
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 114.961,
+      "steps": 200,
+      "tilt": 0.2941183285079957,
+      "drift": 0.005114371669870852
+    }
+  },
+  {
+    "seed": 46061,
+    "duration": 6,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 52.051,
+      "steps": 200,
+      "tilt": 0.2399256008988326,
+      "drift": 0.025297973999511114
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 52.051,
+      "steps": 200,
+      "tilt": 0.21843772461779973,
+      "drift": 0.02877933212488494
+    }
+  },
+  {
+    "seed": 46062,
+    "duration": 4,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 67.065,
+      "steps": 200,
+      "tilt": 0.2907368528379673,
+      "drift": 0.0012495741130126123
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 67.065,
+      "steps": 200,
+      "tilt": 0.28400847633708814,
+      "drift": 0.0012756782303870295
+    }
+  },
+  {
+    "seed": 46063,
+    "duration": 3,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 102.587,
+      "steps": 200,
+      "tilt": 0.27155532015185835,
+      "drift": 0.013428549229888648
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 102.587,
+      "steps": 200,
+      "tilt": 0.26381769368082386,
+      "drift": 0.012721332788314397
+    }
+  },
+  {
+    "seed": 46064,
+    "duration": 4,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 84.672,
+      "steps": 200,
+      "tilt": 0.5453413618084954,
+      "drift": 0.005061772993294722
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 84.672,
+      "steps": 200,
+      "tilt": 0.4834898376073618,
+      "drift": 0.0058516531195563805
+    }
+  },
+  {
+    "seed": 46065,
+    "duration": 5,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 77.919,
+      "steps": 200,
+      "tilt": 0.12138399356342558,
+      "drift": 0.041266271621261445
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 77.919,
+      "steps": 200,
+      "tilt": 0.12651750693377606,
+      "drift": 0.028148599593866522
+    }
+  },
+  {
+    "seed": 46066,
+    "duration": 7,
+    "adaptive": {
+      "previous": -1,
+      "current": 1,
+      "force": 104.369,
+      "steps": 200,
+      "tilt": 1.343020500485913,
+      "drift": 0.028385126057809882
+    },
+    "loaded": {
+      "previous": -1,
+      "current": 1,
+      "force": 104.369,
+      "steps": 200,
+      "tilt": 1.3131247402528539,
+      "drift": 0.0806854901460708
+    }
+  },
+  {
+    "seed": 46067,
+    "duration": 3,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 117.817,
+      "steps": 200,
+      "tilt": 0.16290329147346297,
+      "drift": 0.00016455546059956528
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 117.817,
+      "steps": 200,
+      "tilt": 0.15797501812382667,
+      "drift": 0.0002696113680552556
+    }
+  },
+  {
+    "seed": 46068,
+    "duration": 4,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 73.856,
+      "steps": 200,
+      "tilt": 0.20035109301780676,
+      "drift": 0.036008914843464024
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 73.856,
+      "steps": 200,
+      "tilt": 0.258835270450751,
+      "drift": 0.017898924358843847
+    }
+  },
+  {
+    "seed": 46069,
+    "duration": 3,
+    "adaptive": {
+      "previous": -1,
+      "current": 1,
+      "force": 136.499,
+      "steps": 200,
+      "tilt": 0.21134102821837164,
+      "drift": 0.03534466606180883
+    },
+    "loaded": {
+      "previous": -1,
+      "current": 1,
+      "force": 136.499,
+      "steps": 200,
+      "tilt": 0.1828360226635681,
+      "drift": 0.038612075274148935
+    }
+  },
+  {
+    "seed": 46070,
+    "duration": 7,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 79.859,
+      "steps": 200,
+      "tilt": 0.4611865793593935,
+      "drift": 0.02751717831308605
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 79.859,
+      "steps": 200,
+      "tilt": 0.4622012172739895,
+      "drift": 0.029404402600301246
+    }
+  },
+  {
+    "seed": 46071,
+    "duration": 7,
+    "adaptive": {
+      "previous": -1,
+      "current": 1,
+      "force": 74.107,
+      "steps": 200,
+      "tilt": 0.1749182505320495,
+      "drift": 0.065865547684888
+    },
+    "loaded": {
+      "previous": -1,
+      "current": 1,
+      "force": 74.107,
+      "steps": 200,
+      "tilt": 0.07380652449241801,
+      "drift": 0.049994337968599444
+    }
+  },
+  {
+    "seed": 46072,
+    "duration": 6,
+    "adaptive": {
+      "previous": -1,
+      "current": 1,
+      "force": 89.491,
+      "steps": 200,
+      "tilt": 1.8073389768048786,
+      "drift": 0.026462194734414413
+    },
+    "loaded": {
+      "previous": -1,
+      "current": 1,
+      "force": 89.491,
+      "steps": 200,
+      "tilt": 0.36937980530486303,
+      "drift": 0.009047733850482046
+    }
+  },
+  {
+    "seed": 46073,
+    "duration": 6,
+    "adaptive": {
+      "previous": -1,
+      "current": 1,
+      "force": 112.128,
+      "steps": 200,
+      "tilt": 0.07626441852217831,
+      "drift": 0.09316125410899743
+    },
+    "loaded": {
+      "previous": -1,
+      "current": 1,
+      "force": 112.128,
+      "steps": 200,
+      "tilt": 0.5809184823960615,
+      "drift": 0.017582326065349922
+    }
+  },
+  {
+    "seed": 46074,
+    "duration": 5,
+    "adaptive": {
+      "previous": -1,
+      "current": 1,
+      "force": 132.312,
+      "steps": 200,
+      "tilt": 0.4119337841050669,
+      "drift": 0.06269340088138892
+    },
+    "loaded": {
+      "previous": -1,
+      "current": 1,
+      "force": 132.312,
+      "steps": 200,
+      "tilt": 0.6385474833536311,
+      "drift": 0.02917103891305215
+    }
+  },
+  {
+    "seed": 46075,
+    "duration": 5,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 66.969,
+      "steps": 200,
+      "tilt": 0.16963177601895793,
+      "drift": 0.0006788822510673274
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 66.969,
+      "steps": 200,
+      "tilt": 0.16518385956528633,
+      "drift": 0.0005993787398005741
+    }
+  },
+  {
+    "seed": 46076,
+    "duration": 4,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 75.502,
+      "steps": 200,
+      "tilt": 0.32125449893512786,
+      "drift": 0.00312031162158093
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 75.502,
+      "steps": 200,
+      "tilt": 0.31609595628558695,
+      "drift": 0.00280175785730403
+    }
+  },
+  {
+    "seed": 46077,
+    "duration": 6,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 57.96,
+      "steps": 200,
+      "tilt": 0.5076097123586806,
+      "drift": 0.01882031904041966
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 57.96,
+      "steps": 200,
+      "tilt": 0.49523677348514905,
+      "drift": 0.016796117444101942
+    }
+  },
+  {
+    "seed": 46078,
+    "duration": 7,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 71.344,
+      "steps": 200,
+      "tilt": 0.3321579457842055,
+      "drift": 0.0196459880015399
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 71.344,
+      "steps": 200,
+      "tilt": 0.32340276415530544,
+      "drift": 0.015526606147277387
+    }
+  },
+  {
+    "seed": 46079,
+    "duration": 6,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 56.249,
+      "steps": 200,
+      "tilt": 0.2848015436338354,
+      "drift": 0.003203335000868687
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 56.249,
+      "steps": 200,
+      "tilt": 0.2949560867082037,
+      "drift": 0.0028378623098315125
+    }
+  },
+  {
+    "seed": 46080,
+    "duration": 4,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 101.891,
+      "steps": 200,
+      "tilt": 0.20862489564413436,
+      "drift": 0.02919500208927551
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 101.891,
+      "steps": 200,
+      "tilt": 0.23858342375721164,
+      "drift": 0.030590979738654902
+    }
+  },
+  {
+    "seed": 46081,
+    "duration": 6,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 85.94,
+      "steps": 200,
+      "tilt": 0.3260556201700635,
+      "drift": 0.04182526431895451
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 85.94,
+      "steps": 200,
+      "tilt": 0.4787303868585851,
+      "drift": 0.03806739472389548
+    }
+  },
+  {
+    "seed": 46082,
+    "duration": 7,
+    "adaptive": {
+      "previous": -1,
+      "current": 2,
+      "force": 147.263,
+      "steps": 200,
+      "tilt": 1.1436150246393,
+      "drift": 0.10655137231341832
+    },
+    "loaded": {
+      "previous": -1,
+      "current": 2,
+      "force": 147.263,
+      "steps": 200,
+      "tilt": 0.8689105212193013,
+      "drift": 0.1061942195002112
+    }
+  },
+  {
+    "seed": 46083,
+    "duration": 5,
+    "adaptive": {
+      "previous": -1,
+      "current": 1,
+      "force": 132.171,
+      "steps": 200,
+      "tilt": 0.3487458835079713,
+      "drift": 0.071632260677183
+    },
+    "loaded": {
+      "previous": -1,
+      "current": 1,
+      "force": 132.171,
+      "steps": 200,
+      "tilt": 0.20426795876160375,
+      "drift": 0.014988464118994915
+    }
+  },
+  {
+    "seed": 46084,
+    "duration": 6,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 76.052,
+      "steps": 200,
+      "tilt": 0.120884730448665,
+      "drift": 0.008109888787352052
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 76.052,
+      "steps": 200,
+      "tilt": 0.12036663909783667,
+      "drift": 0.005928801531610372
+    }
+  },
+  {
+    "seed": 46085,
+    "duration": 5,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 99.051,
+      "steps": 200,
+      "tilt": 0.3989486081301293,
+      "drift": 0.04924714218273827
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 99.051,
+      "steps": 200,
+      "tilt": 0.41868235078135535,
+      "drift": 0.03539877008479503
+    }
+  },
+  {
+    "seed": 46086,
+    "duration": 7,
+    "adaptive": {
+      "previous": -1,
+      "current": -1,
+      "force": 143.047,
+      "steps": 65,
+      "tilt": 28.9963951991205,
+      "drift": 0.2016024471917023
+    },
+    "loaded": {
+      "previous": -1,
+      "current": -1,
+      "force": 143.047,
+      "steps": 66,
+      "tilt": 30.107829322439812,
+      "drift": 0.21432362618207196
+    }
+  },
+  {
+    "seed": 46087,
+    "duration": 5,
+    "adaptive": {
+      "previous": -1,
+      "current": 1,
+      "force": 96.56,
+      "steps": 200,
+      "tilt": 0.012318181691168687,
+      "drift": 0.0826868515712542
+    },
+    "loaded": {
+      "previous": -1,
+      "current": 1,
+      "force": 96.56,
+      "steps": 200,
+      "tilt": 0.9727532960839166,
+      "drift": 0.06075419495652878
+    }
+  },
+  {
+    "seed": 46088,
+    "duration": 7,
+    "adaptive": {
+      "previous": -1,
+      "current": 2,
+      "force": 123.562,
+      "steps": 200,
+      "tilt": 1.2046680563435697,
+      "drift": 0.20713950164436365
+    },
+    "loaded": {
+      "previous": -1,
+      "current": -1,
+      "force": 123.562,
+      "steps": 86,
+      "tilt": 14.386395767412655,
+      "drift": 0.4564865047262459
+    }
+  },
+  {
+    "seed": 46089,
+    "duration": 4,
+    "adaptive": {
+      "previous": -1,
+      "current": 2,
+      "force": 116.715,
+      "steps": 200,
+      "tilt": 2.343911864143413,
+      "drift": 0.09430501040197072
+    },
+    "loaded": {
+      "previous": -1,
+      "current": 1,
+      "force": 116.715,
+      "steps": 200,
+      "tilt": 0.15258744337985222,
+      "drift": 0.04697041439903871
+    }
+  },
+  {
+    "seed": 46090,
+    "duration": 7,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 85.025,
+      "steps": 200,
+      "tilt": 0.060191087735223296,
+      "drift": 0.04738723050649217
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 85.025,
+      "steps": 200,
+      "tilt": 0.46659310238970714,
+      "drift": 0.027615726634566032
+    }
+  },
+  {
+    "seed": 46091,
+    "duration": 6,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 81.443,
+      "steps": 200,
+      "tilt": 0.2854980442576401,
+      "drift": 0.0689664046148356
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 81.443,
+      "steps": 200,
+      "tilt": 0.4712004831704677,
+      "drift": 0.07847970350822835
+    }
+  },
+  {
+    "seed": 46092,
+    "duration": 7,
+    "adaptive": {
+      "previous": -1,
+      "current": -1,
+      "force": 110.295,
+      "steps": 79,
+      "tilt": 24.00387827746022,
+      "drift": 0.45162745435965035
+    },
+    "loaded": {
+      "previous": -1,
+      "current": -1,
+      "force": 110.295,
+      "steps": 88,
+      "tilt": 19.809770773644107,
+      "drift": 0.4602290329393398
+    }
+  },
+  {
+    "seed": 46093,
+    "duration": 5,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 106.214,
+      "steps": 200,
+      "tilt": 0.4456143602376161,
+      "drift": 0.01674002954964654
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 106.214,
+      "steps": 200,
+      "tilt": 0.44708896535208204,
+      "drift": 0.04361875807178159
+    }
+  },
+  {
+    "seed": 46094,
+    "duration": 7,
+    "adaptive": {
+      "previous": -1,
+      "current": -1,
+      "force": 135.456,
+      "steps": 91,
+      "tilt": 17.941387435168952,
+      "drift": 0.4584162835219124
+    },
+    "loaded": {
+      "previous": -1,
+      "current": -1,
+      "force": 135.456,
+      "steps": 71,
+      "tilt": 30.611966471960656,
+      "drift": 0.30116513848372845
+    }
+  },
+  {
+    "seed": 46095,
+    "duration": 6,
+    "adaptive": {
+      "previous": -1,
+      "current": -1,
+      "force": 128.762,
+      "steps": 86,
+      "tilt": 6.909712407201631,
+      "drift": 0.4536753846648442
+    },
+    "loaded": {
+      "previous": -1,
+      "current": -1,
+      "force": 128.762,
+      "steps": 81,
+      "tilt": 13.182193783959704,
+      "drift": 0.46047011542433525
+    }
+  },
+  {
+    "seed": 46096,
+    "duration": 6,
+    "adaptive": {
+      "previous": -1,
+      "current": 1,
+      "force": 100.503,
+      "steps": 200,
+      "tilt": 0.05785904731432761,
+      "drift": 0.039619241380718234
+    },
+    "loaded": {
+      "previous": -1,
+      "current": 1,
+      "force": 100.503,
+      "steps": 200,
+      "tilt": 2.085383565395406,
+      "drift": 0.025344104376738907
+    }
+  },
+  {
+    "seed": 46097,
+    "duration": 5,
+    "adaptive": {
+      "previous": 2,
+      "current": 1,
+      "force": 148.881,
+      "steps": 200,
+      "tilt": 0.21293127927850306,
+      "drift": 0.021940962081894902
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 148.881,
+      "steps": 200,
+      "tilt": 0.06262012380700979,
+      "drift": 0.05127545918210007
+    }
+  },
+  {
+    "seed": 46098,
+    "duration": 6,
+    "adaptive": {
+      "previous": -1,
+      "current": -1,
+      "force": 128.243,
+      "steps": 87,
+      "tilt": 7.076326988616146,
+      "drift": 0.4621815054560601
+    },
+    "loaded": {
+      "previous": -1,
+      "current": -1,
+      "force": 128.243,
+      "steps": 87,
+      "tilt": 6.936486670725005,
+      "drift": 0.46488881128164006
+    }
+  },
+  {
+    "seed": 46099,
+    "duration": 7,
+    "adaptive": {
+      "previous": 1,
+      "current": 1,
+      "force": 56.679,
+      "steps": 200,
+      "tilt": 0.23995686385196513,
+      "drift": 0.004046774537348204
+    },
+    "loaded": {
+      "previous": 1,
+      "current": 1,
+      "force": 56.679,
+      "steps": 200,
+      "tilt": 0.2479403406259488,
+      "drift": 0.002674098789069399
+    }
+  }
+]

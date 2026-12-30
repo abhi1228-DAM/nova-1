@@ -1,5 +1,7 @@
 # NOVA-1 · Humanoid robotics simulation
 
+**[V2.7 · Push and floor recovery experiments](unreal/Lab11/V2.7.md)**
+
 **[V2.6 · Continuous Unreal Editor carry replay](unreal/Lab11/V2.6.md)**
 
 **[V2.5 · Recovery and loaded crossings](unreal/Lab11/V2.5.md)**
