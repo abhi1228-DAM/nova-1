@@ -48,3 +48,14 @@ class LiveTests(unittest.TestCase):
             with self.assertRaises(Restart):
                 e.trial(cam, 62001, COMMAND, save=True)
             self.assertEqual(e.t, 1)
+
+    def test_editor_proof(self):
+        from check40 import match
+        row = '{"seed":1,"result":"complete","ticks":986,"applied":[35,true]}'
+        log = ('NOVA40 seed 1 tick 1 force 0 result 0\n'
+               'NOVA40 seed 1 tick 500 force 35 result 0\n'
+               'NOVA40 seed 1 tick 986 force 0 result 1')
+        self.assertEqual(match(row, log)['controller']['seed'], 1)
+        for invalid in (log[:-1], log.replace('35', '20'), log.replace('986', '900')):
+            with self.assertRaises(ValueError):
+                match(row, invalid)

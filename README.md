@@ -1,5 +1,7 @@
 # NOVA-1 · Humanoid robotics simulation
 
+**[V4.0 · Live Unreal recovery lab and controls](unreal/Lab11/V4.0.md)**
+
 **[V2.9 · Recover a dropped cube](unreal/Lab11/V2.9.md)**
 
 **[V2.8 · Resume an interrupted arm task](unreal/Lab11/V2.8.md)**
