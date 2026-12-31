@@ -204,7 +204,8 @@ void ANovaTask::BeginPlay(){
     TArray<uint8> bytes;
     const bool recovery=FParse::Param(FCommandLine::Get(),TEXT("Recovery27"));
     const bool resume=FParse::Param(FCommandLine::Get(),TEXT("Resume28"));
-    const FString tracePath=FPaths::ProjectDir()/(resume?TEXT("Reports/show28.bin"):recovery?TEXT("Reports/show27.bin"):TEXT("Reports/show26.bin"));
+    const bool task29=FParse::Param(FCommandLine::Get(),TEXT("Mission29"));
+    const FString tracePath=FPaths::ProjectDir()/(task29?TEXT("Reports/show29.bin"):resume?TEXT("Reports/show28.bin"):recovery?TEXT("Reports/show27.bin"):TEXT("Reports/show26.bin"));
     if(LabCam && FFileHelper::LoadFileToArray(bytes,*tracePath) && bytes.Num()>0 && bytes.Num()%832==0){
         Trace26.SetNumUninitialized(bytes.Num()/8);
         FMemory::Memcpy(Trace26.GetData(),bytes.GetData(),bytes.Num());
@@ -212,6 +213,22 @@ void ANovaTask::BeginPlay(){
         Barrier->SetVisibility(false);
         Brace=block(FVector::ZeroVector,FVector(7),mats[0]);
         for(int j=0;j<2;j++)Jaws[j]=block(FVector::ZeroVector,FVector(1.2,6.4,6.6),metal);
+        if(task29){
+            block(FVector(28,-31,107),FVector(43,38,5),dark);
+            for(int side:{-1,1})block(FVector(28+side*17,-31,63.75),FVector(4,31,81.5),metal);
+            auto tint=[](UStaticMeshComponent* part,FLinearColor color){
+                auto* mat=UMaterialInstanceDynamic::Create(LoadObject<UMaterialInterface>(nullptr,TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial")),part);
+                mat->SetVectorParameterValue(TEXT("Color"),color);
+                part->SetMaterial(0,mat);
+            };
+            auto* pad=block(FVector(22,-21.5,109.55),FVector(10,10,.1),metal);
+            pad->SetStaticMesh(LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Cylinder.Cylinder")));
+            tint(pad,FLinearColor(.005,.16,.9));
+            tint(Brace,FLinearColor(.82,.01,.015));
+            for(auto* jaw:Jaws)jaw->SetWorldScale3D(FVector(.064,.012,.052));
+            for(int i=4;i<=6;++i)Parts[i]->SetVisibility(false);
+            UE_LOG(LogTemp,Display,TEXT("NOVA29 mission ready"));
+        }
         if(recovery){
             block(FVector(-70,0,22),FVector(320,320,2),metal);
             UE_LOG(LogTemp,Display,TEXT("NOVA27 recovery replay ready"));
@@ -557,7 +574,8 @@ void ANovaHUD::DrawHUD(){
  if(!m->Trace26.IsEmpty()){
     const double* d=m->Trace26.GetData()+104*m->Frame26;
     const bool recovery=d[4]>=4;
-    const bool resume=d[4]>=9;
+    const bool mission29=d[4]>=20;
+    const bool resume=d[4]>=9 && !mission29;
     const bool fail=d[5]<0 || d[4]<2 || d[5]==2;
     const FLinearColor accent=fail?FLinearColor(1,.36,.1):FLinearColor(.1,.95,.78);
     const TCHAR* label=d[5]<0?TEXT("BALANCE / ROUTE FAILED"):d[4]<2?TEXT("GRIP LOST"):d[1]>200?(d[5]>0?TEXT("ARRIVED"):TEXT("CARRY")):d[2]>0?TEXT("PUSH"):d[1]>50?TEXT("RECOVER"):TEXT("GRIP");
@@ -570,13 +588,17 @@ void ANovaHUD::DrawHUD(){
         static const TCHAR* stages[]={TEXT("REACH 1"),TEXT("REACH 2"),TEXT("PUSH"),TEXT("TASK PAUSED"),TEXT("GET UP"),TEXT("RESUME REACH 2"),TEXT("REACH 3")};
         label=d[5]==1?TEXT("TASK COMPLETE"):stages[FMath::Clamp(int(d[4])-9,0,6)];
     }
+    if(mission29){
+        static const TCHAR* names[]={TEXT("LOCATE RED CUBE"),TEXT("APPROACH"),TEXT("SCAN TABLE"),TEXT("PICK UP"),TEXT("PUSH + GRIP LOSS"),TEXT("STABILISE"),TEXT("LOCATE DROPPED CUBE"),TEXT("REGRASP"),TEXT("MOVE TO BLUE PAD"),TEXT("VERIFY"),TEXT("PLACEMENT VERIFIED")};
+        label=names[FMath::Clamp(int(d[4])-20,0,10)];
+    }
     DrawRect(FLinearColor(.01,.02,.04,.93),20,20,340,123);
     DrawRect(accent,20,20,4,123);
-    DrawText(FString::Printf(TEXT("NOVA %s    /    REPLAY    /    %s"),resume?TEXT("2.8"):recovery?TEXT("2.7"):TEXT("2.6"),m->Freeze26?TEXT("PAUSED"):m->Slow26?TEXT("0.25x"):TEXT("0.5x")),accent,36,30);
+    DrawText(FString::Printf(TEXT("NOVA %s    /    REPLAY    /    %s"),mission29?TEXT("2.9"):resume?TEXT("2.8"):recovery?TEXT("2.7"):TEXT("2.6"),m->Freeze26?TEXT("PAUSED"):m->Slow26?TEXT("0.25x"):TEXT("0.5x")),accent,36,30);
     DrawText(label,FLinearColor::White,36,50,nullptr,1.25);
     DrawText(FString::Printf(TEXT("Trial %.0f    Frame %.0f    Tilt %.1f deg"),d[0],d[1],d[3]),FLinearColor::White,36,78);
     if(recovery){
-        const TCHAR* task=resume?TEXT("Arm task"):d[4]==4?TEXT("Side B"):d[4]==5?TEXT("Face down"):d[4]==6?TEXT("Side A"):d[4]==7?TEXT("Unloaded"):TEXT("Torso load");
+        const TCHAR* task=mission29?TEXT("Red to blue"):resume?TEXT("Arm task"):d[4]==4?TEXT("Side B"):d[4]==5?TEXT("Face down"):d[4]==6?TEXT("Side A"):d[4]==7?TEXT("Unloaded"):TEXT("Torso load");
         DrawText(FString::Printf(TEXT("%s   /   %.1f N   /   Hip %.1f cm"),task,d[2],100*d[8]),accent,36,96);
     }else DrawText(FString::Printf(TEXT("%.1f N    Jaw contacts %.0f / 2"),d[2],d[4]),accent,36,96);
     DrawText(TEXT("Space pause    Arrows step    S slow    R restart"),FLinearColor::White,36,116);
@@ -1071,7 +1093,7 @@ void ANovaTask::Replay26(float dt){
  if(!Freeze26){
     Acc26+=dt;
     const double* now=Trace26.GetData()+104*Frame26;
-    const double interval=(now[1]==1 || (now[4]>=9 && (now[1]==65 || now[1]==145 || now[1]==520)) || Frame26+1==total || now[105]==1)?1.2:(Slow26?.08:.04);
+    const double interval=(now[1]==1 || (now[4]>=20 && now[1]==501) || (now[4]>=9 && now[4]<20 && (now[1]==65 || now[1]==145 || now[1]==520)) || Frame26+1==total || now[105]==1)?1.2:(Slow26?.08:.04);
     if(Acc26>=interval){
         Acc26=FMath::Min(.035,Acc26-interval);
         Frame26++;
@@ -1079,8 +1101,8 @@ void ANovaTask::Replay26(float dt){
             Frame26=0;
             UE_LOG(LogTemp,Display,TEXT("NOVA26 loop %d frames=%d"),++Laps26,total);
         }
-        if(Laps26==0 && (Frame26%300==0 || Frame26==30 || Frame26==165 || Frame26==1200 || (Trace26[4]>=9 && (Frame26==105 || Frame26==525))) && FParse::Param(FCommandLine::Get(),TEXT("NovaShots"))){
-            FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports")/FString::Printf(TEXT("editor%d-%d.png"),Trace26[4]>=9?28:Trace26[4]>=4?27:26,Frame26),true,false);
+        if(Laps26==0 && (Frame26%300==0 || Frame26==30 || Frame26==165 || Frame26==1200 || (Trace26[4]>=20 && (Frame26==492 || Frame26==842 || Frame26==980)) || (Trace26[4]>=9 && (Frame26==105 || Frame26==525))) && FParse::Param(FCommandLine::Get(),TEXT("NovaShots"))){
+            FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports")/FString::Printf(TEXT("editor%d-%d.png"),Trace26[4]>=20?29:Trace26[4]>=9?28:Trace26[4]>=4?27:26,Frame26),true,false);
         }
     }
  }
@@ -1110,12 +1132,17 @@ void ANovaTask::Replay26(float dt){
  }
  for(int j=0;j<2;j++)Jaws[j]->SetWorldLocationAndRotation(pos(10+j),rot(10+j));
  Brace->SetWorldLocationAndRotation(pos(14),rot(14));
- for(auto* jaw:Jaws)jaw->SetVisibility(!recovery);
- Brace->SetVisibility(!recovery || d[4]==8);
+ for(auto* jaw:Jaws)jaw->SetVisibility(!recovery || d[4]>=20);
+ Brace->SetVisibility(!recovery || d[4]==8 || d[4]>=20);
  if(d[4]==8)Brace->SetWorldLocationAndRotation(pos(1)+rot(1).RotateVector(FVector(14,0,23)),rot(1));
  FVector focus(-161+100*d[6],0,116);
  if(recovery)focus=FVector(-70+45*d[6],-45*d[7],112);
  FVector eye=focus+(recovery?FVector(288,-415,88):FVector(253,-329,68));
+ if(d[4]>=20){
+    const double close=Ease((d[1]-180)/130.);
+    focus=FMath::Lerp(FVector(-25,-8,112),FVector(7,-24,121),close);
+    eye=focus+FMath::Lerp(FVector(254,-395,87),FVector(103,-180,100),close);
+ }
  LabCam->SetActorLocationAndRotation(eye,(focus-eye).Rotation());
  if(pc->GetViewTarget()!=LabCam)pc->SetViewTarget(LabCam);
 }
