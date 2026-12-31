@@ -1,3 +1,4 @@
+#include "HAL/FileManager.h"
 #include "NovaTask.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Engine/TextureRenderTarget2D.h"
@@ -205,7 +206,8 @@ void ANovaTask::BeginPlay(){
     const bool recovery=FParse::Param(FCommandLine::Get(),TEXT("Recovery27"));
     const bool resume=FParse::Param(FCommandLine::Get(),TEXT("Resume28"));
     const bool task29=FParse::Param(FCommandLine::Get(),TEXT("Mission29"));
-    const FString tracePath=FPaths::ProjectDir()/(task29?TEXT("Reports/show29.bin"):resume?TEXT("Reports/show28.bin"):recovery?TEXT("Reports/show27.bin"):TEXT("Reports/show26.bin"));
+    Live40=task29 && FParse::Param(FCommandLine::Get(),TEXT("Live40"));
+    const FString tracePath=Live40 ? (FPaths::ProjectDir()/TEXT("Reports/live40.bin")) : FPaths::ProjectDir()/(task29?TEXT("Reports/show29.bin"):resume?TEXT("Reports/show28.bin"):recovery?TEXT("Reports/show27.bin"):TEXT("Reports/show26.bin"));
     if(LabCam && FFileHelper::LoadFileToArray(bytes,*tracePath) && bytes.Num()>0 && bytes.Num()%832==0){
         Trace26.SetNumUninitialized(bytes.Num()/8);
         FMemory::Memcpy(Trace26.GetData(),bytes.GetData(),bytes.Num());
@@ -594,14 +596,20 @@ void ANovaHUD::DrawHUD(){
     }
     DrawRect(FLinearColor(.01,.02,.04,.93),20,20,340,123);
     DrawRect(accent,20,20,4,123);
-    DrawText(FString::Printf(TEXT("NOVA %s    /    REPLAY    /    %s"),mission29?TEXT("2.9"):resume?TEXT("2.8"):recovery?TEXT("2.7"):TEXT("2.6"),m->Freeze26?TEXT("PAUSED"):m->Slow26?TEXT("0.25x"):TEXT("0.5x")),accent,36,30);
+    if(m->Live40){
+        if(d[5]<0)label=TEXT("STOPPED / CHECK LOG");
+        else if(d[4]==24)label=TEXT("LOAD TEST");
+        DrawText(FString::Printf(TEXT("NOVA 4.0   /   %s   /   %d N   /   %s"),
+            m->Freeze26?TEXT("PAUSED"):m->Wait40>2?TEXT("WAITING"):TEXT("LIVE"),
+            m->Push40,m->Drop40?TEXT("DROP ON"):TEXT("DROP OFF")),accent,36,30);
+    }else DrawText(FString::Printf(TEXT("NOVA %s    /    REPLAY    /    %s"),mission29?TEXT("2.9"):resume?TEXT("2.8"):recovery?TEXT("2.7"):TEXT("2.6"),m->Freeze26?TEXT("PAUSED"):m->Slow26?TEXT("0.25x"):TEXT("0.5x")),accent,36,30);
     DrawText(label,FLinearColor::White,36,50,nullptr,1.25);
     DrawText(FString::Printf(TEXT("Trial %.0f    Frame %.0f    Tilt %.1f deg"),d[0],d[1],d[3]),FLinearColor::White,36,78);
     if(recovery){
         const TCHAR* task=mission29?TEXT("Red to blue"):resume?TEXT("Arm task"):d[4]==4?TEXT("Side B"):d[4]==5?TEXT("Face down"):d[4]==6?TEXT("Side A"):d[4]==7?TEXT("Unloaded"):TEXT("Torso load");
         DrawText(FString::Printf(TEXT("%s   /   %.1f N   /   Hip %.1f cm"),task,d[2],100*d[8]),accent,36,96);
     }else DrawText(FString::Printf(TEXT("%.1f N    Jaw contacts %.0f / 2"),d[2],d[4]),accent,36,96);
-    DrawText(TEXT("Space pause    Arrows step    S slow    R restart"),FLinearColor::White,36,116);
+    DrawText(m->Live40?TEXT("Space pause   P force   G grip fault   R reset"):TEXT("Space pause    Arrows step    S slow    R restart"),FLinearColor::White,36,116);
     DrawRect(accent,20,143,340.f*(m->Frame26+1)/(m->Trace26.Num()/104),3);
     return;
  }
@@ -1085,6 +1093,30 @@ void ANovaTask::Replay26(float dt){
  if(!pc || !LabCam)return;
  const int total=Trace26.Num()/104;
  if(pc->WasInputKeyJustPressed(EKeys::SpaceBar))Freeze26=!Freeze26;
+ if(Live40){
+    if(pc->WasInputKeyJustPressed(EKeys::P))Push40=Push40==35?0:Push40==0?20:35;
+    if(pc->WasInputKeyJustPressed(EKeys::G))Drop40=!Drop40;
+    if(pc->WasInputKeyJustPressed(EKeys::R)){Restart40=true;Freeze26=false;}
+    const FString file=FPaths::ProjectDir()/TEXT("Reports/live40.bin");
+    Wait40+=dt;
+    if(!Freeze26 && FPaths::FileExists(file)){
+        TArray<uint8> data40;
+        if(FFileHelper::LoadFileToArray(data40,*file) && data40.Num()==832){
+            double row[104];
+            FMemory::Memcpy(row,data40.GetData(),832);
+            for(double v:row)if(!FMath::IsFinite(v))return;
+            if(row[4]<20 || row[4]>30)return;
+            const FString cmd=FString::Printf(TEXT("%d %d %d"),Push40,int(Drop40),int(Restart40));
+            if(!FFileHelper::SaveStringToFile(cmd,*(file+TEXT(".cmd")),FFileHelper::EEncodingOptions::ForceAnsi))return;
+            FMemory::Memcpy(Trace26.GetData(),row,832);
+            if(!IFileManager::Get().Delete(*file))return;
+            Restart40=false;
+            Wait40=0;
+            if(row[1]==1 || row[1]==500 || row[5]!=0)
+                UE_LOG(LogTemp,Display,TEXT("NOVA40 seed %.0f tick %.0f force %.0f result %.0f"),row[0],row[1],row[2],row[5]);
+        }
+    }
+ }else{
  if(pc->WasInputKeyJustPressed(EKeys::S))Slow26=!Slow26;
  if(pc->WasInputKeyJustPressed(EKeys::R)){Frame26=0;Acc26=0;}
  for(int sign:{-1,1})if(pc->WasInputKeyJustPressed(sign<0?EKeys::Left:EKeys::Right)){
@@ -1105,6 +1137,7 @@ void ANovaTask::Replay26(float dt){
             FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports")/FString::Printf(TEXT("editor%d-%d.png"),Trace26[4]>=20?29:Trace26[4]>=9?28:Trace26[4]>=4?27:26,Frame26),true,false);
         }
     }
+ }
  }
  const double* d=Trace26.GetData()+104*Frame26;
  const bool recovery=d[4]>=4;

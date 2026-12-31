@@ -214,6 +214,9 @@ class Mission(Lab):
         if not all(self.grip()) or self.d.xpos[-1,2]<.955:
             raise Stop('lost lift')
 
+    def disturbance(self,fault):
+        return 35.,fault
+
     def execute(self,cam,target,fault):
         self.mark(20)
         p=self.observe(cam)
@@ -229,10 +232,11 @@ class Mission(Lab):
         self.grasp(p)
         self.mark(24)
         # The harness independently injects a push and optionally opens both jaws.
+        push,fault=self.disturbance(fault)
         if fault:
             self.grip_width=-.012
         for i in range(5):
-            self.tick(force=[35.,0.])
+            self.tick(force=[push,0.])
         self.mark(25)
         stable=0
         for i in range(120):

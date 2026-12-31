@@ -70,6 +70,9 @@ private:
  int Frame26=0,Laps26=0;
  bool Freeze26=false,Slow26=false;
  double Acc26=0;
+ bool Live40=false,Drop40=true,Restart40=false;
+ int Push40=35;
+ float Wait40=0;
  void Replay26(float dt);
  bool CrossHold=false;
  int BalanceTick=0,BalanceResult=0;
