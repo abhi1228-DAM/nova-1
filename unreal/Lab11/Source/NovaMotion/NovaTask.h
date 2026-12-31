@@ -60,6 +60,9 @@ private:
  void MissionStep(double dt);
  FString CellToken,CellLabel=TEXT("INITIALISING");
  UStaticMeshComponent* Jaws[2]={};
+ UStaticMeshComponent* WristShell[3]={};
+ UStaticMeshComponent* PalmRail[3]={};
+ UStaticMeshComponent* FingerMount[2][3]={};
  UStaticMeshComponent* Brace=nullptr;
  int CellFrame=0,CellScan=0;
  double CellWait=0,CellTime=0;
@@ -71,6 +74,7 @@ private:
  bool Freeze26=false,Slow26=false;
  double Acc26=0;
  bool Live40=false,Drop40=true,Restart40=false;
+ int LastHandShot=0;
  int LastStage30=-1;
  int Push40=35;
  float Wait40=0;

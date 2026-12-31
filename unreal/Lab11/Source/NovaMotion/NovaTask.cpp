@@ -1,5 +1,5 @@
-#include "HAL/FileManager.h"
 #include "NovaTask.h"
+#include "HAL/FileManager.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Engine/TextureRenderTarget2D.h"
 #include "Components/SceneCaptureComponent2D.h"
@@ -229,6 +229,21 @@ void ANovaTask::BeginPlay(){
             tint(Brace,FLinearColor(.82,.01,.015));
             for(auto* jaw:Jaws)jaw->SetWorldScale3D(FVector(.064,.012,.052));
             for(int i=4;i<=6;++i)Parts[i]->SetVisibility(false);
+            // Visual parts only. The two jaw contact surfaces remain authoritative.
+            auto* cylinder=LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
+            WristShell[0]=block(FVector::ZeroVector,FVector(8,8,8.6),dark);
+            WristShell[1]=block(FVector::ZeroVector,FVector(6.6,6.6,9.2),metal);
+            WristShell[2]=block(FVector::ZeroVector,FVector(3.8,3.8,9.5),mats[1]);
+            for(auto* shell:WristShell)shell->SetStaticMesh(cylinder);
+            PalmRail[0]=block(FVector::ZeroVector,FVector(5.6,19,2.6),mats[2]);
+            PalmRail[1]=block(FVector::ZeroVector,FVector(5.9,18.5,1.2),dark);
+            PalmRail[2]=block(FVector::ZeroVector,FVector(6,5,.45),mats[1]);
+            for(int j=0;j<2;++j){
+                FingerMount[j][0]=block(FVector::ZeroVector,FVector(5,2.2,2.8),metal);
+                FingerMount[j][1]=block(FVector::ZeroVector,FVector(5.7,1,5.6),mats[2]);
+                FingerMount[j][2]=block(FVector::ZeroVector,FVector(3.8,.16,.5),mats[1]);
+                Jaws[j]->SetMaterial(0,LoadObject<UMaterialInterface>(nullptr,dark));
+            }
             UE_LOG(LogTemp,Display,TEXT("NOVA29 mission ready"));
         }
         if(recovery){
@@ -1169,6 +1184,32 @@ void ANovaTask::Replay26(float dt){
     Parts[i]->SetWorldLocationAndRotation(pos(body)-q.RotateVector(pivot),q);
  }
  for(int j=0;j<2;j++)Jaws[j]->SetWorldLocationAndRotation(pos(10+j),rot(10+j));
+ if(WristShell[0]){
+    // MuJoCo wrist_pitch is omitted from the 104-value packet. Both pads
+    // share its rotation. Anchor to the forearm because jaws slide independently.
+    const FQuat handQ=rot(10);
+    const FVector wristCenter=pos(9)+rot(9).RotateVector(FVector(0,0,-23.5));
+    const FQuat axle=handQ*FQuat(FVector::ForwardVector,UE_HALF_PI);
+    for(auto* shell:WristShell)shell->SetWorldLocationAndRotation(wristCenter,axle);
+    for(auto* rail:PalmRail)rail->SetWorldLocationAndRotation(
+        wristCenter+handQ.RotateVector(FVector(0,0,-3.6)),handQ);
+    for(int j=0;j<2;++j){
+        const FVector padCenter=pos(10+j);
+        const double side=j==0?1.:-1.;
+        auto placeFinger=[&](int k,double y,double z){
+            FingerMount[j][k]->SetWorldLocationAndRotation(
+                padCenter+handQ.RotateVector(FVector(0,side*y,z)),handQ);
+        };
+        placeFinger(0,.35,3.3);
+        placeFinger(1,1.,.4);
+        placeFinger(2,1.52,1.6);
+    }
+    if(Live40 && FParse::Param(FCommandLine::Get(),TEXT("InspectHand")) && d[0]==77000 &&
+       (d[1]==730 || d[1]==810 || d[1]==930 || d[1]==1170) && LastHandShot!=int(d[1])){
+        LastHandShot=int(d[1]);
+        FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports")/FString::Printf(TEXT("hand-%d.png"),LastHandShot),false,false);
+    }
+ }
  Brace->SetWorldLocationAndRotation(pos(14),rot(14));
  for(auto* jaw:Jaws)jaw->SetVisibility(!recovery || d[4]>=20);
  Brace->SetVisibility(!recovery || d[4]==8 || d[4]>=20);
