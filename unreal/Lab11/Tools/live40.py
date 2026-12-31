@@ -23,6 +23,7 @@ def controls(text):
 class Stream:
     def __init__(self, folder):
         self.path = folder / 'live40.bin'
+        self.deadline = 0.0
         self.lock = self.path.with_suffix('.lock').open('a')
         fcntl.flock(self.lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         self.path.unlink(missing_ok=True)
@@ -40,9 +41,13 @@ class Stream:
         while self.path.exists():
             if time.monotonic() - start > 600:
                 raise TimeoutError('Editor idle for ten minutes')
-            time.sleep(.003)
+            time.sleep(.001 if time.monotonic()-start<.04 else .006)
         result = controls(self.cmd.read_text())
-        time.sleep(max(0, .02 - (time.monotonic() - start)))
+        # Pace against the next simulation deadline, retaining a single
+        # in-flight pose. Never accumulate a backlog across pauses or planning.
+        now = time.monotonic()
+        self.deadline = max(self.deadline + .02, start, now - .02)
+        time.sleep(max(0., self.deadline - now))
         return result
 
 

@@ -4,12 +4,15 @@ import copy
 import numpy as np
 import mujoco as mj
 from getup27 import select, servo
-from mission29 import COMMAND, REPORT, Stop
+from mission29 import Mission, COMMAND, REPORT, Stop
 from live40 import Interactive
 from validate40 import score
 
 
 class Unified(Interactive):
+    settle_budget = 260
+    release_height = .025
+
     def reset(self, **kw):
         super().reset(**kw)
         for leg in (0, 4):
@@ -56,7 +59,7 @@ class Unified(Interactive):
             raise Stop('floor not reached')
         self.mark(32)
         # Search on isolated physics copies. Execute only the selected rise.
-        for plan in (3001, 2700, 2811, 2812):
+        for plan in (3001, 2700, 2811, 2812, *range(3004,3024)):
             refs = select(self, plan)
             preview = copy.copy(self)
             preview.d = copy.copy(d)
@@ -65,7 +68,9 @@ class Unified(Interactive):
             preview.floor = {}
             try:
                 preview.rise(m, refs)
-                preview.choose_walk(initial)
+                preview.contacts = []
+                preview.readings = []
+                Mission.execute(preview,cam,target,fault)
                 break
             except Stop:
                 continue
@@ -78,7 +83,7 @@ class Unified(Interactive):
         for ref in refs:
             stable = stable+1 if self.step_motor(m,ref) else 0
         self.mark(33)
-        for _ in range(501):
+        for _ in range(1001):
             stable = stable+1 if self.step_motor(m,0) else 0
             if stable>=250 and self.substeps%5==0:
                 break

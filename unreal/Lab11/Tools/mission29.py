@@ -239,7 +239,7 @@ class Mission(Lab):
             self.tick(force=[push,0.])
         self.mark(25)
         stable=0
-        for i in range(120):
+        for i in range(getattr(self,"settle_budget",120)):
             self.tick()
             stable=stable+1 if self.d.xmat[1,8]>.9962 and np.linalg.norm(self.d.qvel[:6])<.12 else 0
             if stable>=20:
@@ -256,6 +256,8 @@ class Mission(Lab):
             self.grasp(p)
         self.mark(28)
         self.move(target+[0,0,.08])
+        if hasattr(self,"release_height"):
+            self.move(target+[0,0,self.release_height],n=24)
         if not all(self.grip()):
             raise Stop('transfer')
         self.close(False)
