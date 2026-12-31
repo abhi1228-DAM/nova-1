@@ -1,0 +1,1682 @@
+[
+  {
+    "seed": 73000,
+    "force": 0,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 670,
+    "position": [
+      0.9191441705513668,
+      0.19336209477548533,
+      0.8999521002755518
+    ],
+    "tilt": 7.166624705357538
+  },
+  {
+    "seed": 73001,
+    "force": 0,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 671,
+    "position": [
+      0.9268223751020357,
+      0.177851446078753,
+      0.8999661992027271
+    ],
+    "tilt": 7.627410132641493
+  },
+  {
+    "seed": 73002,
+    "force": 0,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 670,
+    "position": [
+      0.9148730927481787,
+      0.19709296174809934,
+      0.8999045030593156
+    ],
+    "tilt": 8.65068524077162
+  },
+  {
+    "seed": 73003,
+    "force": 0,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 670,
+    "position": [
+      0.9175280755519397,
+      0.19096965800577048,
+      0.8999578513680117
+    ],
+    "tilt": 7.029431582244827
+  },
+  {
+    "seed": 73004,
+    "force": 0,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 672,
+    "position": [
+      0.9187863056372336,
+      0.19197892582680473,
+      0.899959025862938
+    ],
+    "tilt": 7.323296740980134
+  },
+  {
+    "seed": 73005,
+    "force": 0,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 672,
+    "position": [
+      0.9272829847742784,
+      0.17802923096161266,
+      0.8999790258958834
+    ],
+    "tilt": 7.066181893398131
+  },
+  {
+    "seed": 73006,
+    "force": 0,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 668,
+    "position": [
+      0.9125357290794195,
+      0.20021956630187393,
+      0.8999027726132788
+    ],
+    "tilt": 8.338958186985042
+  },
+  {
+    "seed": 73007,
+    "force": 0,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 668,
+    "position": [
+      0.9110061367144093,
+      0.20089803425794184,
+      0.8999610087868102
+    ],
+    "tilt": 7.599221978944767
+  },
+  {
+    "seed": 73008,
+    "force": 0,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 672,
+    "position": [
+      0.921530149386245,
+      0.1863951478831542,
+      0.899868980294351
+    ],
+    "tilt": 7.928688969895866
+  },
+  {
+    "seed": 73009,
+    "force": 0,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 671,
+    "position": [
+      0.9154869517606603,
+      0.19605048123868907,
+      0.8998781582241014
+    ],
+    "tilt": 10.09734508576025
+  },
+  {
+    "seed": 73010,
+    "force": 0,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 668,
+    "position": [
+      0.9132334857514011,
+      0.19752033146469847,
+      0.8998957347721985
+    ],
+    "tilt": 8.71777866194631
+  },
+  {
+    "seed": 73011,
+    "force": 0,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 668,
+    "position": [
+      0.9162893987853133,
+      0.19422826566220372,
+      0.8999177186853324
+    ],
+    "tilt": 7.632887346996241
+  },
+  {
+    "seed": 73012,
+    "force": 0,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 672,
+    "position": [
+      0.9127818219407482,
+      0.19523024520180246,
+      0.8998917758987025
+    ],
+    "tilt": 9.245573518131197
+  },
+  {
+    "seed": 73013,
+    "force": 0,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 671,
+    "position": [
+      0.9218354494684485,
+      0.19066343304678182,
+      0.8999804819337303
+    ],
+    "tilt": 12.075598452053669
+  },
+  {
+    "seed": 73014,
+    "force": 0,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 668,
+    "position": [
+      0.9134833941239875,
+      0.19947639491553298,
+      0.8999210652140132
+    ],
+    "tilt": 7.878824385279634
+  },
+  {
+    "seed": 73015,
+    "force": 0,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 671,
+    "position": [
+      0.9225171209663909,
+      0.18969230758402106,
+      0.8999791337285565
+    ],
+    "tilt": 11.243230808748878
+  },
+  {
+    "seed": 73016,
+    "force": 0,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 668,
+    "position": [
+      0.9162186909265835,
+      0.1929227858511418,
+      0.8999308224564246
+    ],
+    "tilt": 7.4028219459312785
+  },
+  {
+    "seed": 73017,
+    "force": 0,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 670,
+    "position": [
+      0.9133927033497732,
+      0.1972403480186959,
+      0.8999579385949256
+    ],
+    "tilt": 7.813975815512088
+  },
+  {
+    "seed": 73018,
+    "force": 0,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 668,
+    "position": [
+      0.913291377708359,
+      0.1973049070004839,
+      0.8999090365987863
+    ],
+    "tilt": 7.804247843101983
+  },
+  {
+    "seed": 73019,
+    "force": 0,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 672,
+    "position": [
+      0.9276550023126732,
+      0.17770006840702704,
+      0.8999735803653822
+    ],
+    "tilt": 5.6614573353187225
+  },
+  {
+    "seed": 73000,
+    "force": 0,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 962,
+    "position": [
+      0.918392334568449,
+      0.19344681800241031,
+      0.8999521002755521
+    ],
+    "tilt": 7.166624705357538
+  },
+  {
+    "seed": 73001,
+    "force": 0,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 963,
+    "position": [
+      0.9239831434671765,
+      0.1779027127794185,
+      0.8999661992027214
+    ],
+    "tilt": 7.627410132641493
+  },
+  {
+    "seed": 73002,
+    "force": 0,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 962,
+    "position": [
+      0.915012666966185,
+      0.19708619639749264,
+      0.8999045030593149
+    ],
+    "tilt": 8.65068524077162
+  },
+  {
+    "seed": 73003,
+    "force": 0,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 962,
+    "position": [
+      0.9175979380203236,
+      0.19109114331264684,
+      0.8999578513680119
+    ],
+    "tilt": 7.029431582244827
+  },
+  {
+    "seed": 73004,
+    "force": 0,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 964,
+    "position": [
+      0.918494266921407,
+      0.192156719527131,
+      0.8999590258629373
+    ],
+    "tilt": 7.323296740980134
+  },
+  {
+    "seed": 73005,
+    "force": 0,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 964,
+    "position": [
+      0.9264708788223639,
+      0.17883543834731214,
+      0.8999790258958849
+    ],
+    "tilt": 7.066181893398131
+  },
+  {
+    "seed": 73006,
+    "force": 0,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 960,
+    "position": [
+      0.9099196795780676,
+      0.2000399185413667,
+      0.8999027726132789
+    ],
+    "tilt": 8.338958186985042
+  },
+  {
+    "seed": 73007,
+    "force": 0,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 960,
+    "position": [
+      0.9093833376217749,
+      0.20167593855801552,
+      0.8999610087868098
+    ],
+    "tilt": 7.599221978944767
+  },
+  {
+    "seed": 73008,
+    "force": 0,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 964,
+    "position": [
+      0.9219975173355489,
+      0.1869499455054089,
+      0.8998689802943513
+    ],
+    "tilt": 7.928688969895866
+  },
+  {
+    "seed": 73009,
+    "force": 0,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 963,
+    "position": [
+      0.9153486839761988,
+      0.19617148781210877,
+      0.8998781582241017
+    ],
+    "tilt": 10.09734508576025
+  },
+  {
+    "seed": 73010,
+    "force": 0,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 960,
+    "position": [
+      0.9102542963758182,
+      0.19665385639335076,
+      0.8998957347721983
+    ],
+    "tilt": 8.71777866194631
+  },
+  {
+    "seed": 73011,
+    "force": 0,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 960,
+    "position": [
+      0.9164692405007752,
+      0.19397856637386302,
+      0.8999177186853318
+    ],
+    "tilt": 7.632887346996241
+  },
+  {
+    "seed": 73012,
+    "force": 0,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 964,
+    "position": [
+      0.9193776113678909,
+      0.19432988759368966,
+      0.8998917758987017
+    ],
+    "tilt": 9.245573518131197
+  },
+  {
+    "seed": 73013,
+    "force": 0,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 963,
+    "position": [
+      0.9184942777901138,
+      0.1942510620036626,
+      0.8999804819337319
+    ],
+    "tilt": 12.075598452053669
+  },
+  {
+    "seed": 73014,
+    "force": 0,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 960,
+    "position": [
+      0.913466944136208,
+      0.1995599733212839,
+      0.8999210652140132
+    ],
+    "tilt": 7.878824385279634
+  },
+  {
+    "seed": 73015,
+    "force": 0,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 963,
+    "position": [
+      0.9197400213002542,
+      0.18720782030112734,
+      0.8999791337285563
+    ],
+    "tilt": 11.243230808748878
+  },
+  {
+    "seed": 73016,
+    "force": 0,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 960,
+    "position": [
+      0.91796314637178,
+      0.1925089161204547,
+      0.8999308224564242
+    ],
+    "tilt": 7.4028219459312785
+  },
+  {
+    "seed": 73017,
+    "force": 0,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 962,
+    "position": [
+      0.9130708767508373,
+      0.19822235881243758,
+      0.8999579385949252
+    ],
+    "tilt": 7.813975815512088
+  },
+  {
+    "seed": 73018,
+    "force": 0,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 960,
+    "position": [
+      0.9103107106296635,
+      0.19694547542310273,
+      0.8999090365987854
+    ],
+    "tilt": 7.804247843101983
+  },
+  {
+    "seed": 73019,
+    "force": 0,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 964,
+    "position": [
+      0.9255460013462371,
+      0.17609862909091617,
+      0.8999735803653856
+    ],
+    "tilt": 5.6614573353187225
+  },
+  {
+    "seed": 73000,
+    "force": 20,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 672,
+    "position": [
+      0.9191203591142026,
+      0.19323749559139353,
+      0.8999521002755524
+    ],
+    "tilt": 7.166624705357538
+  },
+  {
+    "seed": 73001,
+    "force": 20,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 673,
+    "position": [
+      0.9269205927817091,
+      0.17774784662824714,
+      0.8999661992027271
+    ],
+    "tilt": 7.627410132641493
+  },
+  {
+    "seed": 73002,
+    "force": 20,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 672,
+    "position": [
+      0.9152198254171658,
+      0.19699763947491908,
+      0.8999045030593151
+    ],
+    "tilt": 8.65068524077162
+  },
+  {
+    "seed": 73003,
+    "force": 20,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 688,
+    "position": [
+      0.9179269057922955,
+      0.1907323668138061,
+      0.899957851368012
+    ],
+    "tilt": 7.029431582244827
+  },
+  {
+    "seed": 73004,
+    "force": 20,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 690,
+    "position": [
+      0.9187060196979371,
+      0.1917950218154279,
+      0.8999590258629374
+    ],
+    "tilt": 7.323296740980134
+  },
+  {
+    "seed": 73005,
+    "force": 20,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 690,
+    "position": [
+      0.9269373017755961,
+      0.17751572678329638,
+      0.899979025895883
+    ],
+    "tilt": 7.066181893398131
+  },
+  {
+    "seed": 73006,
+    "force": 20,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 687,
+    "position": [
+      0.9126457473768677,
+      0.20018035201619408,
+      0.8999027726132784
+    ],
+    "tilt": 8.338958186985042
+  },
+  {
+    "seed": 73007,
+    "force": 20,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 686,
+    "position": [
+      0.9108633668208245,
+      0.20080585900904133,
+      0.8999610087868096
+    ],
+    "tilt": 7.599221978944767
+  },
+  {
+    "seed": 73008,
+    "force": 20,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 674,
+    "position": [
+      0.9211804197037738,
+      0.18624960739565397,
+      0.8998689802943514
+    ],
+    "tilt": 7.928688969895866
+  },
+  {
+    "seed": 73009,
+    "force": 20,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 690,
+    "position": [
+      0.9153980865818558,
+      0.19594465789610122,
+      0.8998781582241014
+    ],
+    "tilt": 10.09734508576025
+  },
+  {
+    "seed": 73010,
+    "force": 20,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 687,
+    "position": [
+      0.9136878510691567,
+      0.19733470158595823,
+      0.8998957347721984
+    ],
+    "tilt": 8.71777866194631
+  },
+  {
+    "seed": 73011,
+    "force": 20,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 686,
+    "position": [
+      0.9168421937733922,
+      0.19418125811477288,
+      0.8999177186853324
+    ],
+    "tilt": 7.632887346996241
+  },
+  {
+    "seed": 73012,
+    "force": 20,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 674,
+    "position": [
+      0.9129825296502884,
+      0.19482566323350348,
+      0.8998917758987018
+    ],
+    "tilt": 9.245573518131197
+  },
+  {
+    "seed": 73013,
+    "force": 20,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 673,
+    "position": [
+      0.9220608634664661,
+      0.19052304275248227,
+      0.8999804819337315
+    ],
+    "tilt": 12.075598452053669
+  },
+  {
+    "seed": 73014,
+    "force": 20,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 686,
+    "position": [
+      0.9132507183043139,
+      0.1993377632485007,
+      0.8999210652140134
+    ],
+    "tilt": 7.878824385279634
+  },
+  {
+    "seed": 73015,
+    "force": 20,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 673,
+    "position": [
+      0.9226388854353574,
+      0.18950656855798742,
+      0.8999791337285561
+    ],
+    "tilt": 11.243230808748878
+  },
+  {
+    "seed": 73016,
+    "force": 20,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 670,
+    "position": [
+      0.9165754916843124,
+      0.1925808157625957,
+      0.8999308224564241
+    ],
+    "tilt": 7.4028219459312785
+  },
+  {
+    "seed": 73017,
+    "force": 20,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 688,
+    "position": [
+      0.9140958334019185,
+      0.1978295275661342,
+      0.8999579385949249
+    ],
+    "tilt": 7.813975815512088
+  },
+  {
+    "seed": 73018,
+    "force": 20,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 687,
+    "position": [
+      0.9135893295370239,
+      0.19689322593789665,
+      0.899909036598786
+    ],
+    "tilt": 7.804247843101983
+  },
+  {
+    "seed": 73019,
+    "force": 20,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 674,
+    "position": [
+      0.9279593441386264,
+      0.17766407098266954,
+      0.8999735803653848
+    ],
+    "tilt": 5.6614573353187225
+  },
+  {
+    "seed": 73000,
+    "force": 20,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 964,
+    "position": [
+      0.9184136258992617,
+      0.19345093587036422,
+      0.899952100275552
+    ],
+    "tilt": 7.166624705357538
+  },
+  {
+    "seed": 73001,
+    "force": 20,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 965,
+    "position": [
+      0.9239892732192945,
+      0.17793643915019813,
+      0.8999661992027255
+    ],
+    "tilt": 7.627410132641493
+  },
+  {
+    "seed": 73002,
+    "force": 20,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 980,
+    "position": [
+      0.9150035719326425,
+      0.19708730998765572,
+      0.899904503059315
+    ],
+    "tilt": 8.65068524077162
+  },
+  {
+    "seed": 73003,
+    "force": 20,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 980,
+    "position": [
+      0.9175928642026632,
+      0.191096146851828,
+      0.8999578513680115
+    ],
+    "tilt": 7.029431582244827
+  },
+  {
+    "seed": 73004,
+    "force": 20,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 982,
+    "position": [
+      0.918492869433987,
+      0.19216348323144442,
+      0.8999590258629382
+    ],
+    "tilt": 7.323296740980134
+  },
+  {
+    "seed": 73005,
+    "force": 20,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 981,
+    "position": [
+      0.9264692827500849,
+      0.17885222155416203,
+      0.8999790258958831
+    ],
+    "tilt": 7.066181893398131
+  },
+  {
+    "seed": 73006,
+    "force": 20,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 979,
+    "position": [
+      0.9099205560550092,
+      0.2000376804336373,
+      0.8999027726132789
+    ],
+    "tilt": 8.338958186985042
+  },
+  {
+    "seed": 73007,
+    "force": 20,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 978,
+    "position": [
+      0.9093816690112397,
+      0.2016806519405049,
+      0.89996100878681
+    ],
+    "tilt": 7.599221978944767
+  },
+  {
+    "seed": 73008,
+    "force": 20,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 966,
+    "position": [
+      0.9220234472652831,
+      0.18695112167951108,
+      0.8998689802943511
+    ],
+    "tilt": 7.928688969895866
+  },
+  {
+    "seed": 73009,
+    "force": 20,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 982,
+    "position": [
+      0.9153488639156578,
+      0.19618158053153162,
+      0.8998781582241012
+    ],
+    "tilt": 10.09734508576025
+  },
+  {
+    "seed": 73010,
+    "force": 20,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 979,
+    "position": [
+      0.9102526147698539,
+      0.19665163399593932,
+      0.8998957347721985
+    ],
+    "tilt": 8.71777866194631
+  },
+  {
+    "seed": 73011,
+    "force": 20,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 978,
+    "position": [
+      0.9164627043578218,
+      0.19398006326196607,
+      0.8999177186853318
+    ],
+    "tilt": 7.632887346996241
+  },
+  {
+    "seed": 73012,
+    "force": 20,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 966,
+    "position": [
+      0.9193928875359498,
+      0.19433325098879006,
+      0.8998917758987017
+    ],
+    "tilt": 9.245573518131197
+  },
+  {
+    "seed": 73013,
+    "force": 20,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 965,
+    "position": [
+      0.918765559134121,
+      0.19419476152302534,
+      0.8999804819337295
+    ],
+    "tilt": 12.075598452053669
+  },
+  {
+    "seed": 73014,
+    "force": 20,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 978,
+    "position": [
+      0.9134713578594815,
+      0.19955887957650145,
+      0.8999210652140132
+    ],
+    "tilt": 7.878824385279634
+  },
+  {
+    "seed": 73015,
+    "force": 20,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 965,
+    "position": [
+      0.922066598158739,
+      0.1898901641340531,
+      0.8999791337285553
+    ],
+    "tilt": 11.243230808748878
+  },
+  {
+    "seed": 73016,
+    "force": 20,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 962,
+    "position": [
+      0.9179855491451766,
+      0.19251013174869802,
+      0.8999308224564246
+    ],
+    "tilt": 7.4028219459312785
+  },
+  {
+    "seed": 73017,
+    "force": 20,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 980,
+    "position": [
+      0.9130717050251504,
+      0.1982241931545853,
+      0.8999579385949256
+    ],
+    "tilt": 7.813975815512088
+  },
+  {
+    "seed": 73018,
+    "force": 20,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 979,
+    "position": [
+      0.9103111116290024,
+      0.19694515129822635,
+      0.8999090365987854
+    ],
+    "tilt": 7.804247843101983
+  },
+  {
+    "seed": 73019,
+    "force": 20,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 966,
+    "position": [
+      0.9260722745494767,
+      0.17716882645506452,
+      0.8999735803653862
+    ],
+    "tilt": 5.6614573353187225
+  },
+  {
+    "seed": 73000,
+    "force": 35,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 697,
+    "position": [
+      0.9196294906937583,
+      0.19328619763676902,
+      0.8999521002755524
+    ],
+    "tilt": 7.166624705357538
+  },
+  {
+    "seed": 73001,
+    "force": 35,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 698,
+    "position": [
+      0.9273104960288526,
+      0.1774130312153935,
+      0.8999661992027269
+    ],
+    "tilt": 7.627410132641493
+  },
+  {
+    "seed": 73002,
+    "force": 35,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 697,
+    "position": [
+      0.9150847859941115,
+      0.1970453387725363,
+      0.899904503059315
+    ],
+    "tilt": 8.65068524077162
+  },
+  {
+    "seed": 73003,
+    "force": 35,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 695,
+    "position": [
+      0.9172338958767117,
+      0.1906474212300783,
+      0.8999578513680114
+    ],
+    "tilt": 7.029431582244827
+  },
+  {
+    "seed": 73004,
+    "force": 35,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 697,
+    "position": [
+      0.9181195633074474,
+      0.19156336799164028,
+      0.8999590258629371
+    ],
+    "tilt": 7.323296740980134
+  },
+  {
+    "seed": 73005,
+    "force": 35,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 696,
+    "position": [
+      0.9266626479973785,
+      0.17725689020942256,
+      0.8999790258958832
+    ],
+    "tilt": 7.066181893398131
+  },
+  {
+    "seed": 73006,
+    "force": 35,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 693,
+    "position": [
+      0.9120123806590194,
+      0.20009694758397475,
+      0.8999027726132784
+    ],
+    "tilt": 8.338958186985042
+  },
+  {
+    "seed": 73007,
+    "force": 35,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 707,
+    "position": [
+      0.9119695717941281,
+      0.2002352819260236,
+      0.8999610087868093
+    ],
+    "tilt": 7.599221978944767
+  },
+  {
+    "seed": 73008,
+    "force": 35,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 700,
+    "position": [
+      0.9222674458429269,
+      0.18594875856625348,
+      0.8998689802943513
+    ],
+    "tilt": 7.928688969895866
+  },
+  {
+    "seed": 73009,
+    "force": 35,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 696,
+    "position": [
+      0.9149222193958806,
+      0.19576743995357873,
+      0.8998781582241016
+    ],
+    "tilt": 10.09734508576025
+  },
+  {
+    "seed": 73010,
+    "force": 35,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 694,
+    "position": [
+      0.9129894448284144,
+      0.19726037170235727,
+      0.8998957347721984
+    ],
+    "tilt": 8.71777866194631
+  },
+  {
+    "seed": 73011,
+    "force": 35,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 694,
+    "position": [
+      0.916016272089856,
+      0.1940109891874412,
+      0.8999177186853322
+    ],
+    "tilt": 7.632887346996241
+  },
+  {
+    "seed": 73012,
+    "force": 35,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 699,
+    "position": [
+      0.9127591764863144,
+      0.19469671055021714,
+      0.899891775898702
+    ],
+    "tilt": 9.245573518131197
+  },
+  {
+    "seed": 73013,
+    "force": 35,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 697,
+    "position": [
+      0.9224093593954187,
+      0.19084141010173158,
+      0.8999804819337301
+    ],
+    "tilt": 12.075598452053669
+  },
+  {
+    "seed": 73014,
+    "force": 35,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 693,
+    "position": [
+      0.9128991338850045,
+      0.19918805861064043,
+      0.8999210652140134
+    ],
+    "tilt": 7.878824385279634
+  },
+  {
+    "seed": 73015,
+    "force": 35,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 697,
+    "position": [
+      0.9233133980559206,
+      0.18955149684743663,
+      0.8999791337285559
+    ],
+    "tilt": 11.243230808748878
+  },
+  {
+    "seed": 73016,
+    "force": 35,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 694,
+    "position": [
+      0.9167772681241869,
+      0.19249443110655468,
+      0.8999308224564244
+    ],
+    "tilt": 7.4028219459312785
+  },
+  {
+    "seed": 73017,
+    "force": 35,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 695,
+    "position": [
+      0.9134399326470362,
+      0.19767539504739137,
+      0.8999579385949249
+    ],
+    "tilt": 7.813975815512088
+  },
+  {
+    "seed": 73018,
+    "force": 35,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 694,
+    "position": [
+      0.9129677933875435,
+      0.19683678526676346,
+      0.8999090365987857
+    ],
+    "tilt": 7.804247843101983
+  },
+  {
+    "seed": 73019,
+    "force": 35,
+    "drop": false,
+    "result": "complete",
+    "passed": true,
+    "ticks": 698,
+    "position": [
+      0.9277924782482891,
+      0.17711386729160464,
+      0.8999735803653836
+    ],
+    "tilt": 5.6614573353187225
+  },
+  {
+    "seed": 73000,
+    "force": 35,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 989,
+    "position": [
+      0.91835458423303,
+      0.1934829374118943,
+      0.8999521002755521
+    ],
+    "tilt": 7.166624705357538
+  },
+  {
+    "seed": 73001,
+    "force": 35,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 989,
+    "position": [
+      0.9239647895215594,
+      0.17808499193835814,
+      0.8999661992027161
+    ],
+    "tilt": 7.627410132641493
+  },
+  {
+    "seed": 73002,
+    "force": 35,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 988,
+    "position": [
+      0.9149857408952238,
+      0.19711330998075977,
+      0.8999045030593148
+    ],
+    "tilt": 8.65068524077162
+  },
+  {
+    "seed": 73003,
+    "force": 35,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 987,
+    "position": [
+      0.9175787082724509,
+      0.1911246819847369,
+      0.8999578513680122
+    ],
+    "tilt": 7.029431582244827
+  },
+  {
+    "seed": 73004,
+    "force": 35,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 989,
+    "position": [
+      0.9184930138507155,
+      0.19217622225395295,
+      0.8999590258629377
+    ],
+    "tilt": 7.323296740980134
+  },
+  {
+    "seed": 73005,
+    "force": 35,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 988,
+    "position": [
+      0.9264955701151026,
+      0.17883674884849923,
+      0.8999790258958839
+    ],
+    "tilt": 7.066181893398131
+  },
+  {
+    "seed": 73006,
+    "force": 35,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 985,
+    "position": [
+      0.9099229729927626,
+      0.20004936952585903,
+      0.8999027726132788
+    ],
+    "tilt": 8.338958186985042
+  },
+  {
+    "seed": 73007,
+    "force": 35,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 999,
+    "position": [
+      0.9080725503490472,
+      0.20108845140225792,
+      0.8999610087868092
+    ],
+    "tilt": 7.599221978944767
+  },
+  {
+    "seed": 73008,
+    "force": 35,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 991,
+    "position": [
+      0.9219661604635633,
+      0.18698282600456337,
+      0.8998689802943513
+    ],
+    "tilt": 7.928688969895866
+  },
+  {
+    "seed": 73009,
+    "force": 35,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 988,
+    "position": [
+      0.9153290899083187,
+      0.1962097701039097,
+      0.8998781582241016
+    ],
+    "tilt": 10.09734508576025
+  },
+  {
+    "seed": 73010,
+    "force": 35,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 986,
+    "position": [
+      0.9102593845268326,
+      0.19666664081104707,
+      0.8998957347721983
+    ],
+    "tilt": 8.71777866194631
+  },
+  {
+    "seed": 73011,
+    "force": 35,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 986,
+    "position": [
+      0.9164524999327845,
+      0.19400459769095965,
+      0.8999177186853318
+    ],
+    "tilt": 7.632887346996241
+  },
+  {
+    "seed": 73012,
+    "force": 35,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 990,
+    "position": [
+      0.9193522500465923,
+      0.19435665490873796,
+      0.8998917758987022
+    ],
+    "tilt": 9.245573518131197
+  },
+  {
+    "seed": 73013,
+    "force": 35,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 989,
+    "position": [
+      0.9185670051987092,
+      0.19430482563231655,
+      0.8999804819337311
+    ],
+    "tilt": 12.075598452053669
+  },
+  {
+    "seed": 73014,
+    "force": 35,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 985,
+    "position": [
+      0.91347888710318,
+      0.19955141292231732,
+      0.8999210652140133
+    ],
+    "tilt": 7.878824385279634
+  },
+  {
+    "seed": 73015,
+    "force": 35,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 989,
+    "position": [
+      0.9220108082370269,
+      0.18990614300047085,
+      0.8999791337285553
+    ],
+    "tilt": 11.243230808748878
+  },
+  {
+    "seed": 73016,
+    "force": 35,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 986,
+    "position": [
+      0.9179370744113003,
+      0.19253793504354233,
+      0.8999308224564245
+    ],
+    "tilt": 7.4028219459312785
+  },
+  {
+    "seed": 73017,
+    "force": 35,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 987,
+    "position": [
+      0.9130714723648079,
+      0.19823839889615769,
+      0.8999579385949259
+    ],
+    "tilt": 7.813975815512088
+  },
+  {
+    "seed": 73018,
+    "force": 35,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 986,
+    "position": [
+      0.9103132521880721,
+      0.19695966973305876,
+      0.8999090365987858
+    ],
+    "tilt": 7.804247843101983
+  },
+  {
+    "seed": 73019,
+    "force": 35,
+    "drop": true,
+    "result": "complete",
+    "passed": true,
+    "ticks": 990,
+    "position": [
+      0.9258044558194296,
+      0.17697490585816444,
+      0.8999735803653856
+    ],
+    "tilt": 5.6614573353187225
+  }
+]
