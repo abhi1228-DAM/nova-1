@@ -31,18 +31,26 @@ def select(e,seed=2700):
         x=np.clip(rng.normal(mean,.055*(iteration+1),(32,8,5)),lo,hi)
         x[0]=mean
         acts=controls(x)
+        if e.m.nu == 19:
+            acts=np.pad(acts,((0,0),(0,0),(0,1)))
         s=simulate(e,acts)
         z=s[:,-200:,3]
         up=1-2*(s[:,-200:,5]**2+s[:,-200:,6]**2)
-        speed=np.linalg.norm(s[:,-100:,33:39],axis=2).max(1)
+        speed=np.linalg.norm(s[:,-100:,1+e.m.nq:7+e.m.nq],axis=2).max(1)
         score=z.min(1)+up.min(1)-.12*speed-.15*np.maximum(0,s[:,:,3].max(1)-1.)
+        if e.m.nu == 19:
+            # Prefer standing near the walking corridor, facing the bench.
+            px,py=s[:,-1,1:3].T
+            w,a,b,c=s[:,-1,4:8].T
+            yaw=np.arctan2(2*(w*c+a*b),1-2*(b*b+c*c))
+            score-=np.hypot(px,py+.55*yaw)+.25*np.abs(yaw)
         i=score.argmax()
         if score[i]>best:
             best=score[i]
             mean=x[i].copy()
-        if best>1.78:
+        if best>(1.76 if e.m.nu==19 else 1.78):
             break
-    return controls(mean[None])[0]
+    return np.pad(controls(mean[None])[0],((0,0),(0,e.m.nu-18)))
 
 
 def attempt(seed,side=False,trace=None,factory=model):

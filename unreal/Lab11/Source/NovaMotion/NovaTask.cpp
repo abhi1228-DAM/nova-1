@@ -598,8 +598,11 @@ void ANovaHUD::DrawHUD(){
     DrawRect(accent,20,20,4,123);
     if(m->Live40){
         if(d[5]<0)label=TEXT("STOPPED / CHECK LOG");
+        else if(d[4]==31)label=TEXT("FALL TEST / 190 N");
+        else if(d[4]==32)label=TEXT("FLOOR RECOVERY");
+        else if(d[4]==33)label=TEXT("CHECK BALANCE");
         else if(d[4]==24)label=TEXT("LOAD TEST");
-        DrawText(FString::Printf(TEXT("NOVA 4.0   /   %s   /   %d N   /   %s"),
+        DrawText(FString::Printf(TEXT("NOVA SIM   /   %s   /   %d N   /   %s"),
             m->Freeze26?TEXT("PAUSED"):m->Wait40>2?TEXT("WAITING"):TEXT("LIVE"),
             m->Push40,m->Drop40?TEXT("DROP ON"):TEXT("DROP OFF")),accent,36,30);
     }else DrawText(FString::Printf(TEXT("NOVA %s    /    REPLAY    /    %s"),mission29?TEXT("2.9"):resume?TEXT("2.8"):recovery?TEXT("2.7"):TEXT("2.6"),m->Freeze26?TEXT("PAUSED"):m->Slow26?TEXT("0.25x"):TEXT("0.5x")),accent,36,30);
@@ -1105,14 +1108,16 @@ void ANovaTask::Replay26(float dt){
             double row[104];
             FMemory::Memcpy(row,data40.GetData(),832);
             for(double v:row)if(!FMath::IsFinite(v))return;
-            if(row[4]<20 || row[4]>30)return;
+            if(row[4]<20 || row[4]>33)return;
             const FString cmd=FString::Printf(TEXT("%d %d %d"),Push40,int(Drop40),int(Restart40));
             if(!FFileHelper::SaveStringToFile(cmd,*(file+TEXT(".cmd")),FFileHelper::EEncodingOptions::ForceAnsi))return;
             FMemory::Memcpy(Trace26.GetData(),row,832);
             if(!IFileManager::Get().Delete(*file))return;
             Restart40=false;
             Wait40=0;
-            if(row[1]==1 || row[1]==500 || row[5]!=0)
+            if(row[4]!=LastStage30)UE_LOG(LogTemp,Display,TEXT("MISSION stage %.0f tick %.0f"),row[4],row[1]);
+            LastStage30=int(row[4]);
+            if(row[1]==1 || row[1]==500 || row[2]>0 || row[5]!=0)
                 UE_LOG(LogTemp,Display,TEXT("NOVA40 seed %.0f tick %.0f force %.0f result %.0f"),row[0],row[1],row[2],row[5]);
         }
     }
@@ -1172,9 +1177,13 @@ void ANovaTask::Replay26(float dt){
  if(recovery)focus=FVector(-70+45*d[6],-45*d[7],112);
  FVector eye=focus+(recovery?FVector(288,-415,88):FVector(253,-329,68));
  if(d[4]>=20){
-    const double close=Ease((d[1]-180)/130.);
+    const double close=FParse::Param(FCommandLine::Get(),TEXT("Unified30"))?Ease((d[6]-.12)/.4):Ease((d[1]-180)/130.);
     focus=FMath::Lerp(FVector(-25,-8,112),FVector(7,-24,121),close);
     eye=focus+FMath::Lerp(FVector(254,-395,87),FVector(103,-180,100),close);
+ }
+ if(d[4]>=31){
+    focus=FVector(-100,-10,90);
+    eye=focus+FVector(190,-395,95);
  }
  LabCam->SetActorLocationAndRotation(eye,(focus-eye).Rotation());
  if(pc->GetViewTarget()!=LabCam)pc->SetViewTarget(LabCam);

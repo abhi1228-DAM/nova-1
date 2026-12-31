@@ -71,6 +71,7 @@ private:
  bool Freeze26=false,Slow26=false;
  double Acc26=0;
  bool Live40=false,Drop40=true,Restart40=false;
+ int LastStage30=-1;
  int Push40=35;
  float Wait40=0;
  void Replay26(float dt);

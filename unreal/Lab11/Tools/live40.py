@@ -68,16 +68,17 @@ class Interactive(Mission):
             self.publish(self.frames[-1])
 
 
-def run(folder):
+def run(folder, factory=Interactive, seed=62000):
     folder.mkdir(exist_ok=True)
-    e = Interactive()
+    e = factory()
     e.stream = Stream(folder)
     with mj.Renderer(e.m, height=320, width=320) as cam:
-        seed = 62000
         while True:
             e.applied = None
             try:
                 r = e.trial(cam, seed, COMMAND, save=True)
+                if hasattr(e, 'floor'):
+                    r['floor'] = e.floor
                 r['applied'] = e.applied
                 print(json.dumps(r), flush=True)
                 if not e.frames:
