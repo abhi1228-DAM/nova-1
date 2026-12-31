@@ -1,6 +1,10 @@
 # NOVA-1 · Humanoid robotics simulation
 
-**[V4.0 · Live Unreal recovery lab and controls](unreal/Lab11/V4.0.md)**
+**[V3.0 · Unified simulation research release](unreal/Lab11/Research30.md)**
+
+[Physical roadmap and tabletop design](hardware/README.md) · V3.1–V3.5 physical trials pending · V4.0 physical humanoid pending.
+
+[Earlier live Unreal recovery lab and controls](unreal/Lab11/V4.0.md)
 
 **[V2.9 · Recover a dropped cube](unreal/Lab11/V2.9.md)**
 

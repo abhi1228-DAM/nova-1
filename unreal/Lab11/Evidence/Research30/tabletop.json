@@ -1,0 +1,1682 @@
+[
+  {
+    "seed": 81000,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9847890103293473,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01684594544993999,
+    "camera_error": 0.01617761624173843,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81001,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9841503381588046,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.017137114968250912,
+    "camera_error": 0.017312758006294424,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81002,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9839452653925916,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01695110086431703,
+    "camera_error": 0.01648906570037614,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81003,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9833600493980373,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01755966421252941,
+    "camera_error": 0.017202465429762892,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81004,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9839293302555757,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.017719320210279905,
+    "camera_error": 0.017163260470736325,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81005,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9856817037801767,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.016404657583725113,
+    "camera_error": 0.015765822750376177,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81006,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9849493159757727,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.017317371822659213,
+    "camera_error": 0.016633053782578854,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81007,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9848823207334357,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.016270413566641714,
+    "camera_error": 0.015433486736426782,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81008,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9857534051445487,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.016344079557091353,
+    "camera_error": 0.015729376453586925,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81009,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9852926646376069,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.0163172965519527,
+    "camera_error": 0.015753938038581404,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81010,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9825777425684503,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.017468226277935307,
+    "camera_error": 0.017312758006294424,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81011,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9834281568183258,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01746448608328046,
+    "camera_error": 0.017312758006294424,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81012,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9848182429545477,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01737589869170983,
+    "camera_error": 0.016675774690099475,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81013,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.985757704497787,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01669090074878661,
+    "camera_error": 0.016122162745556754,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81014,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9834524271003288,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.017364152407661888,
+    "camera_error": 0.017312758006294424,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81015,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9835399308753738,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01717477374482699,
+    "camera_error": 0.016834903293058267,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81016,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9854489618185782,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.018500571411704015,
+    "camera_error": 0.01772630986303809,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81017,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9819674269529035,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.017705451443818087,
+    "camera_error": 0.017312758006294424,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81018,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9850299555079932,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.018176734806668402,
+    "camera_error": 0.01718151387673582,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81019,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9840405043935063,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.016936635572313674,
+    "camera_error": 0.016400669301985277,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81000,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9847890103293473,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.017862528035745593,
+    "camera_error": 0.017181651906307126,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81001,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9841503381588046,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.018119443185619685,
+    "camera_error": 0.017181651906307126,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81002,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9839452653925916,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01814034501230595,
+    "camera_error": 0.017638471984964335,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81003,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9833600493980373,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.019699601634137136,
+    "camera_error": 0.019174652919616612,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81004,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9839293302555757,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.017904898481999696,
+    "camera_error": 0.017181651906307126,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81005,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9856817037801767,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.017482362547574126,
+    "camera_error": 0.017312758006294424,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81006,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9849493159757727,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01761935766254731,
+    "camera_error": 0.017202465429762892,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81007,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9848823207334357,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.017480238522220592,
+    "camera_error": 0.017312758006294424,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81008,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9857534051445487,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.017355463125392434,
+    "camera_error": 0.017312758006294424,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81009,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9852926646376069,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01738122522742174,
+    "camera_error": 0.017312758006294424,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81010,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9825777425684503,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01838625783865847,
+    "camera_error": 0.017959111321086442,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81011,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9834281568183258,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.018708698000176625,
+    "camera_error": 0.019054482086848755,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81012,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9848182429545477,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.017708351339037958,
+    "camera_error": 0.017202465429762892,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81013,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.985757704497787,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.017495368972082974,
+    "camera_error": 0.017312758006294424,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81014,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9834524271003288,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01916570046284382,
+    "camera_error": 0.019158424005028356,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81015,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9835399308753738,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01968871771843849,
+    "camera_error": 0.019174652919616612,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81016,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9854489618185782,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01763934153611833,
+    "camera_error": 0.017202465429762892,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81017,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9819674269529035,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.019739525339203333,
+    "camera_error": 0.019174652919616612,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81018,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9850299555079932,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.017711846784306547,
+    "camera_error": 0.017202465429762892,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81019,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9840405043935063,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.017887553887407478,
+    "camera_error": 0.017181651906307126,
+    "passed": true,
+    "mass": 0.06
+  },
+  {
+    "seed": 81000,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9836199879045522,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01739615037322127,
+    "camera_error": 0.017312758006294424,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81001,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9829562269129444,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01737092364915532,
+    "camera_error": 0.017312758006294424,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81002,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9827095585190607,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.017238157913721353,
+    "camera_error": 0.016834903293058267,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81003,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9821882069718156,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.017822354949991123,
+    "camera_error": 0.017791088302082318,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81004,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9828130252463942,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01793925091839506,
+    "camera_error": 0.017356341037733317,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81005,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9844927124310792,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01697742274808775,
+    "camera_error": 0.016082833599697068,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81006,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9837234828653547,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.017462914564219594,
+    "camera_error": 0.01662675798350251,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81007,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9837297248258045,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01699437317032402,
+    "camera_error": 0.016834903293058267,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81008,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9846267545150362,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01695102479168232,
+    "camera_error": 0.01592045347221605,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81009,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9841943710107862,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01698421500536543,
+    "camera_error": 0.016834903293058267,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81010,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9813500191579195,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.018123776480868818,
+    "camera_error": 0.018373536771043805,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81011,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9822830271320963,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.017638747489511112,
+    "camera_error": 0.017312758006294424,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81012,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9831739434034307,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01808563222456864,
+    "camera_error": 0.017596694322542655,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81013,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9846231028233862,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.017218598301657524,
+    "camera_error": 0.016432133550854076,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81014,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9822468123959844,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01746221370383955,
+    "camera_error": 0.016834903293058267,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81015,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9823294612766387,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.017422130820790433,
+    "camera_error": 0.016834903293058267,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81016,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9841763776523175,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01842645146572665,
+    "camera_error": 0.01758127481303159,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81017,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9807244120743198,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.018297845980462198,
+    "camera_error": 0.018373536771043805,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81018,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9838944852955047,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.017277521840314388,
+    "camera_error": 0.016339321546808443,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81019,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9828470217337217,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.017221945050312257,
+    "camera_error": 0.016834903293058267,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81000,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9836199879045522,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.018693392873457084,
+    "camera_error": 0.018296175113032262,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81001,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9829562269129444,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.018643038150202067,
+    "camera_error": 0.018296175113032262,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81002,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9827095585190607,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.018745264225895047,
+    "camera_error": 0.018296175113032262,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81003,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9821882069718156,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.020094971255222808,
+    "camera_error": 0.019219619775731545,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81004,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9828130252463942,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01839209818229436,
+    "camera_error": 0.018223799626252653,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81005,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9844927124310792,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.017674193628275187,
+    "camera_error": 0.017312758006294424,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81006,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9837234828653547,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.018074104521749183,
+    "camera_error": 0.018246223204774356,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81007,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9837297248258045,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.018065679613188848,
+    "camera_error": 0.018246223204774356,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81008,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9846267545150362,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.017455478854120316,
+    "camera_error": 0.016834903293058267,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81009,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9841943710107862,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01759559593378921,
+    "camera_error": 0.017312758006294424,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81010,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9813500191579195,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01913928584905826,
+    "camera_error": 0.018702844926881033,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81011,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9822830271320963,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.019183834987276178,
+    "camera_error": 0.01899777065456011,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81012,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9831739434034307,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.018338566092744084,
+    "camera_error": 0.018223799626252653,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81013,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9846231028233862,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.017806072188625236,
+    "camera_error": 0.017776505579867957,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81014,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9822468123959844,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01907613526212994,
+    "camera_error": 0.018702844926881033,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81015,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9823294612766387,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01886983279596001,
+    "camera_error": 0.018296175113032262,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81016,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9841763776523175,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.018004801586107764,
+    "camera_error": 0.018373536771043805,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81017,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9807244120743198,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.020170206296597527,
+    "camera_error": 0.01937335668930497,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81018,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9838944852955047,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01804533477254037,
+    "camera_error": 0.018373536771043805,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81019,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9828470217337217,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.018581628634869153,
+    "camera_error": 0.018249981352520307,
+    "passed": true,
+    "mass": 0.08
+  },
+  {
+    "seed": 81000,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9825015102322194,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.017701913309162924,
+    "camera_error": 0.017867992902720103,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81001,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9819609305740636,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.017921255124105712,
+    "camera_error": 0.018178621954815937,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81002,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9815418380052925,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.017919551045218345,
+    "camera_error": 0.01794699649749818,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81003,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9811158835571568,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.018307337041151527,
+    "camera_error": 0.018373536771043805,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81004,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9820854832090111,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.018102726774573228,
+    "camera_error": 0.017987155619887545,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81005,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9834634437171361,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.017255104110809005,
+    "camera_error": 0.016834903293058267,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81006,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9828991428125506,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.017502838324677056,
+    "camera_error": 0.017160898053609923,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81007,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9826571049321026,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01722949933848424,
+    "camera_error": 0.016834903293058267,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81008,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9835299267872659,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01724923826461943,
+    "camera_error": 0.016843722961685806,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81009,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9829421239416039,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.017207029298811037,
+    "camera_error": 0.016834903293058267,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81010,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9803205803852127,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.018324158684930144,
+    "camera_error": 0.018419344437449664,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81011,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.981168579729124,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01825394615629356,
+    "camera_error": 0.018373536771043805,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81012,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9825511947391938,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01778819705550676,
+    "camera_error": 0.017641979253071195,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81013,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9835177887747716,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.017348970693367296,
+    "camera_error": 0.017312758006294424,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81014,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.981088675054431,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.018060719645191698,
+    "camera_error": 0.01794699649749818,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81015,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9810940296873076,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.018297001151814575,
+    "camera_error": 0.018373536771043805,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81016,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9830993020079929,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.018803315794766143,
+    "camera_error": 0.01876220443940283,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81017,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9793461842528052,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.018617270285949325,
+    "camera_error": 0.018314637774149777,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81018,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9830789317556302,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01787281594597314,
+    "camera_error": 0.017581282210329074,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81019,
+    "drop": false,
+    "recovered": true,
+    "lift": 0.9817524389690859,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.017819036135853988,
+    "camera_error": 0.01794699649749818,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81000,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9825015102322194,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.018639189695714185,
+    "camera_error": 0.01829222597872592,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81001,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9819609305740636,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01870769386816916,
+    "camera_error": 0.01829222597872592,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81002,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9815418380052925,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.019151558402640087,
+    "camera_error": 0.018748708301388417,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81003,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9811158835571568,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.019644381486974383,
+    "camera_error": 0.01872366038389001,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81004,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9820854832090111,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.018632206098601514,
+    "camera_error": 0.01826992994368412,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81005,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9834634437171361,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.018369267544323185,
+    "camera_error": 0.018268667028903566,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81006,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9828991428125506,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01833664470047954,
+    "camera_error": 0.018419344437449664,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81007,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9826571049321026,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.018407200201858882,
+    "camera_error": 0.018314637774149777,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81008,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9835299267872659,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01814054173865093,
+    "camera_error": 0.018373536771043805,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81009,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9829421239416039,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01830337686821847,
+    "camera_error": 0.018373536771043805,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81010,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9803205803852127,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.02018540451612609,
+    "camera_error": 0.02010606282492175,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81011,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.981168579729124,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01944471618724998,
+    "camera_error": 0.01877050980605448,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81012,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9825511947391938,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.018635037480189246,
+    "camera_error": 0.01826992994368412,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81013,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9835177887747716,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.01823138920929195,
+    "camera_error": 0.018373536771043805,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81014,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.981088675054431,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.019525867533990795,
+    "camera_error": 0.01872366038389001,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81015,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9810940296873076,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.020283863074141137,
+    "camera_error": 0.01989797043580473,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81016,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9830993020079929,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.018364112365338737,
+    "camera_error": 0.018419344437449664,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81017,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9793461842528052,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.020029798979519363,
+    "camera_error": 0.019864287414887726,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81018,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9830789317556302,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.018373625478238696,
+    "camera_error": 0.018419344437449664,
+    "passed": true,
+    "mass": 0.1
+  },
+  {
+    "seed": 81019,
+    "drop": true,
+    "recovered": true,
+    "lift": 0.9817524389690859,
+    "grip": [
+      true,
+      true
+    ],
+    "error": 0.018707066171928986,
+    "camera_error": 0.01831604100805185,
+    "passed": true,
+    "mass": 0.1
+  }
+]

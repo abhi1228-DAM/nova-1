@@ -1,0 +1,50 @@
+<mujoco model="NOVA tabletop study">
+  <compiler angle="radian" />
+  <option timestep=".004" integrator="implicitfast" />
+  <default>
+    <joint damping="2" armature=".04" />
+    <geom contype="0" conaffinity="0" />
+  </default>
+  <worldbody>
+    <geom type="plane" size="3 3 .1" contype="1" conaffinity="1" />
+    <body name="left_arm" pos=".55 .27 1.18">
+      <joint name="left_shoulder" axis="1 0 0" range="-1.5 1.5" />
+      <geom type="capsule" fromto="0 0 0 0 0 -.245" size=".04" mass=".32" contype="1" conaffinity="1" />
+      <joint name="left_pitch_arm" axis="0 1 0" range="-2 2" />
+      <body name="left_fore" pos="0 0 -.245">
+        <joint name="left_elbow" axis="0 1 0" range="-2.3 0" />
+        <geom type="capsule" fromto="0 0 0 0 0 -.235" mass=".30" size=".028" contype="1" conaffinity="1" />
+        <body name="wrist" pos="0 0 -.235">
+          <joint name="wrist_pitch" axis="0 1 0" range="-1.8 1.8" />
+          <geom type="sphere" size=".02" mass=".04" />
+          <body pos="0 -0.069 -.09" name="jaw0">
+            <joint type="slide" axis="0 1 0" range="-.015 .05" armature=".001" damping="2" name="slide0" />
+            <geom type="box" size=".032 .006 .026" mass=".03" friction="1.5 .01 .001" contype="1" conaffinity="1" name="pad0" />
+          </body>
+          <body pos="0 0.069 -.09" name="jaw1">
+            <joint type="slide" axis="0 -1 0" range="-.015 .05" armature=".001" damping="2" name="slide1" />
+            <geom type="box" size=".032 .006 .026" mass=".03" friction="1.5 .01 .001" contype="1" conaffinity="1" name="pad1" />
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="cargo" pos=".92 .34 .901">
+      <freejoint />
+      <geom type="box" name="box" mass=".08" size=".035 .035 .035" contype="1" conaffinity="1" friction="1.5 .01 .001" rgba="1 .01 .01 1" />
+    </body>
+    <geom type="box" name="bench" pos=".98 .31 .84" size=".215 .19 .025" contype="1" conaffinity="1" rgba=".25 .3 .34 1" />
+    <geom name="blue_pad" type="cylinder" pos=".92 .215 .865" size=".05 .0002" rgba=".01 .18 1 1" contype="0" conaffinity="0" />
+    <camera name="overhead" pos=".98 .31 1.9" fovy="42" />
+    <light pos="1 .4 2" dir="0 0 -1" diffuse=".8 .8 .8" />
+    <geom name="column" type="box" pos=".46 .27 .59" size=".04 .04 .59" contype="1" conaffinity="1" />
+    <geom name="mount" type="box" pos=".505 .27 1.18" size=".045 .035 .035" />
+  </worldbody>
+  <actuator>
+    <motor joint="left_shoulder" ctrlrange="-18 18" />
+    <motor joint="left_pitch_arm" ctrlrange="-18 18" />
+    <motor joint="left_elbow" ctrlrange="-18 18" />
+    <motor joint="slide0" ctrlrange="-9 9" />
+    <motor joint="slide1" ctrlrange="-9 9" />
+    <motor joint="wrist_pitch" ctrlrange="-10 10" />
+  </actuator>
+</mujoco>

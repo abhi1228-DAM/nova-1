@@ -35,3 +35,21 @@ class MissionTest(unittest.TestCase):
         n = e.floor['resume_tick']
         self.assertTrue(score(dict(r,ticks=len(x)-n),x[n:],35,True))
         self.assertFalse(verify(dict(r,applied=[35,True],floor=e.floor),''))
+
+    def test_paired_evidence(self):
+        import json
+        from audit30 import DATA, check
+        rows, arm, control = [json.loads((DATA/name).read_text()) for name in
+                              ('unified.json','tabletop.json','control30.json')]
+        counts, passes = check(rows, arm)
+        self.assertEqual((counts['complete'], passes), (26,120))
+        self.assertEqual(len(control),30)
+        self.assertEqual(sum(r['passed'] for r in control),25)
+        for r, c in zip(rows,control):
+            self.assertEqual(c['seed'],r['seed'])
+            self.assertEqual(c['floor'],r['floor'])
+            self.assertFalse(c['fault'])
+            if c['passed']:
+                self.assertEqual([x[1:] for x in c['contacts']],[[True,True]]*3)
+        with self.assertRaises(ValueError):
+            check(rows[:-1], arm)
