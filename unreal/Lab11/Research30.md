@@ -45,3 +45,7 @@ For additional paired runs, use the research interpreter to execute Tools/contro
 The 26/30 result is 86.7% completion. Seeds 77005 and 77012 failed the stability check after rising. Seed 77006 failed placement. Seed 77018 failed to settle after the second push. The control also failed placement on 77013. With only one discordant pair, these runs do not establish a benefit from dropping the object. A clean Git export of the simulation code at 8fc89cf reproduced the full 30-row JSON byte for byte on the same Mac. This is repeatability on one machine. The two development cohorts do not establish an improvement rate on unseen layouts.
 
 The fall happens before grasping. The robot does not rise while carrying a payload. The task uses a fixed instruction grammar, known camera geometry and simulator-state feedback. The narrow test distribution, fixed push direction and experimental joint travel limit generalisation. No physical reliability claim follows from these results.
+
+## Live Unreal evidence
+
+Seed 77000 ran through all 1,293 controller ticks. The [controller record](Evidence/Research30/verified30.json) and [Unreal events](Evidence/Research30/editor.log.txt) agree on the two pushes, the fall, the recovery sequence and completion. Grip was lost at tick 854 and bilateral contact returned at tick 1082. The run represented 25.86 seconds of physics and took about 7 minutes 12 seconds in the editor with a second instance open. This verifies one live mission. The benchmark cohorts above ran separately in MuJoCo.
