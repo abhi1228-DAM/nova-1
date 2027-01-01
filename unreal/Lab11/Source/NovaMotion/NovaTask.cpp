@@ -181,6 +181,14 @@ void ANovaTask::BeginPlay(){
  }
  if(FParse::Param(FCommandLine::Get(),TEXT("Hands306"))){
     Physics307=FParse::Param(FCommandLine::Get(),TEXT("Grip307"));
+    Delivery400=FParse::Param(FCommandLine::Get(),TEXT("Delivery400"));
+    if(Delivery400){
+        block(FVector(26,49,111),FVector(27,66,3.8),dark);
+        block(FVector(26,78,66),FVector(8,6,86),metal);
+        block(FVector(20,64,112.97),FVector(11,11,.06),mats[1]);
+        Crossing400=block(FVector(-80,49,156),FVector(12,12,12),mats[0]);
+        Crossing400->SetStaticMesh(LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Sphere.Sphere")));
+    }
     Sort310=FParse::Param(FCommandLine::Get(),TEXT("Sort310"));
     if(Sort310){
         for(int j=0;j<3;j++){
@@ -381,14 +389,14 @@ void ANovaTask::Tick(float dt){
         const FString folder309=FPaths::ProjectDir()/TEXT("Reports");
         TArray<uint8> packet309;
         double values309[66]={};
-        const int width310=Sort310?66:45;
-        if(!FFileHelper::LoadFileToArray(packet309,*(folder309/(Sort310?TEXT("pose310.bin"):TEXT("pose309.bin")))) || packet309.Num()!=int32(width310*sizeof(double)))return;
+        const int width310=Delivery400?50:Sort310?66:45;
+        if(!FFileHelper::LoadFileToArray(packet309,*(folder309/(Delivery400?TEXT("pose400.bin"):Sort310?TEXT("pose310.bin"):TEXT("pose309.bin")))) || packet309.Num()!=int32(width310*sizeof(double)))return;
         FMemory::Memcpy(values309,packet309.GetData(),width310*sizeof(double));
         for(double v:values309)if(!FMath::IsFinite(v))return;
         if(values309[width310-1]<=Sequence309 || values309[width310-1]>2000000000 || values309[0]<0 || values309[0]>2 || values309[42]<0 || values309[42]>5)return;
         const int next309=int(values309[width310-1]);
         const FString response=FString::Printf(TEXT("%d %s"),next309,Pending309.IsEmpty()?TEXT("tick"):*Pending309);
-        if(!FFileHelper::SaveStringToFile(response,*(folder309/(Sort310?TEXT("ack310.txt"):TEXT("ack309.txt"))),FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM))return;
+        if(!FFileHelper::SaveStringToFile(response,*(folder309/(Delivery400?TEXT("ack400.txt"):Sort310?TEXT("ack310.txt"):TEXT("ack309.txt"))),FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM))return;
         if(next309%100==0 || !Pending309.IsEmpty())UE_LOG(LogTemp,Display,TEXT("LIVE309 %s phase %.0f"),*response,values309[42]);
         Pending309.Reset();
         Sequence309=next309;
@@ -414,7 +422,14 @@ void ANovaTask::Tick(float dt){
             Shots306|=1<<Item;
             FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports")/FString::Printf(TEXT("sort310-%d.png"),Item),false,false);
         }
-        if(!Sort310 && Vision309 && data308[42]==3 && !(Shots306 & (1<<Item))){
+        if(Delivery400){
+            int bit400=data308[42]==3?1:data308[42]==5?2:data308[42]==4?4:0;
+            if(bit400 && !(Shots400 & bit400)){
+                Shots400|=bit400;
+                FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports")/FString::Printf(TEXT("delivery-%d.png"),bit400),false,false);
+            }
+        }
+        if(!Delivery400 && !Sort310 && Vision309 && data308[42]==3 && !(Shots306 & (1<<Item))){
             Shots306|=1<<Item;
             FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports")/FString::Printf(TEXT("live309-%d.png"),Item),false,false);
         }
@@ -435,6 +450,34 @@ void ANovaTask::Tick(float dt){
             Objects[j]->SetWorldLocationAndRotation(point308(base310),FQuat(data308[base310+4],data308[base310+5],data308[base310+6],data308[base310+3]).GetNormalized());
         }
     }
+    FVector base400=FVector::ZeroVector;
+    if(Delivery400 && data308){
+        for(int j=0;j<10;++j)lateral310+=point308(12+3*j).Y*.1;
+        const double y400=100*data308[44];
+        const double stride400=FMath::Clamp((y400-16*data308[46])/16.,0.,1.);
+        const double dip400=FMath::Sin(UE_PI*stride400);
+        base400=FVector(0,y400,-2.2*dip400);
+        Crossing400->SetWorldLocation(FVector(100*data308[45],49,156));
+        Parts[0]->SetWorldLocation(base400);
+        Parts[1]->SetWorldLocation(base400);
+        for(int j=0;j<2;++j){
+            const double side400=j?1.:-1.;
+            const double swing400=FMath::Clamp(2.*stride400-(j?0.:1.),0.,1.);
+            const FVector hip400(0,11.7*side400,111),ankle400(0,11.7*side400,38);
+            const FVector h400=hip400+base400;
+            const FVector foot400=ankle400+FVector(0,16*(data308[46]+Ease(swing400)),5*FMath::Sin(UE_PI*swing400));
+            const FVector leg400=foot400-h400;
+            const double length400=leg400.Size();
+            const double along400=(length400*length400-511.)/(2*length400);
+            const FVector knee400=h400+leg400.GetSafeNormal()*along400+FVector::ForwardVector*FMath::Sqrt(FMath::Max(0.,1089.-along400*along400));
+            const int first400=10+3*j;
+            const FQuat thigh400=FQuat::FindBetweenNormals(FVector::DownVector,(knee400-h400).GetSafeNormal());
+            const FQuat shin400=FQuat::FindBetweenNormals(FVector::DownVector,(foot400-knee400).GetSafeNormal());
+            Parts[first400]->SetWorldLocationAndRotation(h400-thigh400.RotateVector(hip400),thigh400);
+            Parts[first400+1]->SetWorldLocationAndRotation(knee400-shin400.RotateVector(hip400-FVector(0,0,33)),shin400);
+            Parts[first400+2]->SetWorldLocation(foot400-ankle400);
+        }
+    }
     const FVector center(p.x,lateral310,p.z);
     for(int i=0;i<3;++i)Objects[i]->SetVisibility(Sort310 || i==Item);
     const double radius=50.*Objects[Item]->GetComponentScale().Y;
@@ -445,7 +488,10 @@ void ANovaTask::Tick(float dt){
         auto local=[&](double x,double y,double z){return center+FVector(x,side*y,z);};
         const double gap=radius+p.spread;
         const FVector desired=local(0,gap+3+.35*p.spread,Sort310?-.5:-3.);
-        const FVector wrist=Arm(side,desired,p.close)+FVector(0,0,15);
+        const FVector wrist=Arm(side,desired-base400,p.close)+base400+FVector(0,0,15);
+        if(Delivery400){
+            for(int j=0;j<2;++j)Parts[(h?7:2)+j]->AddWorldOffset(base400);
+        }
         if(wrist.ContainsNaN() || FVector::Dist(wrist,desired+FVector(0,0,15))>.35)reached=false;
         auto link=[&](int n,FVector a,FVector b,double width,double depth){
             const FVector delta=b-a;
@@ -491,7 +537,15 @@ void ANovaTask::Tick(float dt){
     else {Objects[Item]->SetWorldLocation(Physics307?FVector(Grip307.x,0,Grip307.z):center);Locked=0;}
     if(player && LabCam){
         FVector eye=Sort310?FVector(103,-22,172):Physics307?FVector(102,-26,148):FVector(113,-64,156);
-        LabCam->SetActorLocationAndRotation(eye,(FVector(26,0,128)-eye).Rotation());
+        FVector aim400(26,0,128);
+        if(Delivery400){
+            const bool wide400=data308 && (data308[42]==2 || data308[42]==3);
+            const double blend400=FMath::Clamp(double(dt)*4.,0.,1.);
+            const FVector target400=wide400?FVector(229,-84,160):FVector(121,base400.Y-48,161);
+            eye=FMath::Lerp(LabCam->GetActorLocation(),target400,blend400);
+            aim400=wide400?FVector(5,35,103):FVector(18,base400.Y,128);
+        }
+        LabCam->SetActorLocationAndRotation(eye,(aim400-eye).Rotation());
         if(player->GetViewTarget()!=LabCam)player->SetViewTarget(LabCam);
     }
     return;
@@ -774,6 +828,15 @@ void ANovaHUD::DrawHUD(){
  auto* m=GetWorld()->GetAuthGameMode<ANovaTask>();if(!m||!Canvas)return;
  if(m->Hand306[0][0]){
     const TCHAR* shape=m->Item==0?TEXT("CUBE"):m->Item==1?TEXT("CYLINDER"):TEXT("SPHERE");
+    if(m->Delivery400){
+        const double* frame=m->Rigid308.GetData();
+        static const TCHAR* phases400[]={TEXT("LOCATE"),TEXT("LIFT"),TEXT("CHECK CROSSING"),TEXT("CARRY"),TEXT("DELIVER"),TEXT("RECOVER")};
+        const TCHAR* stage400=m->Locked?TEXT("REACH LIMIT"):m->Paused?TEXT("PAUSED"):(!frame || m->Delay309>2)?TEXT("WAITING"):phases400[int(frame[42])];
+        DrawText(FString::Printf(TEXT("NOVA  /  SIMULATION    %s    %s"),shape,stage400),FLinearColor::White,36,30);
+        if(frame)DrawText(FString::Printf(TEXT("%.0f / 4 strides    %.0f pads    %.0f mm clearance    %.0f retries"),frame[46],frame[2],frame[47]*1000,frame[3]),FLinearColor::White,36,55);
+        DrawText(TEXT("Space pause    R reset    P push    G release on carry"),FLinearColor::White,36,80);
+        return;
+    }
     if(m->Sort310){
         const double* row=m->Rigid308.GetData();
         static const TCHAR* labels310[]={TEXT("TRACK"),TEXT("GRASP"),TEXT("LIFT"),TEXT("SORT"),TEXT("PLACE"),TEXT("RETRACT")};

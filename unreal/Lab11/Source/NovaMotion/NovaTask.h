@@ -24,6 +24,9 @@ public:
 private:
  UProceduralMeshComponent* Parts[16]={};
  UStaticMeshComponent* Hand306[2][17]={};
+ bool Delivery400=false;
+ UStaticMeshComponent* Crossing400=nullptr;
+ int Shots400=0;
  bool Sort310=false;
  bool Vision309=false;
  int Sequence309=0;
