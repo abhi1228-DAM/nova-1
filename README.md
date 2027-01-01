@@ -1,5 +1,7 @@
 # NOVA-1 · Humanoid robotics simulation
 
+**[V3.0.2 · Two-object sorting in Unreal](unreal/Lab11/Sorting302.md)**
+
 **[V3.0.1 · Recovery reliability and live timing](unreal/Lab11/Reliability301.md)**
 
 **[V3.0 · Unified simulation research release](unreal/Lab11/Research30.md)**

@@ -32,7 +32,7 @@ class Stream:
 
     def send(self, row):
         data = np.asarray(row, dtype='<f8')
-        if data.shape != (104,) or not np.isfinite(data).all():
+        if data.shape != (getattr(self,"width",104),) or not np.isfinite(data).all():
             raise ValueError('Invalid pose')
         tmp = self.path.with_suffix('.tmp')
         start = time.monotonic()

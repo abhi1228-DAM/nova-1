@@ -202,6 +202,9 @@ class Mission(Lab):
         self.pose=best[3]
         return best[1:3]
 
+    def lift_height(self):
+        return self.d.xpos[-1,2]
+
     def grasp(self,p):
         self.move(p+[0,0,.11])
         self.move(p+[0,0,.007])
@@ -211,7 +214,7 @@ class Mission(Lab):
             raise Stop('missed contact')
         self.move(p+[0,0,.10])
         self.contacts.append([self.t,*self.grip()])
-        if not all(self.grip()) or self.d.xpos[-1,2]<.955:
+        if not all(self.grip()) or self.lift_height()<.955:
             raise Stop('lost lift')
 
     def disturbance(self,fault):

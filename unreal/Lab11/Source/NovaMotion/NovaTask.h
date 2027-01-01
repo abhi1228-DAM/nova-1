@@ -73,6 +73,9 @@ private:
  int Frame26=0,Laps26=0;
  bool Freeze26=false,Slow26=false;
  double Acc26=0;
+ bool Sorting302=false;
+ UStaticMeshComponent* Green302=nullptr;
+ UStaticMeshComponent* Gate302=nullptr;
  bool Live40=false,Drop40=true,Restart40=false;
  int LastHandShot=0;
  int LastStage30=-1;

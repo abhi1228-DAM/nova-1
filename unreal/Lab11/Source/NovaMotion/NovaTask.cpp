@@ -207,10 +207,11 @@ void ANovaTask::BeginPlay(){
     const bool resume=FParse::Param(FCommandLine::Get(),TEXT("Resume28"));
     const bool task29=FParse::Param(FCommandLine::Get(),TEXT("Mission29"));
     Live40=task29 && FParse::Param(FCommandLine::Get(),TEXT("Live40"));
+    Sorting302=Live40 && FParse::Param(FCommandLine::Get(),TEXT("Sort302"));
     const FString tracePath=Live40 ? (FPaths::ProjectDir()/TEXT("Reports/live40.bin")) : FPaths::ProjectDir()/(task29?TEXT("Reports/show29.bin"):resume?TEXT("Reports/show28.bin"):recovery?TEXT("Reports/show27.bin"):TEXT("Reports/show26.bin"));
-    if(LabCam && FFileHelper::LoadFileToArray(bytes,*tracePath) && bytes.Num()>0 && bytes.Num()%832==0){
-        Trace26.SetNumUninitialized(bytes.Num()/8);
-        FMemory::Memcpy(Trace26.GetData(),bytes.GetData(),bytes.Num());
+    if(LabCam && FFileHelper::LoadFileToArray(bytes,*tracePath) && bytes.Num()>0 && (Sorting302?bytes.Num()==912:bytes.Num()%832==0)){
+        Trace26.SetNumUninitialized(Sorting302?104:bytes.Num()/8);
+        FMemory::Memcpy(Trace26.GetData(),bytes.GetData(),Trace26.Num()*8);
         for(double v:Trace26)if(!FMath::IsFinite(v)){Trace26.Reset();return;}
         Barrier->SetVisibility(false);
         Brace=block(FVector::ZeroVector,FVector(7),mats[0]);
@@ -227,6 +228,16 @@ void ANovaTask::BeginPlay(){
             pad->SetStaticMesh(LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Cylinder.Cylinder")));
             tint(pad,FLinearColor(.005,.16,.9));
             tint(Brace,FLinearColor(.82,.01,.015));
+            if(Sorting302){
+                pad->SetWorldLocation(FVector(18,-21,109.55));
+                auto* violet=block(FVector(31.5,-21,109.55),FVector(10,10,.1),metal);
+                violet->SetStaticMesh(pad->GetStaticMesh());
+                tint(violet,FLinearColor(.46,.02,.95));
+                Green302=block(FVector::ZeroVector,FVector(7),metal);
+                Gate302=block(FVector::ZeroVector,FVector(6.8,6.8,5),metal);
+                tint(Green302,FLinearColor(.01,.9,.04));
+                tint(Gate302,FLinearColor(1,.75,.01));
+            }
             for(auto* jaw:Jaws)jaw->SetWorldScale3D(FVector(.064,.012,.052));
             for(int i=4;i<=6;++i)Parts[i]->SetVisibility(false);
             // Visual parts only. The two jaw contact surfaces remain authoritative.
@@ -611,7 +622,13 @@ void ANovaHUD::DrawHUD(){
     }
     DrawRect(FLinearColor(.01,.02,.04,.93),20,20,340,123);
     DrawRect(accent,20,20,4,123);
-    if(m->Live40){
+    if(m->Sorting302){
+        label=d[5]<0?TEXT("STOPPED / CHECK LOG"):d[4]==30?TEXT("BOTH VERIFIED"):
+              d[4]==23?TEXT("GRASP RED"):d[4]==27?TEXT("GRASP GREEN"):
+              d[4]==28?TEXT("RED TO BLUE"):d[4]==24?TEXT("GREEN TO VIOLET"):
+              d[4]==25?TEXT("WAIT FOR CLEARANCE"):TEXT("APPROACH");
+        DrawText(m->Freeze26?TEXT("NOVA 3.0.2   /   PAUSED"):TEXT("NOVA 3.0.2   /   LIVE SORT"),accent,36,30);
+    }else if(m->Live40){
         if(d[5]<0)label=TEXT("STOPPED / CHECK LOG");
         else if(d[4]==31)label=TEXT("FALL TEST / 190 N");
         else if(d[4]==32)label=TEXT("FLOOR RECOVERY");
@@ -624,10 +641,10 @@ void ANovaHUD::DrawHUD(){
     DrawText(label,FLinearColor::White,36,50,nullptr,1.25);
     DrawText(FString::Printf(TEXT("Trial %.0f    Frame %.0f    Tilt %.1f deg"),d[0],d[1],d[3]),FLinearColor::White,36,78);
     if(recovery){
-        const TCHAR* task=mission29?TEXT("Red to blue"):resume?TEXT("Arm task"):d[4]==4?TEXT("Side B"):d[4]==5?TEXT("Face down"):d[4]==6?TEXT("Side A"):d[4]==7?TEXT("Unloaded"):TEXT("Torso load");
+        const TCHAR* task=m->Sorting302?TEXT("Two cubes"):mission29?TEXT("Red to blue"):resume?TEXT("Arm task"):d[4]==4?TEXT("Side B"):d[4]==5?TEXT("Face down"):d[4]==6?TEXT("Side A"):d[4]==7?TEXT("Unloaded"):TEXT("Torso load");
         DrawText(FString::Printf(TEXT("%s   /   %.1f N   /   Hip %.1f cm"),task,d[2],100*d[8]),accent,36,96);
     }else DrawText(FString::Printf(TEXT("%.1f N    Jaw contacts %.0f / 2"),d[2],d[4]),accent,36,96);
-    DrawText(m->Live40?TEXT("Space pause   P force   G grip fault   R reset"):TEXT("Space pause    Arrows step    S slow    R restart"),FLinearColor::White,36,116);
+    DrawText(m->Sorting302?TEXT("Space pause    R restart"):m->Live40?TEXT("Space pause   P force   G grip fault   R reset"):TEXT("Space pause    Arrows step    S slow    R restart"),FLinearColor::White,36,116);
     DrawRect(accent,20,143,340.f*(m->Frame26+1)/(m->Trace26.Num()/104),3);
     return;
  }
@@ -1119,15 +1136,22 @@ void ANovaTask::Replay26(float dt){
     Wait40+=dt;
     if(!Freeze26 && FPaths::FileExists(file)){
         TArray<uint8> data40;
-        if(FFileHelper::LoadFileToArray(data40,*file) && data40.Num()==832){
-            double row[104];
-            FMemory::Memcpy(row,data40.GetData(),832);
+        if(FFileHelper::LoadFileToArray(data40,*file) && data40.Num()==(Sorting302?912:832)){
+            double row[114]={};
+            FMemory::Memcpy(row,data40.GetData(),data40.Num());
             for(double v:row)if(!FMath::IsFinite(v))return;
             if(row[4]<20 || row[4]>33)return;
             const FString cmd=FString::Printf(TEXT("%d %d %d"),Push40,int(Drop40),int(Restart40));
             if(!FFileHelper::SaveStringToFile(cmd,*(file+TEXT(".cmd")),FFileHelper::EEncodingOptions::ForceAnsi))return;
             FMemory::Memcpy(Trace26.GetData(),row,832);
             if(!IFileManager::Get().Delete(*file))return;
+            if(Sorting302){
+                Green302->SetWorldLocationAndRotation(FVector(-70+100*row[104],-100*row[105],23+100*row[106]),
+                    FQuat(-row[108],row[109],-row[110],row[107]).GetNormalized());
+                Gate302->SetWorldLocation(FVector(-70+100*row[111],-100*row[112],23+100*row[113]));
+                if(row[0]==92000 && (row[1]==345 || row[1]==700 || row[5]==1))
+                    FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports")/FString::Printf(TEXT("sort-%d.png"),int(row[1])),false,false);
+            }
             Restart40=false;
             Wait40=0;
             if(row[4]!=LastStage30)UE_LOG(LogTemp,Display,TEXT("MISSION stage %.0f tick %.0f"),row[4],row[1]);
