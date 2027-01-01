@@ -1,0 +1,41 @@
+{
+  "seed": 31200,
+  "steps": [
+    {
+      "shape": 1,
+      "action": 0,
+      "lift": true,
+      "error_mm": 2.064369676600017,
+      "ok": true,
+      "speed": 0.0,
+      "intercept": false,
+      "forced": false
+    },
+    {
+      "shape": 2,
+      "action": 0,
+      "lift": true,
+      "error_mm": 0.039909004369414955,
+      "ok": true,
+      "speed": 0.014676598050699487,
+      "intercept": true,
+      "forced": false
+    },
+    {
+      "shape": 0,
+      "action": 1,
+      "lift": true,
+      "error_mm": 1.633188743720921,
+      "ok": true,
+      "speed": 0.0,
+      "intercept": false,
+      "forced": false
+    }
+  ],
+  "final_mm": [
+    2.06436928475143,
+    0.04043908057887068,
+    1.633188743720921
+  ],
+  "ok": true
+}

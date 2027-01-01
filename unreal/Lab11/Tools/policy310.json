@@ -1,0 +1,263 @@
+{
+  "actions": [
+    1,
+    0,
+    0
+  ],
+  "q": [
+    [
+      0.7742139486656138,
+      0.8491026616547934,
+      0.8357816627843112
+    ],
+    [
+      0.848256016773163,
+      0.7934592688237665,
+      0.7862140149133661
+    ],
+    [
+      0.9938660530644425,
+      0.9281044633554056,
+      0.8443820301439587
+    ]
+  ],
+  "counts": [
+    [
+      1,
+      2,
+      2
+    ],
+    [
+      3,
+      1,
+      1
+    ],
+    [
+      2,
+      2,
+      1
+    ]
+  ],
+  "history": [
+    {
+      "seed": 31000,
+      "steps": [
+        {
+          "shape": 1,
+          "action": 1,
+          "lift": true,
+          "error_mm": 2.1784887741148014,
+          "ok": true,
+          "speed": 0.0,
+          "intercept": false,
+          "forced": false,
+          "reward": 0.7934592688237665
+        },
+        {
+          "shape": 2,
+          "action": 2,
+          "lift": true,
+          "error_mm": 1.267415638272495,
+          "ok": true,
+          "speed": 0.01922507074086381,
+          "intercept": true,
+          "forced": false,
+          "reward": 0.8443820301439587
+        },
+        {
+          "shape": 0,
+          "action": 0,
+          "lift": true,
+          "error_mm": 2.7094326160126343,
+          "ok": true,
+          "speed": 0.0,
+          "intercept": false,
+          "forced": false,
+          "reward": 0.7742139486656138
+        }
+      ],
+      "final_mm": [
+        2.178488379147571,
+        1.963759968686289,
+        2.7094326160126343
+      ],
+      "ok": true
+    },
+    {
+      "seed": 31001,
+      "steps": [
+        {
+          "shape": 1,
+          "action": 2,
+          "lift": true,
+          "error_mm": 1.9654318210396062,
+          "ok": true,
+          "speed": 9.567734690579467e-05,
+          "intercept": false,
+          "forced": false,
+          "reward": 0.7862140149133661
+        },
+        {
+          "shape": 2,
+          "action": 0,
+          "lift": true,
+          "error_mm": 0.1079387458543006,
+          "ok": true,
+          "speed": 0.017389135120812766,
+          "intercept": true,
+          "forced": false,
+          "reward": 0.9910051045121416
+        },
+        {
+          "shape": 0,
+          "action": 1,
+          "lift": true,
+          "error_mm": 1.32424930174393,
+          "ok": true,
+          "speed": 0.0,
+          "intercept": false,
+          "forced": false,
+          "reward": 0.8646458915213392
+        }
+      ],
+      "final_mm": [
+        1.9654314757519922,
+        0.14118493490013104,
+        1.32424930174393
+      ],
+      "ok": true
+    },
+    {
+      "seed": 31002,
+      "steps": [
+        {
+          "shape": 1,
+          "action": 0,
+          "lift": true,
+          "error_mm": 1.6908931758204255,
+          "ok": true,
+          "speed": 0.0,
+          "intercept": false,
+          "forced": false,
+          "reward": 0.8590922353482979
+        },
+        {
+          "shape": 2,
+          "action": 1,
+          "lift": true,
+          "error_mm": 0.7011188151627844,
+          "ok": true,
+          "speed": 0.020242913136015943,
+          "intercept": true,
+          "forced": false,
+          "reward": 0.9165734320697679
+        },
+        {
+          "shape": 0,
+          "action": 2,
+          "lift": true,
+          "error_mm": 1.1666529642023986,
+          "ok": true,
+          "speed": 0.0,
+          "intercept": false,
+          "forced": false,
+          "reward": 0.8527789196498001
+        }
+      ],
+      "final_mm": [
+        1.6908931742104285,
+        1.0846881655535945,
+        1.1666529642023986
+      ],
+      "ok": true
+    },
+    {
+      "seed": 31003,
+      "steps": [
+        {
+          "shape": 1,
+          "action": 0,
+          "lift": true,
+          "error_mm": 1.975122727638343,
+          "ok": true,
+          "speed": 0.0,
+          "intercept": false,
+          "forced": false,
+          "reward": 0.8354064393634715
+        },
+        {
+          "shape": 2,
+          "action": 0,
+          "lift": true,
+          "error_mm": 0.03927598059908002,
+          "ok": true,
+          "speed": 0.02288609887230155,
+          "intercept": true,
+          "forced": false,
+          "reward": 0.9967270016167433
+        },
+        {
+          "shape": 0,
+          "action": 1,
+          "lift": true,
+          "error_mm": 1.6972868185410295,
+          "ok": true,
+          "speed": 0.0,
+          "intercept": false,
+          "forced": false,
+          "reward": 0.8335594317882475
+        }
+      ],
+      "final_mm": [
+        1.9751230612371031,
+        0.039279330485209665,
+        1.6972868185410295
+      ],
+      "ok": true
+    },
+    {
+      "seed": 31004,
+      "steps": [
+        {
+          "shape": 1,
+          "action": 0,
+          "lift": true,
+          "error_mm": 1.7967674927073656,
+          "ok": true,
+          "speed": 0.0,
+          "intercept": false,
+          "forced": false,
+          "reward": 0.8502693756077195
+        },
+        {
+          "shape": 0,
+          "action": 2,
+          "lift": true,
+          "error_mm": 1.5745871289741313,
+          "ok": true,
+          "speed": 0.0,
+          "intercept": false,
+          "forced": false,
+          "reward": 0.8187844059188223
+        },
+        {
+          "shape": 2,
+          "action": 1,
+          "lift": true,
+          "error_mm": 0.4243740643074806,
+          "ok": true,
+          "speed": 0.016269449054889792,
+          "intercept": true,
+          "forced": false,
+          "reward": 0.9396354946410432
+        }
+      ],
+      "final_mm": [
+        1.79676788586033,
+        1.5745872377420032,
+        0.4243740643074806
+      ],
+      "ok": true
+    }
+  ]
+}

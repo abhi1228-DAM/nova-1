@@ -1,0 +1,346 @@
+[
+  {
+    "seed": 31100,
+    "steps": [
+      {
+        "shape": 1,
+        "action": 1,
+        "lift": true,
+        "error_mm": 2.6380292073398612,
+        "ok": true,
+        "speed": 0.0,
+        "intercept": false,
+        "forced": false
+      },
+      {
+        "shape": 2,
+        "action": 1,
+        "lift": true,
+        "error_mm": 0.6267639615909626,
+        "ok": true,
+        "speed": 0.020288258872592675,
+        "intercept": true,
+        "forced": false
+      },
+      {
+        "shape": 0,
+        "action": 1,
+        "lift": true,
+        "error_mm": 1.8411584196226696,
+        "ok": true,
+        "speed": 0.0,
+        "intercept": false,
+        "forced": false
+      }
+    ],
+    "final_mm": [
+      2.63802881368551,
+      0.976631163020229,
+      1.8411584196226696
+    ],
+    "ok": true,
+    "task": "sort all",
+    "mode": "fixed"
+  },
+  {
+    "seed": 31100,
+    "steps": [
+      {
+        "shape": 1,
+        "action": 0,
+        "lift": true,
+        "error_mm": 2.0368937460743037,
+        "ok": true,
+        "speed": 0.0,
+        "intercept": false,
+        "forced": false
+      },
+      {
+        "shape": 2,
+        "action": 0,
+        "lift": true,
+        "error_mm": 0.039361136991956105,
+        "ok": true,
+        "speed": 0.02080008796268558,
+        "intercept": true,
+        "forced": false
+      },
+      {
+        "shape": 0,
+        "action": 1,
+        "lift": true,
+        "error_mm": 1.8411584197947533,
+        "ok": true,
+        "speed": 0.0,
+        "intercept": false,
+        "forced": false
+      }
+    ],
+    "final_mm": [
+      2.0368938415692694,
+      0.039539707604230354,
+      1.8411584197947533
+    ],
+    "ok": true,
+    "task": "sort all",
+    "mode": "learned"
+  },
+  {
+    "seed": 31101,
+    "steps": [
+      {
+        "shape": 0,
+        "action": 1,
+        "lift": true,
+        "error_mm": 1.456803700870378,
+        "ok": true,
+        "speed": 0.0,
+        "intercept": false,
+        "forced": false
+      },
+      {
+        "shape": 1,
+        "action": 1,
+        "lift": true,
+        "error_mm": 2.530896077641024,
+        "ok": true,
+        "speed": 0.0,
+        "intercept": false,
+        "forced": false
+      },
+      {
+        "shape": 2,
+        "action": 1,
+        "lift": true,
+        "error_mm": 0.5749554852483325,
+        "ok": true,
+        "speed": 0.020942696907083096,
+        "intercept": true,
+        "forced": false
+      }
+    ],
+    "final_mm": [
+      1.4568037788033725,
+      2.5308958809251347,
+      0.5749554852483325
+    ],
+    "ok": true,
+    "task": "sort cube then cylinder then sphere",
+    "mode": "fixed"
+  },
+  {
+    "seed": 31101,
+    "steps": [
+      {
+        "shape": 0,
+        "action": 1,
+        "lift": true,
+        "error_mm": 1.456803700870378,
+        "ok": true,
+        "speed": 0.0,
+        "intercept": false,
+        "forced": false
+      },
+      {
+        "shape": 1,
+        "action": 0,
+        "lift": true,
+        "error_mm": 1.9998306747786438,
+        "ok": true,
+        "speed": 0.0,
+        "intercept": false,
+        "forced": false
+      },
+      {
+        "shape": 2,
+        "action": 0,
+        "lift": true,
+        "error_mm": 0.03939413715940898,
+        "ok": true,
+        "speed": 0.02118909646275861,
+        "intercept": true,
+        "forced": false
+      }
+    ],
+    "final_mm": [
+      1.456804089079193,
+      1.9998304788999932,
+      0.03939413715940898
+    ],
+    "ok": true,
+    "task": "sort cube then cylinder then sphere",
+    "mode": "learned"
+  },
+  {
+    "seed": 31102,
+    "steps": [
+      {
+        "shape": 2,
+        "action": 1,
+        "lift": true,
+        "error_mm": 0.630340529119278,
+        "ok": true,
+        "speed": 0.02379054262583282,
+        "intercept": true,
+        "forced": false
+      },
+      {
+        "shape": 0,
+        "action": 1,
+        "lift": true,
+        "error_mm": 2.034975274744829,
+        "ok": true,
+        "speed": 0.0,
+        "intercept": false,
+        "forced": false
+      },
+      {
+        "shape": 1,
+        "action": 1,
+        "lift": true,
+        "error_mm": 2.2153508175204326,
+        "ok": true,
+        "speed": 0.0,
+        "intercept": false,
+        "forced": false
+      }
+    ],
+    "final_mm": [
+      1.1145205671069256,
+      2.034975473743249,
+      2.2153508175204326
+    ],
+    "ok": true,
+    "task": "move sphere then cube",
+    "mode": "fixed"
+  },
+  {
+    "seed": 31102,
+    "steps": [
+      {
+        "shape": 2,
+        "action": 0,
+        "lift": true,
+        "error_mm": 0.15077689971175492,
+        "ok": true,
+        "speed": 0.024537692424096147,
+        "intercept": true,
+        "forced": false
+      },
+      {
+        "shape": 0,
+        "action": 1,
+        "lift": true,
+        "error_mm": 2.034975274675454,
+        "ok": true,
+        "speed": 0.0,
+        "intercept": false,
+        "forced": false
+      },
+      {
+        "shape": 1,
+        "action": 0,
+        "lift": true,
+        "error_mm": 1.8719788120833725,
+        "ok": true,
+        "speed": 0.0,
+        "intercept": false,
+        "forced": false
+      }
+    ],
+    "final_mm": [
+      0.25175318019210113,
+      2.0349754710170394,
+      1.8719788120833725
+    ],
+    "ok": true,
+    "task": "move sphere then cube",
+    "mode": "learned"
+  },
+  {
+    "seed": 31103,
+    "steps": [
+      {
+        "shape": 1,
+        "action": 1,
+        "lift": true,
+        "error_mm": 2.5850000020344654,
+        "ok": true,
+        "speed": 0.0,
+        "intercept": false,
+        "forced": false
+      },
+      {
+        "shape": 2,
+        "action": 1,
+        "lift": true,
+        "error_mm": 0.6516158433314581,
+        "ok": true,
+        "speed": 0.018127416365565318,
+        "intercept": true,
+        "forced": false
+      },
+      {
+        "shape": 0,
+        "action": 1,
+        "lift": true,
+        "error_mm": 1.838221927999333,
+        "ok": true,
+        "speed": 0.0,
+        "intercept": false,
+        "forced": false
+      }
+    ],
+    "final_mm": [
+      2.5849996094591017,
+      0.9213610847580322,
+      1.838221927999333
+    ],
+    "ok": true,
+    "task": "pick up the cylinder then sphere",
+    "mode": "fixed"
+  },
+  {
+    "seed": 31103,
+    "steps": [
+      {
+        "shape": 1,
+        "action": 0,
+        "lift": true,
+        "error_mm": 2.0128323537062487,
+        "ok": true,
+        "speed": 0.0,
+        "intercept": false,
+        "forced": false
+      },
+      {
+        "shape": 2,
+        "action": 0,
+        "lift": true,
+        "error_mm": 0.0397667924916419,
+        "ok": true,
+        "speed": 0.01852677133165032,
+        "intercept": true,
+        "forced": false
+      },
+      {
+        "shape": 0,
+        "action": 1,
+        "lift": true,
+        "error_mm": 1.8382219287696495,
+        "ok": true,
+        "speed": 0.0,
+        "intercept": false,
+        "forced": false
+      }
+    ],
+    "final_mm": [
+      2.012832656292606,
+      0.04043608771422939,
+      1.8382219287696495
+    ],
+    "ok": true,
+    "task": "pick up the cylinder then sphere",
+    "mode": "learned"
+  }
+]

@@ -181,6 +181,12 @@ void ANovaTask::BeginPlay(){
  }
  if(FParse::Param(FCommandLine::Get(),TEXT("Hands306"))){
     Physics307=FParse::Param(FCommandLine::Get(),TEXT("Grip307"));
+    Sort310=FParse::Param(FCommandLine::Get(),TEXT("Sort310"));
+    if(Sort310){
+        for(int j=0;j<3;j++){
+            block(FVector(27.8,14*(j-1),112.95),FVector(9.6,9.6,.1),mats[j]);
+        }
+    }
     Vision309=FParse::Param(FCommandLine::Get(),TEXT("Vision309"));
     if(Vision309){
         for(int handIndex=0;handIndex<2;++handIndex){
@@ -374,20 +380,21 @@ void ANovaTask::Tick(float dt){
         if(Paused || Locked)return;
         const FString folder309=FPaths::ProjectDir()/TEXT("Reports");
         TArray<uint8> packet309;
-        double values309[45];
-        if(!FFileHelper::LoadFileToArray(packet309,*(folder309/TEXT("pose309.bin"))) || packet309.Num()!=int32(sizeof(values309)))return;
-        FMemory::Memcpy(values309,packet309.GetData(),sizeof(values309));
+        double values309[66]={};
+        const int width310=Sort310?66:45;
+        if(!FFileHelper::LoadFileToArray(packet309,*(folder309/(Sort310?TEXT("pose310.bin"):TEXT("pose309.bin")))) || packet309.Num()!=int32(width310*sizeof(double)))return;
+        FMemory::Memcpy(values309,packet309.GetData(),width310*sizeof(double));
         for(double v:values309)if(!FMath::IsFinite(v))return;
-        if(values309[44]<=Sequence309 || values309[44]>2000000000 || values309[0]<0 || values309[0]>2 || values309[42]<0 || values309[42]>5)return;
-        const int next309=int(values309[44]);
+        if(values309[width310-1]<=Sequence309 || values309[width310-1]>2000000000 || values309[0]<0 || values309[0]>2 || values309[42]<0 || values309[42]>5)return;
+        const int next309=int(values309[width310-1]);
         const FString response=FString::Printf(TEXT("%d %s"),next309,Pending309.IsEmpty()?TEXT("tick"):*Pending309);
-        if(!FFileHelper::SaveStringToFile(response,*(folder309/TEXT("ack309.txt")),FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM))return;
+        if(!FFileHelper::SaveStringToFile(response,*(folder309/(Sort310?TEXT("ack310.txt"):TEXT("ack309.txt"))),FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM))return;
         if(next309%100==0 || !Pending309.IsEmpty())UE_LOG(LogTemp,Display,TEXT("LIVE309 %s phase %.0f"),*response,values309[42]);
         Pending309.Reset();
         Sequence309=next309;
         Delay309=0;
-        Rigid308.SetNumUninitialized(45);
-        FMemory::Memcpy(Rigid308.GetData(),values309,sizeof(values309));
+        Rigid308.SetNumUninitialized(width310);
+        FMemory::Memcpy(Rigid308.GetData(),values309,width310*sizeof(double));
         Item=int(values309[0]);
     }else if(!Rigid308.IsEmpty()){
         if(Time>=24)Time-=24;
@@ -403,7 +410,11 @@ void ANovaTask::Tick(float dt){
         p.x=middle.X;p.z=middle.Z+.3;
         p.close=FMath::Clamp(data308[2]/8.,0.,1.);
         p.spread=2.8*(1-p.close);
-        if(Vision309 && data308[42]==3 && !(Shots306 & (1<<Item))){
+        if(Sort310 && data308[42]==3 && !(Shots306 & (1<<Item))){
+            Shots306|=1<<Item;
+            FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports")/FString::Printf(TEXT("sort310-%d.png"),Item),false,false);
+        }
+        if(!Sort310 && Vision309 && data308[42]==3 && !(Shots306 & (1<<Item))){
             Shots306|=1<<Item;
             FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports")/FString::Printf(TEXT("live309-%d.png"),Item),false,false);
         }
@@ -416,8 +427,16 @@ void ANovaTask::Tick(float dt){
         Shots306|=1<<Item;
         FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports")/(Physics307?FString::Printf(TEXT("grip307-%d.png"),Item):FString::Printf(TEXT("hands306-%d.png"),Item)),false,false);
     }
-    const FVector center(p.x,0,p.z);
-    for(int i=0;i<3;++i)Objects[i]->SetVisibility(i==Item);
+    double lateral310=0;
+    if(Sort310 && data308){
+        for(int j=0;j<10;++j)lateral310+=point308(12+3*j).Y*.1;
+        for(int j=0;j<3;++j){
+            const int base310=44+7*j;
+            Objects[j]->SetWorldLocationAndRotation(point308(base310),FQuat(data308[base310+4],data308[base310+5],data308[base310+6],data308[base310+3]).GetNormalized());
+        }
+    }
+    const FVector center(p.x,lateral310,p.z);
+    for(int i=0;i<3;++i)Objects[i]->SetVisibility(Sort310 || i==Item);
     const double radius=50.*Objects[Item]->GetComponentScale().Y;
     if(Physics307 && !data308)Grip307.advance(Time,Item,radius);
     bool reached=!Grip307.failed;
@@ -425,7 +444,7 @@ void ANovaTask::Tick(float dt){
         const int side=h*2-1;
         auto local=[&](double x,double y,double z){return center+FVector(x,side*y,z);};
         const double gap=radius+p.spread;
-        const FVector desired=local(0,gap+3+.35*p.spread,-3);
+        const FVector desired=local(0,gap+3+.35*p.spread,Sort310?-.5:-3.);
         const FVector wrist=Arm(side,desired,p.close)+FVector(0,0,15);
         if(wrist.ContainsNaN() || FVector::Dist(wrist,desired+FVector(0,0,15))>.35)reached=false;
         auto link=[&](int n,FVector a,FVector b,double width,double depth){
@@ -471,7 +490,7 @@ void ANovaTask::Tick(float dt){
     }
     else {Objects[Item]->SetWorldLocation(Physics307?FVector(Grip307.x,0,Grip307.z):center);Locked=0;}
     if(player && LabCam){
-        FVector eye=Physics307?FVector(102,-26,148):FVector(113,-64,156);
+        FVector eye=Sort310?FVector(103,-22,172):Physics307?FVector(102,-26,148):FVector(113,-64,156);
         LabCam->SetActorLocationAndRotation(eye,(FVector(26,0,128)-eye).Rotation());
         if(player->GetViewTarget()!=LabCam)player->SetViewTarget(LabCam);
     }
@@ -755,6 +774,15 @@ void ANovaHUD::DrawHUD(){
  auto* m=GetWorld()->GetAuthGameMode<ANovaTask>();if(!m||!Canvas)return;
  if(m->Hand306[0][0]){
     const TCHAR* shape=m->Item==0?TEXT("CUBE"):m->Item==1?TEXT("CYLINDER"):TEXT("SPHERE");
+    if(m->Sort310){
+        const double* row=m->Rigid308.GetData();
+        static const TCHAR* labels310[]={TEXT("TRACK"),TEXT("GRASP"),TEXT("LIFT"),TEXT("SORT"),TEXT("PLACE"),TEXT("RETRACT")};
+        const TCHAR* state=m->Locked?TEXT("REACH LIMIT"):m->Paused?TEXT("PAUSED"):(!row || m->Delay309>2)?TEXT("WAITING"):labels310[int(row[42])];
+        DrawText(FString::Printf(TEXT("NOVA 3.1.0   %s   %s"),shape,state),FLinearColor::White,36,30);
+        if(row)DrawText(FString::Printf(TEXT("Object %.0f / 3     Contacts %.0f     Scans %.0f"),row[3]+1,row[2],row[43]),FLinearColor::White,36,54);
+        DrawText(TEXT("Space pause    R restart    P push    G release"),FLinearColor::White,36,78);
+        return;
+    }
     if(m->Vision309){
         const double* row=m->Rigid308.GetData();
         static const TCHAR* stages309[]={TEXT("CAMERA SCAN"),TEXT("CLOSE"),TEXT("LIFT"),TEXT("TRANSFER"),TEXT("PLACE"),TEXT("RETRY")};
