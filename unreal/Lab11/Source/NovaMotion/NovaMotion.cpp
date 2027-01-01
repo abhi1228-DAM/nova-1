@@ -10,7 +10,7 @@ IMPLEMENT_PRIMARY_GAME_MODULE(FDefaultGameModuleImpl, NovaMotion, "NovaMotion");
 
 namespace {
 void StartNovaReplay(){
- if(!GIsEditor || IsRunningCommandlet() || !FParse::Param(FCommandLine::Get(),TEXT("NovaReplay26")))return;
+ if(!GIsEditor || IsRunningCommandlet() || (!FParse::Param(FCommandLine::Get(),TEXT("NovaReplay26")) && !FParse::Param(FCommandLine::Get(),TEXT("Hands306"))))return;
  FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([](float){
     if(!GEditor || !GEditor->GetEditorWorldContext().World())return true;
     if(GEditor->IsPlaySessionInProgress())return false;

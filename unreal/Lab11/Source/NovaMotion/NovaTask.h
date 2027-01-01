@@ -22,6 +22,8 @@ public:
  friend class ANovaHUD;
 private:
  UProceduralMeshComponent* Parts[16]={};
+ UStaticMeshComponent* Hand306[2][17]={};
+ int Shots306=0;
  UStaticMeshComponent* Objects[3]={};
  bool AtGoal[3]={},Paused=false,FaultNext=false,Fault=false;
  int Active=-1,Item=0,Done=0,Job=0,Phase=1,Locked=0,Pending=-1;

@@ -24,6 +24,7 @@
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 
+#include "Hands306.h"
 ANovaTask::ANovaTask(){HUDClass=ANovaHUD::StaticClass();PrimaryActorTick.bCanEverTick=true;PrimaryActorTick.bStartWithTickEnabled=true;}
 namespace {
 
@@ -178,6 +179,16 @@ void ANovaTask::BeginPlay(){
    c->PostProcessSettings.DepthOfFieldFstop=16;
   }
  }
+ if(FParse::Param(FCommandLine::Get(),TEXT("Hands306"))){
+    for(int k:{4,5,6,9})Parts[k]->SetVisibility(false);
+    for(const auto& child:Objects[1]->GetAttachChildren())child->SetVisibility(false);
+    for(int h=0;h<2;++h){
+        for(int n=0;n<17;++n){
+            Hand306[h][n]=block(FVector::ZeroVector,FVector(1),n==0?metal:n==1?dark:((n-2)%3==2?dark:metal));
+        }
+    }
+    return;
+ }
  FParse::Value(FCommandLine::Get(),TEXT("CellSession="),CellToken);
  if(!CellToken.IsEmpty()){
     Barrier->SetVisibility(false);
@@ -325,6 +336,61 @@ FVector ANovaTask::Arm(int side,FVector goal,double grip){
 }
 void ANovaTask::Tick(float dt){
  Super::Tick(dt);
+ if(Hand306[0][0]){
+    auto* player=GetWorld()->GetFirstPlayerController();
+    if(player && player->WasInputKeyJustPressed(EKeys::SpaceBar))Paused=!Paused;
+    if(player && player->WasInputKeyJustPressed(EKeys::R)){Time=0;Item=0;}
+    if(!Paused)Time+=FMath::Clamp(double(dt),0.,.05);
+    if(Time>=9){Time-=9;Item=(Item+1)%3;}
+    const auto p=Hands306::sample(Time);
+    if(Time>3.85 && Time<4.2 && !(Shots306 & (1<<Item))){
+        Shots306|=1<<Item;
+        FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports")/FString::Printf(TEXT("hands306-%d.png"),Item),false,false);
+    }
+    const FVector center(p.x,0,p.z);
+    for(int i=0;i<3;++i)Objects[i]->SetVisibility(i==Item);
+    const double radius=50.*Objects[Item]->GetComponentScale().Y;
+    bool reached=true;
+    for(int h=0;h<2;++h){
+        const int side=h*2-1;
+        auto local=[&](double x,double y,double z){return center+FVector(x,side*y,z);};
+        const double gap=radius+p.spread;
+        const FVector desired=local(0,gap+3+.35*p.spread,-3);
+        const FVector wrist=Arm(side,desired,p.close)+FVector(0,0,15);
+        if(wrist.ContainsNaN() || FVector::Dist(wrist,desired+FVector(0,0,15))>.35)reached=false;
+        auto link=[&](int n,FVector a,FVector b,double width,double depth){
+            const FVector delta=b-a;
+            auto* part=Hand306[h][n];
+            part->SetWorldScale3D(FVector(width,depth,delta.Size()+.14)/100.);
+            part->SetWorldLocationAndRotation((a+b)*.5,FQuat::FindBetweenNormals(FVector::UpVector,delta.GetSafeNormal()));
+        };
+        link(1,wrist,local(0,gap+3,9),3.6,3.6);
+        link(0,local(0,gap+3,9),local(0,gap+2.5,5),7,2.6);
+        for(int digit=0;digit<5;++digit){
+            const bool thumb=digit==4;
+            const double x=Hands306::fingerX(digit);
+            const double z=thumb?2.3:-.7;
+            const double edge=Hands306::surface(Item,radius,x,z);
+            const FVector a=local(thumb?-3.:x,gap+2.5,thumb?7.:5.4);
+            const FVector b=local(thumb?-4.:x,gap+2.3+.14*p.spread,thumb?5.:3.3);
+            const FVector c=local(thumb?-3.6:x,gap+1.6+.35*p.spread,thumb?3.:1.);
+            const FVector tip=local(x,edge+.5+1.65*p.spread,z-.23*p.spread);
+            const int n=2+digit*3;
+            link(n,a,b,1.15,1.15);
+            link(n+1,b,c,1.05,1.05);
+            link(n+2,c,tip,.95,.95);
+        }
+    }
+    if(!reached){Paused=true;Locked=1;}
+    else {Objects[Item]->SetWorldLocation(center);Locked=0;}
+    if(player && LabCam){
+        FVector eye(113,-64,156);
+        LabCam->SetActorLocationAndRotation(eye,(FVector(26,0,128)-eye).Rotation());
+        if(player->GetViewTarget()!=LabCam)player->SetViewTarget(LabCam);
+    }
+    return;
+ }
+
  if(!Trace26.IsEmpty()){Replay26(dt);return;}
  if(Unified){MissionStep(dt);return;}
  if(!CellToken.IsEmpty()){CellStep(dt);return;}
@@ -600,6 +666,12 @@ void ANovaTask::Tick(float dt){
 void ANovaHUD::DrawHUD(){
  Super::DrawHUD();
  auto* m=GetWorld()->GetAuthGameMode<ANovaTask>();if(!m||!Canvas)return;
+ if(m->Hand306[0][0]){
+    const TCHAR* shape=m->Item==0?TEXT("CUBE"):m->Item==1?TEXT("CYLINDER"):TEXT("SPHERE");
+    DrawText(FString::Printf(TEXT("NOVA 3.0.6   /   %s   /   %s"),shape,m->Locked?TEXT("REACH LIMIT"):m->Paused?TEXT("PAUSED"):TEXT("KINEMATIC")),FLinearColor::White,36,30);
+    DrawText(TEXT("Space pause    R restart"),FLinearColor::White,36,56);
+    return;
+ }
  if(!m->Trace26.IsEmpty()){
     const double* d=m->Trace26.GetData()+104*m->Frame26;
     const bool recovery=d[4]>=4;
