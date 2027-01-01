@@ -1,0 +1,12 @@
+shape 0 mode 0 peak 0.144 mm stop 0 boost 0 z 127.000
+shape 0 mode 1 peak 2.043 mm stop 0 boost 1 z 127.000
+shape 0 mode 2 peak 25.128 mm stop 1 boost 0 z 124.487
+shape 0 mode 3 peak 25.090 mm stop 1 boost 1 z 117.000
+shape 1 mode 0 peak 0.144 mm stop 0 boost 0 z 127.000
+shape 1 mode 1 peak 2.016 mm stop 0 boost 1 z 127.000
+shape 1 mode 2 peak 25.568 mm stop 1 boost 0 z 124.443
+shape 1 mode 3 peak 25.090 mm stop 1 boost 1 z 117.000
+shape 2 mode 0 peak 0.144 mm stop 0 boost 0 z 127.000
+shape 2 mode 1 peak 2.067 mm stop 0 boost 1 z 127.000
+shape 2 mode 2 peak 25.384 mm stop 1 boost 0 z 124.462
+shape 2 mode 3 peak 25.090 mm stop 1 boost 1 z 117.000

@@ -2,6 +2,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/GameModeBase.h"
 #include "GameFramework/HUD.h"
+#include "Grip307.h"
 #include "NovaTask.generated.h"
 UCLASS()
 class ANovaHUD : public AHUD {
@@ -23,6 +24,8 @@ public:
 private:
  UProceduralMeshComponent* Parts[16]={};
  UStaticMeshComponent* Hand306[2][17]={};
+ FGrip307 Grip307;
+ bool Physics307=false;
  int Shots306=0;
  UStaticMeshComponent* Objects[3]={};
  bool AtGoal[3]={},Paused=false,FaultNext=false,Fault=false;

@@ -180,6 +180,13 @@ void ANovaTask::BeginPlay(){
   }
  }
  if(FParse::Param(FCommandLine::Get(),TEXT("Hands306"))){
+    Physics307=FParse::Param(FCommandLine::Get(),TEXT("Grip307"));
+    if(Physics307 && LabCam){
+        auto* camera307=LabCam->GetCameraComponent();
+        camera307->PostProcessSettings.bOverride_MotionBlurAmount=true;
+        camera307->PostProcessSettings.MotionBlurAmount=0;
+        camera307->PostProcessSettings.DepthOfFieldFstop=32;
+    }
     for(int k:{4,5,6,9})Parts[k]->SetVisibility(false);
     for(const auto& child:Objects[1]->GetAttachChildren())child->SetVisibility(false);
     for(int h=0;h<2;++h){
@@ -339,18 +346,19 @@ void ANovaTask::Tick(float dt){
  if(Hand306[0][0]){
     auto* player=GetWorld()->GetFirstPlayerController();
     if(player && player->WasInputKeyJustPressed(EKeys::SpaceBar))Paused=!Paused;
-    if(player && player->WasInputKeyJustPressed(EKeys::R)){Time=0;Item=0;}
+    if(player && player->WasInputKeyJustPressed(EKeys::R)){Time=0;Item=0;Grip307=FGrip307{};Paused=false;}
     if(!Paused)Time+=FMath::Clamp(double(dt),0.,.05);
-    if(Time>=9){Time-=9;Item=(Item+1)%3;}
+    if(Time>=9){Time-=9;Item=(Item+1)%3;Grip307=FGrip307{};}
     const auto p=Hands306::sample(Time);
     if(Time>3.85 && Time<4.2 && !(Shots306 & (1<<Item))){
         Shots306|=1<<Item;
-        FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports")/FString::Printf(TEXT("hands306-%d.png"),Item),false,false);
+        FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports")/(Physics307?FString::Printf(TEXT("grip307-%d.png"),Item):FString::Printf(TEXT("hands306-%d.png"),Item)),false,false);
     }
     const FVector center(p.x,0,p.z);
     for(int i=0;i<3;++i)Objects[i]->SetVisibility(i==Item);
     const double radius=50.*Objects[Item]->GetComponentScale().Y;
-    bool reached=true;
+    if(Physics307)Grip307.advance(Time,Item,radius);
+    bool reached=!Grip307.failed;
     for(int h=0;h<2;++h){
         const int side=h*2-1;
         auto local=[&](double x,double y,double z){return center+FVector(x,side*y,z);};
@@ -374,7 +382,7 @@ void ANovaTask::Tick(float dt){
             const FVector a=local(thumb?-3.:x,gap+2.5,thumb?7.:5.4);
             const FVector b=local(thumb?-4.:x,gap+2.3+.14*p.spread,thumb?5.:3.3);
             const FVector c=local(thumb?-3.6:x,gap+1.6+.35*p.spread,thumb?3.:1.);
-            const FVector tip=local(x,edge+.5+1.65*p.spread,z-.23*p.spread);
+            const FVector tip=Physics307?local(x,.5+Grip307.pad[h*5+digit],z):local(x,edge+.5+1.65*p.spread,z-.23*p.spread);
             const int n=2+digit*3;
             link(n,a,b,1.15,1.15);
             link(n+1,b,c,1.05,1.05);
@@ -382,9 +390,9 @@ void ANovaTask::Tick(float dt){
         }
     }
     if(!reached){Paused=true;Locked=1;}
-    else {Objects[Item]->SetWorldLocation(center);Locked=0;}
+    else {Objects[Item]->SetWorldLocation(Physics307?FVector(Grip307.x,0,Grip307.z):center);Locked=0;}
     if(player && LabCam){
-        FVector eye(113,-64,156);
+        FVector eye=Physics307?FVector(102,-26,148):FVector(113,-64,156);
         LabCam->SetActorLocationAndRotation(eye,(FVector(26,0,128)-eye).Rotation());
         if(player->GetViewTarget()!=LabCam)player->SetViewTarget(LabCam);
     }
@@ -668,6 +676,13 @@ void ANovaHUD::DrawHUD(){
  auto* m=GetWorld()->GetAuthGameMode<ANovaTask>();if(!m||!Canvas)return;
  if(m->Hand306[0][0]){
     const TCHAR* shape=m->Item==0?TEXT("CUBE"):m->Item==1?TEXT("CYLINDER"):TEXT("SPHERE");
+    if(m->Physics307){
+        const auto& grip=m->Grip307;
+        DrawText(FString::Printf(TEXT("NOVA 3.0.7   %s   %s"),shape,m->Locked?TEXT("STOP"):m->Paused?TEXT("PAUSED"):grip.boost?TEXT("SLIP RESPONSE"):TEXT("PINCH")),FLinearColor::White,36,30);
+        DrawText(FString::Printf(TEXT("%d contacts   %.1f N   peak slip %.2f mm"),grip.contacts,grip.force,10*grip.peak),FLinearColor::White,36,54);
+        DrawText(TEXT("Space pause    R restart"),FLinearColor::White,36,78);
+        return;
+    }
     DrawText(FString::Printf(TEXT("NOVA 3.0.6   /   %s   /   %s"),shape,m->Locked?TEXT("REACH LIMIT"):m->Paused?TEXT("PAUSED"):TEXT("KINEMATIC")),FLinearColor::White,36,30);
     DrawText(TEXT("Space pause    R restart"),FLinearColor::White,36,56);
     return;
