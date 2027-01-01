@@ -627,7 +627,9 @@ void ANovaHUD::DrawHUD(){
               d[4]==23?TEXT("GRASP RED"):d[4]==27?TEXT("GRASP GREEN"):
               d[4]==28?TEXT("RED TO BLUE"):d[4]==24?TEXT("GREEN TO VIOLET"):
               d[4]==25?TEXT("WAIT FOR CLEARANCE"):TEXT("APPROACH");
-        DrawText(m->Freeze26?TEXT("NOVA 3.0.2   /   PAUSED"):TEXT("NOVA 3.0.2   /   LIVE SORT"),accent,36,30);
+        if(!m->Order303.IsEmpty()){
+            DrawText(FString::Printf(TEXT("NOVA 3.0.3  /  %s  /  %s"),*m->Order303,m->Freeze26?TEXT("PAUSED"):TEXT("LIVE")),accent,36,30);
+        }else DrawText(m->Freeze26?TEXT("NOVA 3.0.2   /   PAUSED"):TEXT("NOVA 3.0.2   /   LIVE SORT"),accent,36,30);
     }else if(m->Live40){
         if(d[5]<0)label=TEXT("STOPPED / CHECK LOG");
         else if(d[4]==31)label=TEXT("FALL TEST / 190 N");
@@ -1146,11 +1148,17 @@ void ANovaTask::Replay26(float dt){
             FMemory::Memcpy(Trace26.GetData(),row,832);
             if(!IFileManager::Get().Delete(*file))return;
             if(Sorting302){
+                if(row[1]<=1 && FParse::Param(FCommandLine::Get(),TEXT("Order303"))){
+                    FString order;
+                    FFileHelper::LoadFileToString(order,*(FPaths::ProjectDir()/TEXT("Reports/active303.txt")));
+                    Order303=order==TEXT("red")?TEXT("RED THEN GREEN"):order==TEXT("green")?TEXT("GREEN THEN RED"):TEXT("CHECK ORDER");
+                    UE_LOG(LogTemp,Display,TEXT("ORDER303 %.0f %s"),row[0],*Order303);
+                }
                 Green302->SetWorldLocationAndRotation(FVector(-70+100*row[104],-100*row[105],23+100*row[106]),
                     FQuat(-row[108],row[109],-row[110],row[107]).GetNormalized());
                 Gate302->SetWorldLocation(FVector(-70+100*row[111],-100*row[112],23+100*row[113]));
-                if(row[0]==92000 && (row[1]==345 || row[1]==700 || row[5]==1))
-                    FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports")/FString::Printf(TEXT("sort-%d.png"),int(row[1])),false,false);
+                if((row[0]==92000 || row[0]==92001) && (row[1]==345 || row[1]==700 || row[5]==1))
+                    FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports")/FString::Printf(TEXT("sort-%.0f-%d.png"),row[0],int(row[1])),false,false);
             }
             Restart40=false;
             Wait40=0;

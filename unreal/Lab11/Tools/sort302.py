@@ -131,7 +131,8 @@ class Sort(Interactive):
         while pending:
             self.mark(25)
             for _ in range(300):
-                i=choose(pending,self.d.mocap_pos[0])
+                eligible=pending if not getattr(self,"requested",()) else {self.requested[len(self.order)]}
+                i=choose(eligible,self.d.mocap_pos[0])
                 if i is not None:
                     break
                 self.tick()

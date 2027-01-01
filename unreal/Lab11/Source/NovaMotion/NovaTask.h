@@ -73,6 +73,7 @@ private:
  int Frame26=0,Laps26=0;
  bool Freeze26=false,Slow26=false;
  double Acc26=0;
+ FString Order303;
  bool Sorting302=false;
  UStaticMeshComponent* Green302=nullptr;
  UStaticMeshComponent* Gate302=nullptr;

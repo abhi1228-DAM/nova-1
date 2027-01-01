@@ -5,10 +5,10 @@ from pathlib import Path
 from check40 import ROOT
 
 
-def verify(r,log):
+def verify(r,log,ordered=False):
     if r['result']!='complete' or r['order'] not in (['red','green'],['green','red']):
         return False
-    if r['order'][0]==r['blocked'] or [x[1:] for x in r['contacts']]!=[[True,True]]*4:
+    if (not ordered and r['order'][0]==r['blocked']) or [x[1:] for x in r['contacts']]!=[[True,True]]*4:
         return False
     if not all(math.dist(r['positions'][3*i:3*i+3],[x,.21,.9])<=.05 for i,x in enumerate((.88,1.015))):
         return False
