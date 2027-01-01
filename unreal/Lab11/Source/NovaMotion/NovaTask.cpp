@@ -181,6 +181,15 @@ void ANovaTask::BeginPlay(){
  }
  if(FParse::Param(FCommandLine::Get(),TEXT("Hands306"))){
     Physics307=FParse::Param(FCommandLine::Get(),TEXT("Grip307"));
+    if(FParse::Param(FCommandLine::Get(),TEXT("Rigid308"))){
+        TArray<uint8> raw308;
+        if(!FFileHelper::LoadFileToArray(raw308,*(FPaths::ProjectDir()/TEXT("Reports/grip308.bin"))) || raw308.Num()!=1200*42*8){
+            UE_LOG(LogTemp,Error,TEXT("Invalid V308 trace"));return;
+        }
+        Rigid308.SetNumUninitialized(1200*42);
+        FMemory::Memcpy(Rigid308.GetData(),raw308.GetData(),raw308.Num());
+        for(double v:Rigid308)if(!FMath::IsFinite(v)){Rigid308.Reset();return;}
+    }
     if(Physics307 && LabCam){
         auto* camera307=LabCam->GetCameraComponent();
         camera307->PostProcessSettings.bOverride_MotionBlurAmount=true;
@@ -348,16 +357,33 @@ void ANovaTask::Tick(float dt){
     if(player && player->WasInputKeyJustPressed(EKeys::SpaceBar))Paused=!Paused;
     if(player && player->WasInputKeyJustPressed(EKeys::R)){Time=0;Item=0;Grip307=FGrip307{};Paused=false;}
     if(!Paused)Time+=FMath::Clamp(double(dt),0.,.05);
-    if(Time>=9){Time-=9;Item=(Item+1)%3;Grip307=FGrip307{};}
-    const auto p=Hands306::sample(Time);
-    if(Time>3.85 && Time<4.2 && !(Shots306 & (1<<Item))){
+    if(!Rigid308.IsEmpty()){
+        if(Time>=24)Time-=24;
+        Row308=FMath::Clamp(int(Time*50),0,1199);
+        Item=Row308/400;
+    }else if(Time>=9){Time-=9;Item=(Item+1)%3;Grip307=FGrip307{};}
+    const double* data308=Rigid308.IsEmpty()?nullptr:Rigid308.GetData()+42*Row308;
+    auto point308=[&](int index){return FVector(data308[index],data308[index+1],data308[index+2])*100.;};
+    auto p=Hands306::sample(Time);
+    if(data308){
+        FVector middle=FVector::ZeroVector;
+        for(int i=0;i<10;++i)middle+=point308(12+3*i)*.1;
+        p.x=middle.X;p.z=middle.Z+.3;
+        p.close=FMath::Clamp(data308[2]/8.,0.,1.);
+        p.spread=2.8*(1-p.close);
+        if(data308[1]>=5.5 && !(Shots306 & (1<<Item))){
+            Shots306|=1<<Item;
+            FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports")/FString::Printf(TEXT("rigid308-%d.png"),Item),false,false);
+        }
+    }
+    if(!data308 && Time>3.85 && Time<4.2 && !(Shots306 & (1<<Item))){
         Shots306|=1<<Item;
         FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports")/(Physics307?FString::Printf(TEXT("grip307-%d.png"),Item):FString::Printf(TEXT("hands306-%d.png"),Item)),false,false);
     }
     const FVector center(p.x,0,p.z);
     for(int i=0;i<3;++i)Objects[i]->SetVisibility(i==Item);
     const double radius=50.*Objects[Item]->GetComponentScale().Y;
-    if(Physics307)Grip307.advance(Time,Item,radius);
+    if(Physics307 && !data308)Grip307.advance(Time,Item,radius);
     bool reached=!Grip307.failed;
     for(int h=0;h<2;++h){
         const int side=h*2-1;
@@ -382,14 +408,26 @@ void ANovaTask::Tick(float dt){
             const FVector a=local(thumb?-3.:x,gap+2.5,thumb?7.:5.4);
             const FVector b=local(thumb?-4.:x,gap+2.3+.14*p.spread,thumb?5.:3.3);
             const FVector c=local(thumb?-3.6:x,gap+1.6+.35*p.spread,thumb?3.:1.);
-            const FVector tip=Physics307?local(x,.5+Grip307.pad[h*5+digit],z):local(x,edge+.5+1.65*p.spread,z-.23*p.spread);
+            const FVector tip=data308?point308(12+3*(h*5+digit)):Physics307?local(x,.5+Grip307.pad[h*5+digit],z):local(x,edge+.5+1.65*p.spread,z-.23*p.spread);
             const int n=2+digit*3;
+            if(data308){
+                const FVector knuckle=FMath::Lerp(b,tip,.16);
+                const FVector bend=FMath::Lerp(c,tip,.36);
+                link(n,a,knuckle,1.25,1.25);
+                link(n+1,knuckle,bend,1.12,1.12);
+                link(n+2,bend,tip,1.15,1.15);
+                continue;
+            }
             link(n,a,b,1.15,1.15);
             link(n+1,b,c,1.05,1.05);
             link(n+2,c,tip,.95,.95);
         }
     }
     if(!reached){Paused=true;Locked=1;}
+    else if(data308){
+        Objects[Item]->SetWorldLocationAndRotation(point308(5),FQuat(data308[9],data308[10],data308[11],data308[8]).GetNormalized());
+        Locked=0;
+    }
     else {Objects[Item]->SetWorldLocation(Physics307?FVector(Grip307.x,0,Grip307.z):center);Locked=0;}
     if(player && LabCam){
         FVector eye=Physics307?FVector(102,-26,148):FVector(113,-64,156);
@@ -676,6 +714,13 @@ void ANovaHUD::DrawHUD(){
  auto* m=GetWorld()->GetAuthGameMode<ANovaTask>();if(!m||!Canvas)return;
  if(m->Hand306[0][0]){
     const TCHAR* shape=m->Item==0?TEXT("CUBE"):m->Item==1?TEXT("CYLINDER"):TEXT("SPHERE");
+    if(!m->Rigid308.IsEmpty()){
+        const double* row=m->Rigid308.GetData()+m->Row308*42;
+        const TCHAR* state=m->Locked?TEXT("REACH LIMIT"):m->Paused?TEXT("PAUSED"):row[1]>7.5?TEXT("RELEASE"):row[4]?TEXT("RECOVERED"):row[3]?TEXT("REGRASP"):row[1]>2.3?TEXT("DROP"):TEXT("LIFT");
+        DrawText(FString::Printf(TEXT("NOVA 3.0.8   %s   %s"),shape,state),FLinearColor::White,36,30);
+        DrawText(FString::Printf(TEXT("MuJoCo replay   %d pads   %.2f s"),int(row[2]),row[1]),FLinearColor::White,36,56);
+        return;
+    }
     if(m->Physics307){
         const auto& grip=m->Grip307;
         DrawText(FString::Printf(TEXT("NOVA 3.0.7   %s   %s"),shape,m->Locked?TEXT("STOP"):m->Paused?TEXT("PAUSED"):grip.boost?TEXT("SLIP RESPONSE"):TEXT("PINCH")),FLinearColor::White,36,30);

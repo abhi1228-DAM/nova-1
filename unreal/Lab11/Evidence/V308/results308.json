@@ -1,0 +1,1022 @@
+[
+  {
+    "shape": 0,
+    "seed": 30800,
+    "drop": false,
+    "mass": 0.20638690263513773,
+    "friction": 1.032373862741073,
+    "initial": [
+      0.19835589850476093,
+      0.0039862636146619935,
+      1.17
+    ],
+    "lifted": true,
+    "lost": false,
+    "recovered": false,
+    "error_mm": 5.218790503761941,
+    "passed": true
+  },
+  {
+    "shape": 0,
+    "seed": 30800,
+    "drop": true,
+    "mass": 0.20638690263513773,
+    "friction": 1.032373862741073,
+    "initial": [
+      0.19835589850476093,
+      0.0039862636146619935,
+      1.17
+    ],
+    "lifted": true,
+    "lost": true,
+    "recovered": true,
+    "error_mm": 1.9484110924012894,
+    "passed": true
+  },
+  {
+    "shape": 1,
+    "seed": 30800,
+    "drop": false,
+    "mass": 0.20638690263513773,
+    "friction": 1.032373862741073,
+    "initial": [
+      0.19835589850476093,
+      0.0039862636146619935,
+      1.17
+    ],
+    "lifted": true,
+    "lost": false,
+    "recovered": false,
+    "error_mm": 3.8737482162105525,
+    "passed": true
+  },
+  {
+    "shape": 1,
+    "seed": 30800,
+    "drop": true,
+    "mass": 0.20638690263513773,
+    "friction": 1.032373862741073,
+    "initial": [
+      0.19835589850476093,
+      0.0039862636146619935,
+      1.17
+    ],
+    "lifted": true,
+    "lost": true,
+    "recovered": true,
+    "error_mm": 2.4693038319314815,
+    "passed": true
+  },
+  {
+    "shape": 2,
+    "seed": 30800,
+    "drop": false,
+    "mass": 0.20638690263513773,
+    "friction": 1.032373862741073,
+    "initial": [
+      0.19835589850476093,
+      0.0039862636146619935,
+      1.17
+    ],
+    "lifted": true,
+    "lost": false,
+    "recovered": false,
+    "error_mm": 0.19789034582453321,
+    "passed": true
+  },
+  {
+    "shape": 2,
+    "seed": 30800,
+    "drop": true,
+    "mass": 0.20638690263513773,
+    "friction": 1.032373862741073,
+    "initial": [
+      0.19835589850476093,
+      0.0039862636146619935,
+      1.17
+    ],
+    "lifted": true,
+    "lost": true,
+    "recovered": true,
+    "error_mm": 0.1782724064736321,
+    "passed": true
+  },
+  {
+    "shape": 0,
+    "seed": 30801,
+    "drop": false,
+    "mass": 0.17047372470968739,
+    "friction": 1.035649708275992,
+    "initial": [
+      0.19818916663498112,
+      -0.002305081099197083,
+      1.17
+    ],
+    "lifted": true,
+    "lost": false,
+    "recovered": false,
+    "error_mm": 4.187489665246206,
+    "passed": true
+  },
+  {
+    "shape": 0,
+    "seed": 30801,
+    "drop": true,
+    "mass": 0.17047372470968739,
+    "friction": 1.035649708275992,
+    "initial": [
+      0.19818916663498112,
+      -0.002305081099197083,
+      1.17
+    ],
+    "lifted": true,
+    "lost": true,
+    "recovered": true,
+    "error_mm": 1.5381864067367532,
+    "passed": true
+  },
+  {
+    "shape": 1,
+    "seed": 30801,
+    "drop": false,
+    "mass": 0.17047372470968739,
+    "friction": 1.035649708275992,
+    "initial": [
+      0.19818916663498112,
+      -0.002305081099197083,
+      1.17
+    ],
+    "lifted": true,
+    "lost": false,
+    "recovered": false,
+    "error_mm": 3.299726124257169,
+    "passed": true
+  },
+  {
+    "shape": 1,
+    "seed": 30801,
+    "drop": true,
+    "mass": 0.17047372470968739,
+    "friction": 1.035649708275992,
+    "initial": [
+      0.19818916663498112,
+      -0.002305081099197083,
+      1.17
+    ],
+    "lifted": true,
+    "lost": true,
+    "recovered": true,
+    "error_mm": 1.9228041728503042,
+    "passed": true
+  },
+  {
+    "shape": 2,
+    "seed": 30801,
+    "drop": false,
+    "mass": 0.17047372470968739,
+    "friction": 1.035649708275992,
+    "initial": [
+      0.19818916663498112,
+      -0.002305081099197083,
+      1.17
+    ],
+    "lifted": true,
+    "lost": false,
+    "recovered": false,
+    "error_mm": 0.05050110634709356,
+    "passed": true
+  },
+  {
+    "shape": 2,
+    "seed": 30801,
+    "drop": true,
+    "mass": 0.17047372470968739,
+    "friction": 1.035649708275992,
+    "initial": [
+      0.19818916663498112,
+      -0.002305081099197083,
+      1.17
+    ],
+    "lifted": true,
+    "lost": true,
+    "recovered": true,
+    "error_mm": 0.04722588347782335,
+    "passed": true
+  },
+  {
+    "shape": 0,
+    "seed": 30802,
+    "drop": false,
+    "mass": 0.18146721558077156,
+    "friction": 1.2009797292848663,
+    "initial": [
+      0.19721211178920586,
+      -0.00151357892860291,
+      1.17
+    ],
+    "lifted": true,
+    "lost": false,
+    "recovered": false,
+    "error_mm": 4.390143857223415,
+    "passed": true
+  },
+  {
+    "shape": 0,
+    "seed": 30802,
+    "drop": true,
+    "mass": 0.18146721558077156,
+    "friction": 1.2009797292848663,
+    "initial": [
+      0.19721211178920586,
+      -0.00151357892860291,
+      1.17
+    ],
+    "lifted": true,
+    "lost": true,
+    "recovered": true,
+    "error_mm": 1.6422506588892996,
+    "passed": true
+  },
+  {
+    "shape": 1,
+    "seed": 30802,
+    "drop": false,
+    "mass": 0.18146721558077156,
+    "friction": 1.2009797292848663,
+    "initial": [
+      0.19721211178920586,
+      -0.00151357892860291,
+      1.17
+    ],
+    "lifted": true,
+    "lost": false,
+    "recovered": false,
+    "error_mm": 3.3697358005537335,
+    "passed": true
+  },
+  {
+    "shape": 1,
+    "seed": 30802,
+    "drop": true,
+    "mass": 0.18146721558077156,
+    "friction": 1.2009797292848663,
+    "initial": [
+      0.19721211178920586,
+      -0.00151357892860291,
+      1.17
+    ],
+    "lifted": true,
+    "lost": true,
+    "recovered": true,
+    "error_mm": 2.0611860069515173,
+    "passed": true
+  },
+  {
+    "shape": 2,
+    "seed": 30802,
+    "drop": false,
+    "mass": 0.18146721558077156,
+    "friction": 1.2009797292848663,
+    "initial": [
+      0.19721211178920586,
+      -0.00151357892860291,
+      1.17
+    ],
+    "lifted": true,
+    "lost": false,
+    "recovered": false,
+    "error_mm": 0.9815046242841299,
+    "passed": true
+  },
+  {
+    "shape": 2,
+    "seed": 30802,
+    "drop": true,
+    "mass": 0.18146721558077156,
+    "friction": 1.2009797292848663,
+    "initial": [
+      0.19721211178920586,
+      -0.00151357892860291,
+      1.17
+    ],
+    "lifted": true,
+    "lost": true,
+    "recovered": true,
+    "error_mm": 0.16278380586603053,
+    "passed": true
+  },
+  {
+    "shape": 0,
+    "seed": 30803,
+    "drop": false,
+    "mass": 0.15791637332990338,
+    "friction": 1.241582912848341,
+    "initial": [
+      0.203310268626354,
+      0.002013858842370376,
+      1.17
+    ],
+    "lifted": true,
+    "lost": false,
+    "recovered": false,
+    "error_mm": 3.6731946962521453,
+    "passed": true
+  },
+  {
+    "shape": 0,
+    "seed": 30803,
+    "drop": true,
+    "mass": 0.15791637332990338,
+    "friction": 1.241582912848341,
+    "initial": [
+      0.203310268626354,
+      0.002013858842370376,
+      1.17
+    ],
+    "lifted": true,
+    "lost": true,
+    "recovered": true,
+    "error_mm": 1.3668890319089435,
+    "passed": true
+  },
+  {
+    "shape": 1,
+    "seed": 30803,
+    "drop": false,
+    "mass": 0.15791637332990338,
+    "friction": 1.241582912848341,
+    "initial": [
+      0.203310268626354,
+      0.002013858842370376,
+      1.17
+    ],
+    "lifted": true,
+    "lost": false,
+    "recovered": false,
+    "error_mm": 2.956829700688389,
+    "passed": true
+  },
+  {
+    "shape": 1,
+    "seed": 30803,
+    "drop": true,
+    "mass": 0.15791637332990338,
+    "friction": 1.241582912848341,
+    "initial": [
+      0.203310268626354,
+      0.002013858842370376,
+      1.17
+    ],
+    "lifted": true,
+    "lost": true,
+    "recovered": true,
+    "error_mm": 1.696276353264115,
+    "passed": true
+  },
+  {
+    "shape": 2,
+    "seed": 30803,
+    "drop": false,
+    "mass": 0.15791637332990338,
+    "friction": 1.241582912848341,
+    "initial": [
+      0.203310268626354,
+      0.002013858842370376,
+      1.17
+    ],
+    "lifted": true,
+    "lost": false,
+    "recovered": false,
+    "error_mm": 0.04998418552818721,
+    "passed": true
+  },
+  {
+    "shape": 2,
+    "seed": 30803,
+    "drop": true,
+    "mass": 0.15791637332990338,
+    "friction": 1.241582912848341,
+    "initial": [
+      0.203310268626354,
+      0.002013858842370376,
+      1.17
+    ],
+    "lifted": true,
+    "lost": true,
+    "recovered": true,
+    "error_mm": 0.11150403955808577,
+    "passed": true
+  },
+  {
+    "shape": 0,
+    "seed": 30804,
+    "drop": false,
+    "mass": 0.14635254135680267,
+    "friction": 1.3244644591091868,
+    "initial": [
+      0.19634779371464559,
+      0.002206220023107755,
+      1.17
+    ],
+    "lifted": true,
+    "lost": false,
+    "recovered": false,
+    "error_mm": 3.278489873600511,
+    "passed": true
+  },
+  {
+    "shape": 0,
+    "seed": 30804,
+    "drop": true,
+    "mass": 0.14635254135680267,
+    "friction": 1.3244644591091868,
+    "initial": [
+      0.19634779371464559,
+      0.002206220023107755,
+      1.17
+    ],
+    "lifted": true,
+    "lost": true,
+    "recovered": true,
+    "error_mm": 1.2497810246745145,
+    "passed": true
+  },
+  {
+    "shape": 1,
+    "seed": 30804,
+    "drop": false,
+    "mass": 0.14635254135680267,
+    "friction": 1.3244644591091868,
+    "initial": [
+      0.19634779371464559,
+      0.002206220023107755,
+      1.17
+    ],
+    "lifted": true,
+    "lost": false,
+    "recovered": false,
+    "error_mm": 2.709701888827175,
+    "passed": true
+  },
+  {
+    "shape": 1,
+    "seed": 30804,
+    "drop": true,
+    "mass": 0.14635254135680267,
+    "friction": 1.3244644591091868,
+    "initial": [
+      0.19634779371464559,
+      0.002206220023107755,
+      1.17
+    ],
+    "lifted": true,
+    "lost": true,
+    "recovered": true,
+    "error_mm": 1.514555909285592,
+    "passed": true
+  },
+  {
+    "shape": 2,
+    "seed": 30804,
+    "drop": false,
+    "mass": 0.14635254135680267,
+    "friction": 1.3244644591091868,
+    "initial": [
+      0.19634779371464559,
+      0.002206220023107755,
+      1.17
+    ],
+    "lifted": true,
+    "lost": false,
+    "recovered": false,
+    "error_mm": 0.04329602512196837,
+    "passed": true
+  },
+  {
+    "shape": 2,
+    "seed": 30804,
+    "drop": true,
+    "mass": 0.14635254135680267,
+    "friction": 1.3244644591091868,
+    "initial": [
+      0.19634779371464559,
+      0.002206220023107755,
+      1.17
+    ],
+    "lifted": true,
+    "lost": true,
+    "recovered": true,
+    "error_mm": 0.14905874790021736,
+    "passed": true
+  },
+  {
+    "shape": 0,
+    "seed": 30805,
+    "drop": false,
+    "mass": 0.19178165736419028,
+    "friction": 1.2478185820744008,
+    "initial": [
+      0.20195614566868444,
+      -0.0003063495544754975,
+      1.17
+    ],
+    "lifted": true,
+    "lost": false,
+    "recovered": false,
+    "error_mm": 4.66222015240161,
+    "passed": true
+  },
+  {
+    "shape": 0,
+    "seed": 30805,
+    "drop": true,
+    "mass": 0.19178165736419028,
+    "friction": 1.2478185820744008,
+    "initial": [
+      0.20195614566868444,
+      -0.0003063495544754975,
+      1.17
+    ],
+    "lifted": true,
+    "lost": true,
+    "recovered": true,
+    "error_mm": 1.7370169422373436,
+    "passed": true
+  },
+  {
+    "shape": 1,
+    "seed": 30805,
+    "drop": false,
+    "mass": 0.19178165736419028,
+    "friction": 1.2478185820744008,
+    "initial": [
+      0.20195614566868444,
+      -0.0003063495544754975,
+      1.17
+    ],
+    "lifted": true,
+    "lost": false,
+    "recovered": false,
+    "error_mm": 3.4987363636215463,
+    "passed": true
+  },
+  {
+    "shape": 1,
+    "seed": 30805,
+    "drop": true,
+    "mass": 0.19178165736419028,
+    "friction": 1.2478185820744008,
+    "initial": [
+      0.20195614566868444,
+      -0.0003063495544754975,
+      1.17
+    ],
+    "lifted": true,
+    "lost": true,
+    "recovered": true,
+    "error_mm": 2.2099806035167555,
+    "passed": true
+  },
+  {
+    "shape": 2,
+    "seed": 30805,
+    "drop": false,
+    "mass": 0.19178165736419028,
+    "friction": 1.2478185820744008,
+    "initial": [
+      0.20195614566868444,
+      -0.0003063495544754975,
+      1.17
+    ],
+    "lifted": true,
+    "lost": false,
+    "recovered": false,
+    "error_mm": 2.500482844429166,
+    "passed": true
+  },
+  {
+    "shape": 2,
+    "seed": 30805,
+    "drop": true,
+    "mass": 0.19178165736419028,
+    "friction": 1.2478185820744008,
+    "initial": [
+      0.20195614566868444,
+      -0.0003063495544754975,
+      1.17
+    ],
+    "lifted": true,
+    "lost": true,
+    "recovered": true,
+    "error_mm": 0.04593805530897045,
+    "passed": true
+  },
+  {
+    "shape": 0,
+    "seed": 30806,
+    "drop": false,
+    "mass": 0.13356196710653015,
+    "friction": 1.1823471030861437,
+    "initial": [
+      0.2031542097102906,
+      -0.0010015556406399444,
+      1.17
+    ],
+    "lifted": true,
+    "lost": false,
+    "recovered": false,
+    "error_mm": 2.964254825951295,
+    "passed": true
+  },
+  {
+    "shape": 0,
+    "seed": 30806,
+    "drop": true,
+    "mass": 0.13356196710653015,
+    "friction": 1.1823471030861437,
+    "initial": [
+      0.2031542097102906,
+      -0.0010015556406399444,
+      1.17
+    ],
+    "lifted": true,
+    "lost": true,
+    "recovered": true,
+    "error_mm": 1.1242878989154095,
+    "passed": true
+  },
+  {
+    "shape": 1,
+    "seed": 30806,
+    "drop": false,
+    "mass": 0.13356196710653015,
+    "friction": 1.1823471030861437,
+    "initial": [
+      0.2031542097102906,
+      -0.0010015556406399444,
+      1.17
+    ],
+    "lifted": true,
+    "lost": false,
+    "recovered": false,
+    "error_mm": 2.515839557006458,
+    "passed": true
+  },
+  {
+    "shape": 1,
+    "seed": 30806,
+    "drop": true,
+    "mass": 0.13356196710653015,
+    "friction": 1.1823471030861437,
+    "initial": [
+      0.2031542097102906,
+      -0.0010015556406399444,
+      1.17
+    ],
+    "lifted": true,
+    "lost": true,
+    "recovered": true,
+    "error_mm": 1.3286955716143398,
+    "passed": true
+  },
+  {
+    "shape": 2,
+    "seed": 30806,
+    "drop": false,
+    "mass": 0.13356196710653015,
+    "friction": 1.1823471030861437,
+    "initial": [
+      0.2031542097102906,
+      -0.0010015556406399444,
+      1.17
+    ],
+    "lifted": true,
+    "lost": false,
+    "recovered": false,
+    "error_mm": 0.15842873226511958,
+    "passed": true
+  },
+  {
+    "shape": 2,
+    "seed": 30806,
+    "drop": true,
+    "mass": 0.13356196710653015,
+    "friction": 1.1823471030861437,
+    "initial": [
+      0.2031542097102906,
+      -0.0010015556406399444,
+      1.17
+    ],
+    "lifted": true,
+    "lost": true,
+    "recovered": true,
+    "error_mm": 1.3453172831902391,
+    "passed": true
+  },
+  {
+    "shape": 0,
+    "seed": 30807,
+    "drop": false,
+    "mass": 0.18365758614010544,
+    "friction": 1.193305696385566,
+    "initial": [
+      0.1992932317274129,
+      -0.0006241580152166364,
+      1.17
+    ],
+    "lifted": true,
+    "lost": false,
+    "recovered": false,
+    "error_mm": 4.466890966432414,
+    "passed": true
+  },
+  {
+    "shape": 0,
+    "seed": 30807,
+    "drop": true,
+    "mass": 0.18365758614010544,
+    "friction": 1.193305696385566,
+    "initial": [
+      0.1992932317274129,
+      -0.0006241580152166364,
+      1.17
+    ],
+    "lifted": true,
+    "lost": true,
+    "recovered": true,
+    "error_mm": 1.6550116124745056,
+    "passed": true
+  },
+  {
+    "shape": 1,
+    "seed": 30807,
+    "drop": false,
+    "mass": 0.18365758614010544,
+    "friction": 1.193305696385566,
+    "initial": [
+      0.1992932317274129,
+      -0.0006241580152166364,
+      1.17
+    ],
+    "lifted": true,
+    "lost": false,
+    "recovered": false,
+    "error_mm": 3.424421529349436,
+    "passed": true
+  },
+  {
+    "shape": 1,
+    "seed": 30807,
+    "drop": true,
+    "mass": 0.18365758614010544,
+    "friction": 1.193305696385566,
+    "initial": [
+      0.1992932317274129,
+      -0.0006241580152166364,
+      1.17
+    ],
+    "lifted": true,
+    "lost": true,
+    "recovered": true,
+    "error_mm": 2.097556917957649,
+    "passed": true
+  },
+  {
+    "shape": 2,
+    "seed": 30807,
+    "drop": false,
+    "mass": 0.18365758614010544,
+    "friction": 1.193305696385566,
+    "initial": [
+      0.1992932317274129,
+      -0.0006241580152166364,
+      1.17
+    ],
+    "lifted": true,
+    "lost": false,
+    "recovered": false,
+    "error_mm": 0.9406550206993327,
+    "passed": true
+  },
+  {
+    "shape": 2,
+    "seed": 30807,
+    "drop": true,
+    "mass": 0.18365758614010544,
+    "friction": 1.193305696385566,
+    "initial": [
+      0.1992932317274129,
+      -0.0006241580152166364,
+      1.17
+    ],
+    "lifted": true,
+    "lost": true,
+    "recovered": true,
+    "error_mm": 0.17482433654274995,
+    "passed": true
+  },
+  {
+    "shape": 0,
+    "seed": 30808,
+    "drop": false,
+    "mass": 0.1399843492972372,
+    "friction": 1.1883170297549277,
+    "initial": [
+      0.2017187543526248,
+      -0.0026184482495534385,
+      1.17
+    ],
+    "lifted": true,
+    "lost": false,
+    "recovered": false,
+    "error_mm": 3.185286309771902,
+    "passed": true
+  },
+  {
+    "shape": 0,
+    "seed": 30808,
+    "drop": true,
+    "mass": 0.1399843492972372,
+    "friction": 1.1883170297549277,
+    "initial": [
+      0.2017187543526248,
+      -0.0026184482495534385,
+      1.17
+    ],
+    "lifted": true,
+    "lost": true,
+    "recovered": true,
+    "error_mm": 1.1821965464828503,
+    "passed": true
+  },
+  {
+    "shape": 1,
+    "seed": 30808,
+    "drop": false,
+    "mass": 0.1399843492972372,
+    "friction": 1.1883170297549277,
+    "initial": [
+      0.2017187543526248,
+      -0.0026184482495534385,
+      1.17
+    ],
+    "lifted": true,
+    "lost": false,
+    "recovered": false,
+    "error_mm": 2.643989605156366,
+    "passed": true
+  },
+  {
+    "shape": 1,
+    "seed": 30808,
+    "drop": true,
+    "mass": 0.1399843492972372,
+    "friction": 1.1883170297549277,
+    "initial": [
+      0.2017187543526248,
+      -0.0026184482495534385,
+      1.17
+    ],
+    "lifted": true,
+    "lost": true,
+    "recovered": true,
+    "error_mm": 1.4228624740738967,
+    "passed": true
+  },
+  {
+    "shape": 2,
+    "seed": 30808,
+    "drop": false,
+    "mass": 0.1399843492972372,
+    "friction": 1.1883170297549277,
+    "initial": [
+      0.2017187543526248,
+      -0.0026184482495534385,
+      1.17
+    ],
+    "lifted": true,
+    "lost": false,
+    "recovered": false,
+    "error_mm": 0.4504500848075947,
+    "passed": true
+  },
+  {
+    "shape": 2,
+    "seed": 30808,
+    "drop": true,
+    "mass": 0.1399843492972372,
+    "friction": 1.1883170297549277,
+    "initial": [
+      0.2017187543526248,
+      -0.0026184482495534385,
+      1.17
+    ],
+    "lifted": true,
+    "lost": true,
+    "recovered": true,
+    "error_mm": 0.04111898774502688,
+    "passed": true
+  },
+  {
+    "shape": 0,
+    "seed": 30809,
+    "drop": false,
+    "mass": 0.15275588384049268,
+    "friction": 0.9526700611440833,
+    "initial": [
+      0.19732136495118083,
+      0.002881268199937039,
+      1.17
+    ],
+    "lifted": true,
+    "lost": false,
+    "recovered": false,
+    "error_mm": 3.7323841903625086,
+    "passed": true
+  },
+  {
+    "shape": 0,
+    "seed": 30809,
+    "drop": true,
+    "mass": 0.15275588384049268,
+    "friction": 0.9526700611440833,
+    "initial": [
+      0.19732136495118083,
+      0.002881268199937039,
+      1.17
+    ],
+    "lifted": true,
+    "lost": true,
+    "recovered": true,
+    "error_mm": 1.354635314351252,
+    "passed": true
+  },
+  {
+    "shape": 1,
+    "seed": 30809,
+    "drop": false,
+    "mass": 0.15275588384049268,
+    "friction": 0.9526700611440833,
+    "initial": [
+      0.19732136495118083,
+      0.002881268199937039,
+      1.17
+    ],
+    "lifted": true,
+    "lost": false,
+    "recovered": false,
+    "error_mm": 3.01312505256604,
+    "passed": true
+  },
+  {
+    "shape": 1,
+    "seed": 30809,
+    "drop": true,
+    "mass": 0.15275588384049268,
+    "friction": 0.9526700611440833,
+    "initial": [
+      0.19732136495118083,
+      0.002881268199937039,
+      1.17
+    ],
+    "lifted": true,
+    "lost": true,
+    "recovered": true,
+    "error_mm": 1.6689450774390913,
+    "passed": true
+  },
+  {
+    "shape": 2,
+    "seed": 30809,
+    "drop": false,
+    "mass": 0.15275588384049268,
+    "friction": 0.9526700611440833,
+    "initial": [
+      0.19732136495118083,
+      0.002881268199937039,
+      1.17
+    ],
+    "lifted": true,
+    "lost": false,
+    "recovered": false,
+    "error_mm": 0.10595889604753293,
+    "passed": true
+  },
+  {
+    "shape": 2,
+    "seed": 30809,
+    "drop": true,
+    "mass": 0.15275588384049268,
+    "friction": 0.9526700611440833,
+    "initial": [
+      0.19732136495118083,
+      0.002881268199937039,
+      1.17
+    ],
+    "lifted": true,
+    "lost": true,
+    "recovered": true,
+    "error_mm": 0.045205255685441544,
+    "passed": true
+  }
+]

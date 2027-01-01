@@ -24,6 +24,8 @@ public:
 private:
  UProceduralMeshComponent* Parts[16]={};
  UStaticMeshComponent* Hand306[2][17]={};
+ TArray<double> Rigid308;
+ int Row308=0;
  FGrip307 Grip307;
  bool Physics307=false;
  int Shots306=0;
