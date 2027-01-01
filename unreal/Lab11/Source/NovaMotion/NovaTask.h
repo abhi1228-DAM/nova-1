@@ -74,6 +74,11 @@ private:
  bool Freeze26=false,Slow26=false;
  double Acc26=0;
  FString Order303;
+ bool Demo304=false,Teaching304=false;
+ int First304=-1,Stroke304=0;
+ FIntPoint Cursor304=FIntPoint(0,0);
+ TArray<FIntPoint> Path304;
+ FString Samples304,Source304;
  bool Sorting302=false;
  UStaticMeshComponent* Green302=nullptr;
  UStaticMeshComponent* Gate302=nullptr;

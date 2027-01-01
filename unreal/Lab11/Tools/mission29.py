@@ -77,6 +77,9 @@ class Lab(Carry):
     def center(self):
         return (self.d.body('jaw0').xpos+self.d.body('jaw1').xpos)/2
 
+    def waypoint(self,start,target,progress):
+        return start+(target-start)*progress
+
     def move(self,target,n=50,settle=14):
         # Damped Jacobian feedback with gravity compensation.
         start=self.center()
@@ -85,7 +88,7 @@ class Lab(Carry):
         j=np.empty((3,self.m.nv))
         for i in range(n+settle):
             u=min(1.,(i+1)/n)
-            goal=start+(target-start)*u*u*(3-2*u)
+            goal=self.waypoint(start,target,u*u*(3-2*u))
             mj.mj_jac(self.m,d,j,None,self.center(),self.m.body('wrist').id)
             mat=np.vstack((j[:,ids],[0.,.10,.10,.10]))
             q=d.qpos[ids+1]

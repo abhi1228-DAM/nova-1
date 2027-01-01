@@ -121,6 +121,9 @@ class Sort(Interactive):
             self.frames.append(np.r_[seed,0,0,0,21,-1,poses.ravel()])
         return result
 
+    def transfer(self,goal):
+        self.move(goal+[0,0,.08])
+
     def sort(self,cam,n,roll,home_y):
         self.approach(n,14,roll)
         if self.switches<2 or self.d.qpos[0]<.38:
@@ -147,7 +150,7 @@ class Sort(Interactive):
             self.grasp(p)
             self.mark(28 if i==0 else 24)
             goal=np.array([X[i],.21,.9])
-            self.move(goal+[0,0,.08])
+            self.transfer(goal)
             self.move(goal+[.012,0,.08 if i else .025],n=24)
             if not all(self.grip()):
                 raise Stop('transfer')

@@ -207,6 +207,7 @@ void ANovaTask::BeginPlay(){
     const bool resume=FParse::Param(FCommandLine::Get(),TEXT("Resume28"));
     const bool task29=FParse::Param(FCommandLine::Get(),TEXT("Mission29"));
     Live40=task29 && FParse::Param(FCommandLine::Get(),TEXT("Live40"));
+    Demo304=FParse::Param(FCommandLine::Get(),TEXT("Demo304"));
     Sorting302=Live40 && FParse::Param(FCommandLine::Get(),TEXT("Sort302"));
     const FString tracePath=Live40 ? (FPaths::ProjectDir()/TEXT("Reports/live40.bin")) : FPaths::ProjectDir()/(task29?TEXT("Reports/show29.bin"):resume?TEXT("Reports/show28.bin"):recovery?TEXT("Reports/show27.bin"):TEXT("Reports/show26.bin"));
     if(LabCam && FFileHelper::LoadFileToArray(bytes,*tracePath) && bytes.Num()>0 && (Sorting302?bytes.Num()==912:bytes.Num()%832==0)){
@@ -628,7 +629,7 @@ void ANovaHUD::DrawHUD(){
               d[4]==28?TEXT("RED TO BLUE"):d[4]==24?TEXT("GREEN TO VIOLET"):
               d[4]==25?TEXT("WAIT FOR CLEARANCE"):TEXT("APPROACH");
         if(!m->Order303.IsEmpty()){
-            DrawText(FString::Printf(TEXT("NOVA 3.0.3  /  %s  /  %s"),*m->Order303,m->Freeze26?TEXT("PAUSED"):TEXT("LIVE")),accent,36,30);
+            DrawText(FString::Printf(TEXT("%s  /  %s  /  %s"),m->Demo304?TEXT("3.0.4"):TEXT("3.0.3"),*m->Order303,m->Freeze26?TEXT("PAUSED"):TEXT("LIVE")),accent,36,30);
         }else DrawText(m->Freeze26?TEXT("NOVA 3.0.2   /   PAUSED"):TEXT("NOVA 3.0.2   /   LIVE SORT"),accent,36,30);
     }else if(m->Live40){
         if(d[5]<0)label=TEXT("STOPPED / CHECK LOG");
@@ -643,10 +644,33 @@ void ANovaHUD::DrawHUD(){
     DrawText(label,FLinearColor::White,36,50,nullptr,1.25);
     DrawText(FString::Printf(TEXT("Trial %.0f    Frame %.0f    Tilt %.1f deg"),d[0],d[1],d[3]),FLinearColor::White,36,78);
     if(recovery){
-        const TCHAR* task=m->Sorting302?TEXT("Two cubes"):mission29?TEXT("Red to blue"):resume?TEXT("Arm task"):d[4]==4?TEXT("Side B"):d[4]==5?TEXT("Face down"):d[4]==6?TEXT("Side A"):d[4]==7?TEXT("Unloaded"):TEXT("Torso load");
+        const TCHAR* task=m->Demo304?(m->Source304==TEXT("human")?TEXT("Taught"):TEXT("Example")):m->Sorting302?TEXT("Two cubes"):mission29?TEXT("Red to blue"):resume?TEXT("Arm task"):d[4]==4?TEXT("Side B"):d[4]==5?TEXT("Face down"):d[4]==6?TEXT("Side A"):d[4]==7?TEXT("Unloaded"):TEXT("Torso load");
         DrawText(FString::Printf(TEXT("%s   /   %.1f N   /   Hip %.1f cm"),task,d[2],100*d[8]),accent,36,96);
     }else DrawText(FString::Printf(TEXT("%.1f N    Jaw contacts %.0f / 2"),d[2],d[4]),accent,36,96);
-    DrawText(m->Sorting302?TEXT("Space pause    R restart"):m->Live40?TEXT("Space pause   P force   G grip fault   R reset"):TEXT("Space pause    Arrows step    S slow    R restart"),FLinearColor::White,36,116);
+    if(m->Demo304){
+        DrawText(TEXT("T teach    Space pause    R restart"),FLinearColor::White,36,116);
+        if(m->Teaching304){
+            DrawRect(FLinearColor(.01,.02,.04,.98),20,148,340,325);
+            DrawText(TEXT("TEACH   /   T cancels"),accent,36,160);
+            if(m->First304<0){
+                DrawText(TEXT("Choose the first cube"),FLinearColor::White,36,200);
+                DrawText(TEXT("1   Red first       2   Green first"),accent,36,230);
+            }else{
+                const bool green=(m->First304^m->Stroke304)!=0;
+                DrawText(green?TEXT("Green to violet"):TEXT("Red to blue"),FLinearColor::White,36,187);
+                DrawText(TEXT("Tap arrows to draw. Enter at the pad."),accent,36,210);
+                for(int i=-4;i<=4;i++)for(int j=0;j<=10;j++)
+                    DrawRect(FLinearColor(.2,.3,.4),188+i*28,246+j*19,3,3);
+                DrawRect(green?FLinearColor(.6,.1,1):FLinearColor(.05,.25,1),177,424,25,25);
+                for(int i=1;i<m->Path304.Num();i++){
+                    auto a=m->Path304[i-1],b=m->Path304[i];
+                    DrawLine(189+28*a.X,247+19*a.Y,189+28*b.X,247+19*b.Y,accent,3);
+                }
+                DrawRect(green?FLinearColor(.05,1,.2):FLinearColor(1,.05,.04),
+                    181+28*m->Cursor304.X,239+19*m->Cursor304.Y,16,16);
+            }
+        }
+    }else DrawText(m->Sorting302?TEXT("Space pause    R restart"):m->Live40?TEXT("Space pause   P force   G grip fault   R reset"):TEXT("Space pause    Arrows step    S slow    R restart"),FLinearColor::White,36,116);
     DrawRect(accent,20,143,340.f*(m->Frame26+1)/(m->Trace26.Num()/104),3);
     return;
  }
@@ -1129,6 +1153,43 @@ void ANovaTask::Replay26(float dt){
  auto* pc=GetWorld()->GetFirstPlayerController();
  if(!pc || !LabCam)return;
  const int total=Trace26.Num()/104;
+ if(Demo304 && pc->WasInputKeyJustPressed(EKeys::T)){
+    Teaching304=!Teaching304;
+    First304=-1;Stroke304=0;Samples304.Reset();Path304.Reset();
+    Cursor304=FIntPoint(0,0);
+ }
+ if(Teaching304){
+    if(First304<0){
+        if(pc->WasInputKeyJustPressed(EKeys::One))First304=0;
+        if(pc->WasInputKeyJustPressed(EKeys::Two))First304=1;
+        if(First304>=0)Path304.Add(Cursor304);
+        return;
+    }
+    const int dx=int(pc->WasInputKeyJustPressed(EKeys::Right))-int(pc->WasInputKeyJustPressed(EKeys::Left));
+    const int dy=int(pc->WasInputKeyJustPressed(EKeys::Down))-int(pc->WasInputKeyJustPressed(EKeys::Up));
+    if((dx || dy) && Path304.Num()<256){
+        Cursor304.X=FMath::Clamp(Cursor304.X+dx,-4,4);
+        Cursor304.Y=FMath::Clamp(Cursor304.Y+dy,0,10);
+        if(Path304.Last()!=Cursor304)Path304.Add(Cursor304);
+    }
+    if(pc->WasInputKeyJustPressed(EKeys::Enter) && Cursor304==FIntPoint(0,10)){
+        FString data=Samples304;
+        for(const FIntPoint& pt:Path304)
+            data+=FString::Printf(TEXT("%d,%d,%d\n"),First304^Stroke304,pt.X,pt.Y);
+        if(!Stroke304){
+            Samples304=data;Stroke304=1;Cursor304=FIntPoint(0,0);
+            Path304.Reset();Path304.Add(Cursor304);
+        }else{
+            const FString dest=FPaths::ProjectDir()/TEXT("Reports/teach304.csv");
+            const FString temp=dest+TEXT(".tmp");
+            if(FFileHelper::SaveStringToFile(data,*temp,FFileHelper::EEncodingOptions::ForceAnsi)
+                && IFileManager::Get().Move(*dest,*temp,true)){
+                Teaching304=false;Restart40=true;Freeze26=false;
+            }
+        }
+    }
+    return;
+ }
  if(pc->WasInputKeyJustPressed(EKeys::SpaceBar))Freeze26=!Freeze26;
  if(Live40){
     if(pc->WasInputKeyJustPressed(EKeys::P))Push40=Push40==35?0:Push40==0?20:35;
@@ -1152,6 +1213,7 @@ void ANovaTask::Replay26(float dt){
                     FString order;
                     FFileHelper::LoadFileToString(order,*(FPaths::ProjectDir()/TEXT("Reports/active303.txt")));
                     Order303=order==TEXT("red")?TEXT("RED THEN GREEN"):order==TEXT("green")?TEXT("GREEN THEN RED"):TEXT("CHECK ORDER");
+                    if(Demo304)FFileHelper::LoadFileToString(Source304,*(FPaths::ProjectDir()/TEXT("Reports/source304.txt")));
                     UE_LOG(LogTemp,Display,TEXT("ORDER303 %.0f %s"),row[0],*Order303);
                 }
                 Green302->SetWorldLocationAndRotation(FVector(-70+100*row[104],-100*row[105],23+100*row[106]),
