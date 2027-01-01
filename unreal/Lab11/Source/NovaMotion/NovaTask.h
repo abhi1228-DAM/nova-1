@@ -24,6 +24,11 @@ public:
 private:
  UProceduralMeshComponent* Parts[16]={};
  UStaticMeshComponent* Hand306[2][17]={};
+ bool Vision309=false;
+ int Sequence309=0;
+ double Delay309=0;
+ FString Pending309;
+ UStaticMeshComponent* Pads309[2][15]={};
  TArray<double> Rigid308;
  int Row308=0;
  FGrip307 Grip307;

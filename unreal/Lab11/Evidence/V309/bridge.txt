@@ -1,0 +1,2 @@
+input 131 open
+Regrasp verified on frame 323 after 13 RGB scans

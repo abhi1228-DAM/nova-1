@@ -181,7 +181,16 @@ void ANovaTask::BeginPlay(){
  }
  if(FParse::Param(FCommandLine::Get(),TEXT("Hands306"))){
     Physics307=FParse::Param(FCommandLine::Get(),TEXT("Grip307"));
-    if(FParse::Param(FCommandLine::Get(),TEXT("Rigid308"))){
+    Vision309=FParse::Param(FCommandLine::Get(),TEXT("Vision309"));
+    if(Vision309){
+        for(int handIndex=0;handIndex<2;++handIndex){
+            for(int j=0;j<15;++j){
+                auto* joint=block(FVector::ZeroVector,FVector(j%3==2?1.2:1.38),j%3==2?dark:metal);
+                joint->SetStaticMesh(LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Sphere.Sphere")));
+                Pads309[handIndex][j]=joint;
+            }
+        }
+    }else if(FParse::Param(FCommandLine::Get(),TEXT("Rigid308"))){
         TArray<uint8> raw308;
         if(!FFileHelper::LoadFileToArray(raw308,*(FPaths::ProjectDir()/TEXT("Reports/grip308.bin"))) || raw308.Num()!=1200*42*8){
             UE_LOG(LogTemp,Error,TEXT("Invalid V308 trace"));return;
@@ -355,9 +364,32 @@ void ANovaTask::Tick(float dt){
  if(Hand306[0][0]){
     auto* player=GetWorld()->GetFirstPlayerController();
     if(player && player->WasInputKeyJustPressed(EKeys::SpaceBar))Paused=!Paused;
-    if(player && player->WasInputKeyJustPressed(EKeys::R)){Time=0;Item=0;Grip307=FGrip307{};Paused=false;}
+    if(player && player->WasInputKeyJustPressed(EKeys::R)){Time=0;Item=0;Grip307=FGrip307{};Paused=false;Locked=0;}
     if(!Paused)Time+=FMath::Clamp(double(dt),0.,.05);
-    if(!Rigid308.IsEmpty()){
+    if(Vision309){
+        Delay309+=dt;
+        if(player && player->WasInputKeyJustPressed(EKeys::P))Pending309=TEXT("push");
+        if(player && player->WasInputKeyJustPressed(EKeys::G))Pending309=TEXT("open");
+        if(player && player->WasInputKeyJustPressed(EKeys::R))Pending309=TEXT("reset");
+        if(Paused || Locked)return;
+        const FString folder309=FPaths::ProjectDir()/TEXT("Reports");
+        TArray<uint8> packet309;
+        double values309[45];
+        if(!FFileHelper::LoadFileToArray(packet309,*(folder309/TEXT("pose309.bin"))) || packet309.Num()!=int32(sizeof(values309)))return;
+        FMemory::Memcpy(values309,packet309.GetData(),sizeof(values309));
+        for(double v:values309)if(!FMath::IsFinite(v))return;
+        if(values309[44]<=Sequence309 || values309[44]>2000000000 || values309[0]<0 || values309[0]>2 || values309[42]<0 || values309[42]>5)return;
+        const int next309=int(values309[44]);
+        const FString response=FString::Printf(TEXT("%d %s"),next309,Pending309.IsEmpty()?TEXT("tick"):*Pending309);
+        if(!FFileHelper::SaveStringToFile(response,*(folder309/TEXT("ack309.txt")),FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM))return;
+        if(next309%100==0 || !Pending309.IsEmpty())UE_LOG(LogTemp,Display,TEXT("LIVE309 %s phase %.0f"),*response,values309[42]);
+        Pending309.Reset();
+        Sequence309=next309;
+        Delay309=0;
+        Rigid308.SetNumUninitialized(45);
+        FMemory::Memcpy(Rigid308.GetData(),values309,sizeof(values309));
+        Item=int(values309[0]);
+    }else if(!Rigid308.IsEmpty()){
         if(Time>=24)Time-=24;
         Row308=FMath::Clamp(int(Time*50),0,1199);
         Item=Row308/400;
@@ -371,7 +403,11 @@ void ANovaTask::Tick(float dt){
         p.x=middle.X;p.z=middle.Z+.3;
         p.close=FMath::Clamp(data308[2]/8.,0.,1.);
         p.spread=2.8*(1-p.close);
-        if(data308[1]>=5.5 && !(Shots306 & (1<<Item))){
+        if(Vision309 && data308[42]==3 && !(Shots306 & (1<<Item))){
+            Shots306|=1<<Item;
+            FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports")/FString::Printf(TEXT("live309-%d.png"),Item),false,false);
+        }
+        if(!Vision309 && data308[1]>=5.5 && !(Shots306 & (1<<Item))){
             Shots306|=1<<Item;
             FScreenshotRequest::RequestScreenshot(FPaths::ProjectDir()/TEXT("Reports")/FString::Printf(TEXT("rigid308-%d.png"),Item),false,false);
         }
@@ -413,6 +449,11 @@ void ANovaTask::Tick(float dt){
             if(data308){
                 const FVector knuckle=FMath::Lerp(b,tip,.16);
                 const FVector bend=FMath::Lerp(c,tip,.36);
+                if(Vision309){
+                    Pads309[h][digit*3]->SetWorldLocation(knuckle);
+                    Pads309[h][digit*3+1]->SetWorldLocation(bend);
+                    Pads309[h][digit*3+2]->SetWorldLocation(tip);
+                }
                 link(n,a,knuckle,1.25,1.25);
                 link(n+1,knuckle,bend,1.12,1.12);
                 link(n+2,bend,tip,1.15,1.15);
@@ -714,6 +755,15 @@ void ANovaHUD::DrawHUD(){
  auto* m=GetWorld()->GetAuthGameMode<ANovaTask>();if(!m||!Canvas)return;
  if(m->Hand306[0][0]){
     const TCHAR* shape=m->Item==0?TEXT("CUBE"):m->Item==1?TEXT("CYLINDER"):TEXT("SPHERE");
+    if(m->Vision309){
+        const double* row=m->Rigid308.GetData();
+        static const TCHAR* stages309[]={TEXT("CAMERA SCAN"),TEXT("CLOSE"),TEXT("LIFT"),TEXT("TRANSFER"),TEXT("PLACE"),TEXT("RETRY")};
+        const TCHAR* state=m->Locked?TEXT("REACH LIMIT"):m->Paused?TEXT("PAUSED"):(!row || m->Delay309>2)?TEXT("WAITING"):stages309[int(row[42])];
+        DrawText(FString::Printf(TEXT("NOVA 3.0.9   %s   %s"),shape,state),FLinearColor::White,36,30);
+        if(row)DrawText(FString::Printf(TEXT("Frame %d    RGB scans %.0f    Contacts %.0f    Retries %.0f    %s"),m->Sequence309,row[43],row[2],row[3],row[4]?TEXT("RECOVERED"):TEXT("")),FLinearColor::White,36,54);
+        DrawText(TEXT("P push    G release during lift or transfer    Space pause    R restart"),FLinearColor::White,36,78);
+        return;
+    }
     if(!m->Rigid308.IsEmpty()){
         const double* row=m->Rigid308.GetData()+m->Row308*42;
         const TCHAR* state=m->Locked?TEXT("REACH LIMIT"):m->Paused?TEXT("PAUSED"):row[1]>7.5?TEXT("RELEASE"):row[4]?TEXT("RECOVERED"):row[3]?TEXT("REGRASP"):row[1]>2.3?TEXT("DROP"):TEXT("LIFT");
